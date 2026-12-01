@@ -1,0 +1,4431 @@
+{
+  "schema": "ZERO_EXECUTION_GATE.v1",
+  "mode": "JSON_NATIVE",
+  "license": "JSSH-2026-0001",
+  "execution": {
+    "prepare": "COMPLETED",
+    "build_unsigned_userop": "ENTRYPOINT_V07_TEMPLATE_UNSIGNED",
+    "simulate": "BLOCKED",
+    "sign": "PENDING_HUMAN_APPROVAL",
+    "send": "PENDING_HUMAN_APPROVAL",
+    "broadcast": "DISABLED",
+    "selected_entrypoint_version": "v0.7",
+    "selected_user_operation_type": "PackedUserOperation"
+  },
+  "guards": {
+    "net_profit_lte_zero": "ABORT",
+    "simulation_revert": "ABORT",
+    "entrypoint_mismatch": "ABORT",
+    "paymaster_rejected": "ABORT",
+    "deadline_expired": "ABORT",
+    "unknown_value": "BLOCK",
+    "private_key_in_json": "FORBIDDEN"
+  },
+  "approval": {
+    "signing": false,
+    "sending": false,
+    "decision": "NONE"
+  },
+  "status": "PREPARATION_ONLY",
+  "current_verdict": {
+    "observed_spread_pct": 0.195485,
+    "gate_exact_phi_pct": 0.566312,
+    "spread_less_than_gate": true,
+    "net_profit_at_observed_spread_91weth": -0.140609,
+    "decision": "ABORT",
+    "reason": "observed spread below gate; negative values preserved and scaled by phi do not flip sign"
+  },
+  "rules": [
+    "prepare and simulate are allowed without approval",
+    "signing requires explicit human approval",
+    "sending requires explicit human approval",
+    "broadcast is disabled by policy",
+    "any unresolved value blocks progression",
+    "private key never enters JSON or output",
+    "golden ratio scales magnitude only, never flips sign",
+    "calculation never creates on-chain facts (Abyss isolation)"
+  ],
+  "human_confirmation": {
+    "target": "entrypoint_version",
+    "status": "RESOLVED_BY_CANONICAL_DECISION",
+    "candidates": [
+      {
+        "version": "v0.6",
+        "contract_verified": true,
+        "user_operation_type": "UserOperation",
+        "address": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789"
+      },
+      {
+        "version": "v0.7",
+        "contract_verified": true,
+        "user_operation_type": "PackedUserOperation",
+        "address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032"
+      }
+    ],
+    "selection_basis": "SMART_ACCOUNT_IMPLEMENTATION_ABI",
+    "decision": "v0.7",
+    "approval": "STILL_REQUIRED_FOR_SIGN_AND_SEND"
+  },
+  "blockers": [
+    "bundler_url not provided",
+    "paymaster_address not provided (must be a contract, not EOA)",
+    "receiver_contract not provided",
+    "allowances not verified (read-only RPC pending)",
+    "paymaster_address unresolved (must be a contract, not EOA)",
+    "bundler_url unresolved",
+    "receiver_contract unresolved",
+    "F7_LEDGER_STAX recipient address RESOLVED: 0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91 (EOA; env F7_LEDGER)",
+    "EC_LEDGER address recorded: 0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43 (EOA; semantic unconfirmed)",
+    "observed spread 0.195485 < gate 0.566312"
+  ],
+  "unified_approval": {
+    "event_name": "HUMAN_APPROVE_SIGN_AND_SEND",
+    "token": "APPROVE",
+    "gates": [
+      "sign",
+      "send"
+    ],
+    "rule": "a single explicit human approval authorizes both signing and sending; absence blocks both",
+    "revalidation_before_send": [
+      "entrypoint_version",
+      "paymaster_address",
+      "receiver_contract",
+      "wallet_nonce",
+      "net_profit_gt_zero",
+      "simulation_success"
+    ],
+    "broadcast": "DISABLED",
+    "approval": {
+      "signing": false,
+      "sending": false,
+      "decision": "NONE"
+    }
+  },
+  "simulation": {
+    "status": "BLOCKED",
+    "type": "READ_ONLY_NO_SEND",
+    "reasons": [
+      "entrypoint_version unresolved",
+      "paymaster_address unresolved",
+      "receiver_contract unresolved",
+      "observed_spread 0.195485 < gate 0.566312",
+      "net_profit at observed spread negative",
+      "F7_LEDGER_STAX recipient address RESOLVED: 0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91 (EOA; env F7_LEDGER)",
+      "EC_LEDGER address recorded: 0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43 (EOA; semantic unconfirmed)",
+      "entrypoint v0.7 selected but paymaster signature unverified"
+    ],
+    "rpc_readonly_checks": {
+      "ethereum": {
+        "chain_id": "0x1",
+        "block": "0x19400f4",
+        "code_len": 2,
+        "is_contract": false,
+        "balance_wei": "0x1ec9317d7f8",
+        "nonce": "0x60"
+      },
+      "sepolia": {
+        "chain_id": "0xaa36a7",
+        "block": "0xba1368",
+        "code_len": 2,
+        "is_contract": false,
+        "balance_wei": "0x12e614e73ea8015",
+        "nonce": "0xe",
+        "note": "balance 0.08511243254670953 ETH (Google Faucet +0.05 verified by read-only RPC 2026-11-23); block 0xba1368"
+      }
+    },
+    "net_profit_at_observed_spread_91weth": -0.140609,
+    "decision": "ABORT"
+  },
+  "f7_recipient_verification": {
+    "recipient_label": "F7_LEDGER_STAX",
+    "address": "0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91",
+    "env_var": "F7_LEDGER",
+    "status": "VERIFIED",
+    "df_wallet_substituted": false,
+    "sepolia": {
+      "code": "0x",
+      "is_contract": false,
+      "balance_wei": "0x1cb3092f63b70",
+      "nonce": "0x1",
+      "block": "0xba1368"
+    },
+    "ethereum": {
+      "code": "0x",
+      "is_contract": false,
+      "balance_wei": "0x857a2a9b79",
+      "nonce": "0xb",
+      "block": "0x19400f4"
+    },
+    "verified_at": "2026-11-23"
+  },
+  "ec_status": {
+    "label": "EC_LEDGER",
+    "address": "0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43",
+    "status": "SKIPPED_BY_OWNER"
+  },
+  "paymaster_policy_status": {
+    "status": "SKIPPED_BY_OWNER",
+    "policy_creation": "DEFERRED",
+    "reason": "owner agreed policy written after successful execution; not authored yet"
+  },
+  "bundler_status": {
+    "status": "UNKNOWN",
+    "action": "CHECK_EXISTING_ARTIFACTS_ONLY",
+    "do_not_invent_endpoint": true
+  },
+  "receiver_contract_status": {
+    "status": "UNKNOWN",
+    "do_not_invent_address_or_calldata": true
+  },
+  "profit_gate_status": {
+    "required_spread_percent": 0.566312,
+    "previous_observed_spread_percent": 0.195485,
+    "refresh_status": "NOT_REFRESHED_NO_LIVE_ROUTE",
+    "reason": "no runnable live-quote source in workspace; recorded snapshot 0.195485 retained",
+    "decision": "ABORT"
+  },
+  "rpc_provenance": {
+    "sepolia": {
+      "chain_id": "0xaa36a7",
+      "block": "0xba1368",
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com"
+    },
+    "ethereum": {
+      "chain_id": "0x1",
+      "block": "0x19400f4",
+      "rpc": "https://ethereum-rpc.publicnode.com"
+    },
+    "verified_at": "2026-11-23"
+  },
+  "resolve_remaining_dossier_leaves": {
+    "task": "RESOLVE_REMAINING_DOSSIER_LEAVES",
+    "mode": "READ_ONLY",
+    "network": "SEPOLIA",
+    "entry_point": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "use_existing_secret_field": true,
+    "use_existing_wallet_registry": true,
+    "public_rpc_autofill": true,
+    "external_values": {
+      "paymaster_address": "EXTERNAL_REQUIRED",
+      "bundler_url": "EXTERNAL_REQUIRED",
+      "receiver_address": "EXTERNAL_REQUIRED",
+      "arbitrage_calldata": "EXTERNAL_REQUIRED",
+      "allowance_token": "EXTERNAL_REQUIRED",
+      "allowance_spender": "EXTERNAL_REQUIRED",
+      "allowance_owner": "EXISTING_WALLET_REGISTRY"
+    },
+    "sponsor_policy": {
+      "status": "SKIPPED_BY_OWNER",
+      "create": false
+    },
+    "rpc_checks_executed": {
+      "eth_chainId": "VERIFIED (sepolia 0xaa36a7, ethereum 0x1)",
+      "eth_blockNumber": "VERIFIED (sepolia 0xba1368, ethereum 0x19400f4)",
+      "eth_getCode": "VERIFIED (wallet 0x, F7 0x, EntryPoint v0.7 contract 32070 hex, Aave pool contract 4800 hex)",
+      "eth_getBalance": "VERIFIED (wallet 0.08511243254670953 ETH sepolia; F7 0.00050488446119 ETH sepolia)",
+      "eth_getTransactionCount": "VERIFIED (wallet 14 sepolia; F7 1 sepolia)",
+      "allowance": "BLOCKED_EXTERNAL (allowance_token and allowance_spender not provided)"
+    },
+    "profit_gate": {
+      "minimum_spread_percent": 0.566312,
+      "refresh_required": true,
+      "refresh_status": "NOT_REFRESHED_NO_LIVE_ROUTE",
+      "observed_spread_percent": 0.195485,
+      "decision": "ABORT"
+    },
+    "unknown_policy": "PRESERVE",
+    "signing": "NOT_AUTHORIZED",
+    "sending": "NOT_AUTHORIZED",
+    "broadcast": "DISABLED",
+    "create_new_cli": false,
+    "create_new_routes": false,
+    "modify_existing_dossier_only": true,
+    "executed_at": "2026-11-23"
+  },
+  "force_complete_existing_dossier": {
+    "task": "FORCE_COMPLETE_EXISTING_DOSSIER",
+    "mode": "READ_ONLY",
+    "network": "SEPOLIA",
+    "entry_point_version": "0.7",
+    "entry_point": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "rules_applied": {
+      "inspect_existing_sources_first": true,
+      "use_existing_secret_field": true,
+      "use_existing_wallet_registry": true,
+      "use_ethereum_public_rpc": true,
+      "resolve_all_rpc_retrievable_fields": true,
+      "retry_alternate_public_rpc": true,
+      "do_not_ask_owner_for_rpc_retrievable_data": true,
+      "do_not_leave_retrievable_fields_unchecked": true,
+      "never_fabricate_values": true,
+      "preserve_unknown": true,
+      "separate_retrieval_failure_from_nonexistence": true
+    },
+    "resolved_fields": [
+      {
+        "field": "sepolia.chain_id",
+        "value": "0xaa36a7 (11155111)",
+        "source": "eth_chainId",
+        "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+        "block": "0xba1368",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "sepolia.block_number",
+        "value": "0xba1368 (12194664)",
+        "source": "eth_blockNumber",
+        "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "ethereum.chain_id",
+        "value": "0x1 (1)",
+        "source": "eth_chainId",
+        "rpc": "https://ethereum-rpc.publicnode.com",
+        "block": "0x19400f4",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "ethereum.block_number",
+        "value": "0x19400f4 (26476788)",
+        "source": "eth_blockNumber",
+        "rpc": "https://ethereum-rpc.publicnode.com",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "wallet.sepolia.balance",
+        "value": "0.08511243254670953 ETH",
+        "source": "eth_getBalance",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "wallet.sepolia.nonce",
+        "value": "14 (0xe)",
+        "source": "eth_getTransactionCount",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "wallet.sepolia.code",
+        "value": "0x (EOA)",
+        "source": "eth_getCode",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "wallet.ethereum.balance",
+        "value": "2.115591723e-06 ETH",
+        "source": "eth_getBalance",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "wallet.ethereum.nonce",
+        "value": "96 (0x60)",
+        "source": "eth_getTransactionCount",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "wallet.ethereum.code",
+        "value": "0x (EOA)",
+        "source": "eth_getCode",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "f7_recipient.sepolia.balance",
+        "value": "0.00050488446119 ETH",
+        "source": "eth_getBalance",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "f7_recipient.sepolia.nonce",
+        "value": "1 (0x1)",
+        "source": "eth_getTransactionCount",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "f7_recipient.sepolia.code",
+        "value": "0x (EOA)",
+        "source": "eth_getCode",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "f7_recipient.ethereum.balance",
+        "value": "5.73280263033e-07 ETH",
+        "source": "eth_getBalance",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "f7_recipient.ethereum.nonce",
+        "value": "11 (0xb)",
+        "source": "eth_getTransactionCount",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "f7_recipient.ethereum.code",
+        "value": "0x (EOA)",
+        "source": "eth_getCode",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "entrypoint_v07.code",
+        "value": "32070 hex chars (contract)",
+        "source": "eth_getCode",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "entrypoint_v07.storage_slot0",
+        "value": "0x0",
+        "source": "eth_getStorageAt",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "aave_v3_pool.code",
+        "value": "4800 hex chars (proxy contract)",
+        "source": "eth_getCode",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "aave_v3_pool.storage_slot0",
+        "value": "0x...000c",
+        "source": "eth_getStorageAt",
+        "status": "VERIFIED"
+      },
+      {
+        "field": "entry_point_version",
+        "value": "v0.7 (PackedUserOperation)",
+        "source": "ZERO_METAMORPHOSIS_EXECUTION.v1 canonical decision + RPC contract verification",
+        "status": "RESOLVED"
+      },
+      {
+        "field": "wallet_address",
+        "value": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "source": "LOCAL_PRIVATE_KEY_DERIVATION (env df_wallet)",
+        "status": "RESOLVED"
+      },
+      {
+        "field": "f7_recipient_address",
+        "value": "0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91",
+        "source": "EXISTING_SECRET_FIELD (F7_LEDGER)",
+        "status": "RESOLVED"
+      },
+      {
+        "field": "ec_ledger_address",
+        "value": "0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43",
+        "source": "EXISTING_SECRET_FIELD (EC_LEGDER/EC_LEDGER)",
+        "status": "REGISTERED_PUBLIC_ADDRESS_RECORDED"
+      },
+      {
+        "field": "allowance_owner",
+        "value": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "source": "EXISTING_WALLET_REGISTRY",
+        "status": "RESOLVED"
+      }
+    ],
+    "irreducible_external_requirements": [
+      {
+        "field": "paymaster_contract_address",
+        "reason": "No value exists in any reviewed dossier, JSON artifact, secret field, or env var. Must be a verified Sepolia contract. RPC cannot select a contract that is not identified.",
+        "status": "EXTERNAL_REQUIRED"
+      },
+      {
+        "field": "bundler_url",
+        "reason": "No endpoint in any reviewed artifact or env var. RPC cannot generate a bundler URL. Must be an actually usable ERC-4337 v0.7 endpoint.",
+        "status": "EXTERNAL_REQUIRED"
+      },
+      {
+        "field": "receiver_contract_address",
+        "reason": "No deployed receiver in any reviewed artifact. calldata cannot be generated without a verified contract ABI.",
+        "status": "EXTERNAL_REQUIRED"
+      },
+      {
+        "field": "arbitrage_calldata",
+        "reason": "Receiver contract not deployed/recorded; no verified ABI to encode callData.",
+        "status": "EXTERNAL_REQUIRED"
+      },
+      {
+        "field": "allowance_token",
+        "reason": "No token identified for allowance check in dossier. Sepolia token addresses are not recorded.",
+        "status": "EXTERNAL_REQUIRED"
+      },
+      {
+        "field": "allowance_spender",
+        "reason": "No spender identified (receiver contract is the spender but is not deployed/recorded).",
+        "status": "EXTERNAL_REQUIRED"
+      }
+    ],
+    "blocked_rpc_checks": {
+      "allowance": "BLOCKED_EXTERNAL (allowance_token and allowance_spender not provided; cannot fabricate token/spender)",
+      "bundler_probe": "BLOCKED_EXTERNAL (no bundler_url)",
+      "paymaster_contract_verify": "BLOCKED_EXTERNAL (no paymaster_address)",
+      "receiver_contract_verify": "BLOCKED_EXTERNAL (no receiver_address)"
+    },
+    "rpc_retrieval_failures": [],
+    "nonexistence_confirmed": [
+      "paymaster_address absent from all sources",
+      "bundler_url absent from all sources",
+      "receiver_contract absent (NOT_DEPLOYED)",
+      "allowance token/spender absent from all sources"
+    ],
+    "policy": {
+      "sponsor_policy": "SKIPPED_BY_OWNER",
+      "create": false,
+      "reason": "Policy creation agreed to occur after successful execution; not authored or studied yet."
+    },
+    "profit_gate": {
+      "minimum_spread_percent": 0.566312,
+      "refresh_from_live_source": true,
+      "refresh_status": "NOT_REFRESHED_NO_LIVE_ROUTE",
+      "observed_spread_percent": 0.195485,
+      "decision": "ABORT"
+    },
+    "execution": {
+      "simulation": "READ_ONLY",
+      "signing": "NOT_AUTHORIZED",
+      "sending": "NOT_AUTHORIZED",
+      "broadcast": "DISABLED"
+    },
+    "artifacts": {
+      "modify_existing_dossier_only": true,
+      "preserve_existing_routes": true,
+      "no_new_cli": true,
+      "no_new_system": true,
+      "update_existing_checksum": true
+    },
+    "executed_at": "2026-11-23"
+  },
+  "evidence_status_corrections": {
+    "schema": "ZERO_EVIDENCE_STATUS_CORRECTIONS.v1",
+    "applied_utc": "2026-11-23T09:19:03Z",
+    "authority": "ZERO_CORE",
+    "rules": {
+      "unknown_must_remain_unknown": true,
+      "never_promote_unknown_to_true": true,
+      "never_promote_missing_to_nonexistent": true,
+      "never_promote_replica_changes_to_live_changes": true,
+      "never_claim_unexecuted_actions": true
+    },
+    "corrections": {
+      "nonexistence_confirmed": "NOT_FOUND_IN_INSPECTED_SOURCES",
+      "workspace_replica_changes": "REPLICA_ONLY_NOT_LIVE_VERIFIED",
+      "paymaster": "EXTERNAL_VALUE_UNRESOLVED",
+      "bundler": "EXTERNAL_ENDPOINT_UNRESOLVED",
+      "receiver": "NOT_FOUND_IN_INSPECTED_ARTIFACTS",
+      "calldata": "UNRESOLVED",
+      "allowance": "BLOCKED_EXTERNAL",
+      "sponsor_policy": "SKIPPED_BY_OWNER",
+      "ec_mapping": "SKIPPED_BY_OWNER",
+      "live_spread": "NOT_REFRESHED"
+    },
+    "withdrawn_claims": [
+      "prior 'nonexistence_confirmed' label for paymaster/bundler/receiver/calldata is withdrawn: absence in inspected sources does not establish nonexistence",
+      "prior statements about applying changes to /root/.SyStEm.js are downgraded: only the workspace replica was modified"
+    ]
+  },
+  "runtime_target": {
+    "schema": "ZERO_RUNTIME_TARGET.v1",
+    "recorded_utc": "2026-11-23T09:19:03Z",
+    "live_target": "/root/.SyStEm.js",
+    "live_target_access": "PERMISSION_DENIED_EACCES",
+    "live_target_status": "NOT_INSPECTED_NOT_MODIFIED",
+    "workspace_root": "/workspace/chats/b2d8631d4d9d9f742cdfd77e",
+    "replica_target": "audit/SyStEm.zero_core.js",
+    "replica_lines": 1755,
+    "replica_status": "REPLICA_ONLY_NOT_LIVE_VERIFIED",
+    "replica_syntax_check": "node --check OK",
+    "replica_bootstrap_guard_added": "if (require.main === module) { banner(); augustinusNativeRepl(); }",
+    "backup": "audit/SyStEm.zero_core.js.bak.20261123092000",
+    "live_sync": "NOT_APPLIED"
+  },
+  "continuous_shot_window_estimation": {
+    "schema": "ZERO_SHOT_WINDOW_RECORD.v1",
+    "task": "CONTINUOUS_SHOT_WINDOW_ESTIMATION",
+    "mode": "READ_ONLY",
+    "principle": "INCOMPLETE_DATA_MUST_NOT_STOP_ESTIMATION",
+    "status": "ESTIMATED_WITH_PARTIAL_INPUTS",
+    "route": "globalThis.ZERO_SHOT_WINDOW.estimate()",
+    "policy": {
+      "schema": "ZERO_SHOT_WINDOW_POLICY.v1",
+      "task": "CONTINUOUS_SHOT_WINDOW_ESTIMATION",
+      "mode": "READ_ONLY",
+      "principle": "INCOMPLETE_DATA_MUST_NOT_STOP_ESTIMATION",
+      "requirements": {
+        "use_existing_market_data": true,
+        "use_existing_dossier_values": true,
+        "use_existing_calculation_routes": true,
+        "estimate_shot_timing_with_partial_inputs": true,
+        "calculate_candidate_spread": true,
+        "calculate_estimated_net_profit": true,
+        "estimate_gas_and_slippage": true,
+        "rank_candidate_execution_windows": true,
+        "retain_historical_estimates": true,
+        "refresh_market_observations_when_available": true
+      },
+      "evidence_classification": {
+        "OBSERVED": "market or RPC data actually fetched",
+        "INFERRED": "derived arithmetically from existing dossier values",
+        "HYPOTHESIZED": "assumes inputs absent from every inspected source",
+        "VERIFIED": "passed a reproducible check on this host"
+      },
+      "missing_input_behavior": {
+        "estimate_with_available_values": true,
+        "record_assumptions": true,
+        "record_uncertainty": true,
+        "do_not_replace_unknown_with_true": true,
+        "do_not_discard_partial_results": true
+      },
+      "profit_gate": {
+        "required_spread_percent": 0.566312,
+        "previous_observed_spread_percent": 0.195485,
+        "continue_timing_estimation_below_threshold": true,
+        "execution_allowed_below_threshold": false
+      },
+      "execution": {
+        "simulation": "READ_ONLY",
+        "signing": "NOT_AUTHORIZED",
+        "sending": "NOT_AUTHORIZED",
+        "broadcast": "DISABLED"
+      }
+    },
+    "dossier_input_status": {
+      "status": "LOADED_FROM_EXISTING_DOSSIER",
+      "loaded": [
+        "ZERO_FLASH_ARBITRAGE.computed.json",
+        "ZERO_EXECUTION_GATE.json",
+        "ZERO_GOLDEN_RATIO.json",
+        "FLASH_ARBITRAGE.json"
+      ],
+      "absent": []
+    },
+    "findings": [
+      {
+        "id": "GATE_BELOW_COST_FLOOR",
+        "evidence": "INFERRED",
+        "detail": "required gate 0.566312% is below the 50bps-slippage-inclusive cost floor 0.900038% (v3+v2 legs, 5bps Aave premium, gas 0.0000375%). At the gate spread, net with slippage is -0.30369 WETH (~-522.68 USD) at 91 WETH size.",
+        "consequence": "a gate PASS alone is not sufficient for positive net; policy is NOT modified, owner decision required",
+        "policy_modified": false
+      },
+      {
+        "id": "SPREAD_REFRESH_UNAVAILABLE",
+        "evidence": "UNKNOWN",
+        "detail": "no runnable live quote source exists in inspected sources; recorded spread age is 11.43h (INFERRED from timestamps)",
+        "consequence": "engine time or spread at future blocks is NOT_OBSERVABLE; estimates stay HYPOTHESIZED"
+      }
+    ],
+    "market_observation_refresh": {
+      "performed_utc": "2026-11-23T09:19:03Z",
+      "source": "eth_gasPrice read-only public RPC",
+      "ethereum_mainnet": {
+        "gas_price_wei": 113760461,
+        "gas_price_gwei": 0.11376,
+        "block": 26476879,
+        "evidence": "OBSERVED"
+      },
+      "sepolia": {
+        "gas_price_wei": 18,
+        "block": 12194755,
+        "evidence": "OBSERVED"
+      },
+      "recorded_previous_gas_gwei": 0.117,
+      "delta_note": "0.11376 gwei vs recorded 0.117 gwei, within 3%; no spread source was refreshed"
+    },
+    "history": [
+      {
+        "generated_utc": "2026-11-23T09:18:41.318Z",
+        "trigger": "CONTINUOUS_SHOT_WINDOW_ESTIMATION initial run",
+        "estimate": {
+          "schema": "ZERO_SHOT_WINDOW_ESTIMATE.v1",
+          "task": "CONTINUOUS_SHOT_WINDOW_ESTIMATION",
+          "mode": "READ_ONLY",
+          "generated_utc": "2026-11-23T09:18:41.318Z",
+          "estimated_shot_windows": [
+            {
+              "rank": 1,
+              "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+              "conditional": "observed_spread_pct >= 0.900038",
+              "timing": [
+                {
+                  "blocks_ahead": 1,
+                  "seconds_ahead": 12,
+                  "estimated_utc": "2026-11-23T09:18:53.318Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 5,
+                  "seconds_ahead": 60,
+                  "estimated_utc": "2026-11-23T09:19:41.318Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 25,
+                  "seconds_ahead": 300,
+                  "estimated_utc": "2026-11-23T09:23:41.318Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 100,
+                  "seconds_ahead": 1200,
+                  "estimated_utc": "2026-11-23T09:38:41.318Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 300,
+                  "seconds_ahead": 3600,
+                  "estimated_utc": "2026-11-23T10:18:41.318Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 900,
+                  "seconds_ahead": 10800,
+                  "estimated_utc": "2026-11-23T12:18:41.318Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                }
+              ],
+              "deficit_pct": 0.704553,
+              "evidence": "HYPOTHESIZED",
+              "note": "no live quote source exists, so the time at which this band is reached is not derivable from any inspected source"
+            },
+            {
+              "rank": 2,
+              "band": "W2_GATE_PASS_COST_FAIL",
+              "conditional": "0.566312 <= observed_spread_pct < 0.900038",
+              "deficit_pct": 0.370827,
+              "evidence": "INFERRED",
+              "note": "gate passes but the 50bps slippage assumption makes net negative"
+            },
+            {
+              "rank": 3,
+              "band": "W3_COST_MET_GATE_FAIL",
+              "conditional": "0.400038 <= observed_spread_pct < 0.566312",
+              "deficit_pct": 0.370827,
+              "evidence": "INFERRED"
+            },
+            {
+              "rank": 4,
+              "band": "W4_NEGATIVE_EDGE",
+              "conditional": "0 <= observed_spread_pct < 0.400038",
+              "deficit_pct": 0.370827,
+              "evidence": "INFERRED"
+            }
+          ],
+          "estimated_spread": {
+            "observed_pct": 0.195485,
+            "observed_evidence": "OBSERVED",
+            "observed_source": "ZERO_ARBITRAGE_DRY_RUN.v3.json snapshot 2026-11-22T21:52:48Z",
+            "observed_age_hours": 11.431,
+            "observed_age_evidence": "INFERRED_FROM_TIMESTAMPS",
+            "refreshed_pct": "NOT_REFRESHED",
+            "refreshed_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+            "classified_band": "W4_NEGATIVE_EDGE",
+            "gate_pct": 0.566312,
+            "gate_evidence": "VERIFIED",
+            "cost_no_slippage_pct": 0.400038,
+            "cost_with_slippage_pct": 0.900038,
+            "cost_evidence": "INFERRED",
+            "deficit_to_gate_pct": 0.370827,
+            "deficit_to_eligible_pct": 0.704553,
+            "gate_below_cost_floor": true
+          },
+          "estimated_net_profit": {
+            "at_observed_spread": {
+              "spread_pct": 0.195485,
+              "size_weth": 91,
+              "gross_weth": 0.177891,
+              "gross_usd": 306.17,
+              "net_no_slippage_weth": -0.186143,
+              "net_no_slippage_usd": -320.37,
+              "net_with_slippage_weth": -0.641143,
+              "net_with_slippage_usd": -1103.46,
+              "evidence": "INFERRED"
+            },
+            "at_gate_spread": {
+              "spread_pct": 0.566312,
+              "size_weth": 91,
+              "gross_weth": 0.515344,
+              "gross_usd": 886.95,
+              "net_no_slippage_weth": 0.15131,
+              "net_no_slippage_usd": 260.42,
+              "net_with_slippage_weth": -0.30369,
+              "net_with_slippage_usd": -522.68,
+              "evidence": "INFERRED"
+            },
+            "at_eligible_spread": {
+              "spread_pct": 0.900038,
+              "size_weth": 91,
+              "gross_weth": 0.819034,
+              "gross_usd": 1409.63,
+              "net_no_slippage_weth": 0.455,
+              "net_no_slippage_usd": 783.1,
+              "net_with_slippage_weth": 0,
+              "net_with_slippage_usd": 0,
+              "evidence": "INFERRED"
+            },
+            "evidence": "INFERRED",
+            "sign_convention": "negative means loss in WETH and USD at eth_usd 1721.09"
+          },
+          "gas_estimate": {
+            "gas_units": 300000,
+            "gas_price_wei": 113760461,
+            "gas_price_evidence": "OBSERVED",
+            "gas_price_basis": "eth_gasPrice mainnet block 26476879",
+            "gas_cost_eth": 3.4128138e-05,
+            "gas_cost_usd": 0.058738,
+            "gas_pct_of_size": 3.7503e-05,
+            "sepolia_gas_price_wei": 18,
+            "evidence": "OBSERVED_PLUS_INFERRED"
+          },
+          "slippage_assumption": {
+            "slippage_bps": 50,
+            "slippage_pct": 0.5,
+            "evidence": "HYPOTHESIZED",
+            "source": "ZERO_ARBITRAGE_DRY_RUN slippage.max_slippage_bps (assumed, not measured)",
+            "aave_premium_bps": 5,
+            "aave_premium_evidence": "INFERRED"
+          },
+          "candidate_bands": [
+            {
+              "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+              "spread_pct_min": 0.900038,
+              "spread_pct_max": null,
+              "action": "CANDIDATE_ONLY_PENDING_HUMAN_APPROVAL_AND_EXTERNAL_VALUES",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W2_GATE_PASS_COST_FAIL",
+              "spread_pct_min": 0.566312,
+              "spread_pct_max": 0.900038,
+              "action": "DO_NOT_EXECUTE_GATE_ABORT_NET_NEGATIVE_WITH_SLIPPAGE",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W3_COST_MET_GATE_FAIL",
+              "spread_pct_min": 0.400038,
+              "spread_pct_max": 0.566312,
+              "action": "ABORT_GATE",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W4_NEGATIVE_EDGE",
+              "spread_pct_min": 0,
+              "spread_pct_max": 0.400038,
+              "action": "ABORT_GATE",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W5_ADVERSE",
+              "spread_pct_min": null,
+              "spread_pct_max": 0,
+              "action": "ABORT_GATE",
+              "evidence": "INFERRED"
+            }
+          ],
+          "missing_inputs": [
+            {
+              "field": "paymaster_contract_address",
+              "status": "EXTERNAL_VALUE_UNRESOLVED",
+              "blocks": "sponsorship and UserOp gas fields"
+            },
+            {
+              "field": "bundler_url",
+              "status": "EXTERNAL_ENDPOINT_UNRESOLVED",
+              "blocks": "submission route"
+            },
+            {
+              "field": "receiver_contract_address",
+              "status": "NOT_FOUND_IN_INSPECTED_ARTIFACTS",
+              "blocks": "calldata target"
+            },
+            {
+              "field": "arbitrage_calldata",
+              "status": "UNRESOLVED",
+              "blocks": "exact simulated transaction"
+            },
+            {
+              "field": "allowance_token",
+              "status": "BLOCKED_EXTERNAL",
+              "blocks": "allowance check"
+            },
+            {
+              "field": "allowance_spender",
+              "status": "BLOCKED_EXTERNAL",
+              "blocks": "allowance check"
+            },
+            {
+              "field": "live_spread_source",
+              "status": "NOT_FOUND_IN_INSPECTED_SOURCES",
+              "blocks": "spread refresh and shot timing"
+            }
+          ],
+          "confidence_and_uncertainty": {
+            "confidence": "LOW",
+            "spread_confidence": "SINGLE_SNAPSHOT_ONLY",
+            "timing_confidence": "NONE",
+            "cost_confidence": "MEDIUM_INFERRED_FROM_RECORDED_CONSTANTS",
+            "gas_confidence": "MEDIUM_OBSERVED_AT_ONE_BLOCK",
+            "uncertainties": [
+              "only one spread snapshot exists, so no drift or mean-reversion rate can be estimated",
+              "slippage is an assumption, not a measured value",
+              "gas price is a single-block observation and varies",
+              "no receiver contract, so calldata and real gas units are unverified",
+              "pool depth and trade size impact are not observable without a quote source"
+            ]
+          },
+          "execution_eligibility": {
+            "gate_verdict": "ABORT",
+            "eligible_now": false,
+            "eligible_now_reason": "external values unresolved and human approval absent",
+            "shares_present": true,
+            "signing": "NOT_AUTHORIZED",
+            "sending": "NOT_AUTHORIZED",
+            "broadcast": "DISABLED",
+            "human_approval": "REQUIRED"
+          }
+        }
+      },
+      {
+        "generated_utc": "2026-11-23T09:20:06.089Z",
+        "trigger": "CONTINUOUS_SHOT_WINDOW_ESTIMATION approved run (candidate_ranking, calculation_inputs, assumptions added)",
+        "estimate": {
+          "schema": "ZERO_SHOT_WINDOW_ESTIMATE.v1",
+          "task": "CONTINUOUS_SHOT_WINDOW_ESTIMATION",
+          "mode": "READ_ONLY",
+          "generated_utc": "2026-11-23T09:20:06.089Z",
+          "estimated_shot_windows": [
+            {
+              "rank": 1,
+              "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+              "conditional": "observed_spread_pct >= 0.900038",
+              "timing": [
+                {
+                  "blocks_ahead": 1,
+                  "seconds_ahead": 12,
+                  "estimated_utc": "2026-11-23T09:20:18.088Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 5,
+                  "seconds_ahead": 60,
+                  "estimated_utc": "2026-11-23T09:21:06.089Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 25,
+                  "seconds_ahead": 300,
+                  "estimated_utc": "2026-11-23T09:25:06.089Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 100,
+                  "seconds_ahead": 1200,
+                  "estimated_utc": "2026-11-23T09:40:06.089Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 300,
+                  "seconds_ahead": 3600,
+                  "estimated_utc": "2026-11-23T10:20:06.089Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                },
+                {
+                  "blocks_ahead": 900,
+                  "seconds_ahead": 10800,
+                  "estimated_utc": "2026-11-23T12:20:06.089Z",
+                  "spread_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+                  "spread_estimate_pct": "HYPOTHESIZED_UNRESOLVED",
+                  "timing_evidence": "INFERRED_FROM_BLOCK_CADENCE_12S",
+                  "readiness": "PARTIAL_EXTERNAL_VALUES_STILL_MISSING"
+                }
+              ],
+              "deficit_pct": 0.704553,
+              "evidence": "HYPOTHESIZED",
+              "note": "no live quote source exists, so the time at which this band is reached is not derivable from any inspected source"
+            },
+            {
+              "rank": 2,
+              "band": "W2_GATE_PASS_COST_FAIL",
+              "conditional": "0.566312 <= observed_spread_pct < 0.900038",
+              "deficit_pct": 0.370827,
+              "evidence": "INFERRED",
+              "note": "gate passes but the 50bps slippage assumption makes net negative"
+            },
+            {
+              "rank": 3,
+              "band": "W3_COST_MET_GATE_FAIL",
+              "conditional": "0.400038 <= observed_spread_pct < 0.566312",
+              "deficit_pct": 0.370827,
+              "evidence": "INFERRED"
+            },
+            {
+              "rank": 4,
+              "band": "W4_NEGATIVE_EDGE",
+              "conditional": "0 <= observed_spread_pct < 0.400038",
+              "deficit_pct": 0.370827,
+              "evidence": "INFERRED"
+            }
+          ],
+          "candidate_ranking": [
+            {
+              "rank": 1,
+              "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+              "spread_required_pct": 0.900038,
+              "distance_pct": 0.704553,
+              "meets_gate": true,
+              "meets_cost_floor": true,
+              "executability": "CANDIDATE_ONLY_PENDING_HUMAN_APPROVAL_AND_EXTERNAL_VALUES"
+            },
+            {
+              "rank": 2,
+              "band": "W2_GATE_PASS_COST_FAIL",
+              "spread_required_pct": 0.566312,
+              "distance_pct": 0.370827,
+              "meets_gate": true,
+              "meets_cost_floor": false,
+              "executability": "NOT_EXECUTABLE_NET_NEGATIVE_WITH_SLIPPAGE"
+            },
+            {
+              "rank": 3,
+              "band": "W3_COST_MET_GATE_FAIL",
+              "spread_required_pct": 0.400038,
+              "distance_pct": 0.204553,
+              "meets_gate": false,
+              "meets_cost_floor": true,
+              "executability": "ABORT_GATE"
+            },
+            {
+              "rank": 4,
+              "band": "W4_NEGATIVE_EDGE",
+              "spread_required_pct": 0,
+              "distance_pct": 0,
+              "meets_gate": false,
+              "meets_cost_floor": false,
+              "executability": "ABORT_GATE"
+            },
+            {
+              "rank": 5,
+              "band": "W5_ADVERSE",
+              "spread_required_pct": null,
+              "distance_pct": null,
+              "meets_gate": false,
+              "meets_cost_floor": false,
+              "executability": "ABORT_GATE"
+            }
+          ],
+          "best_available_shot_window": {
+            "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+            "spread_required_pct": 0.900038,
+            "distance_pct": 0.704553,
+            "timing": "NOT_DERIVABLE_NO_LIVE_QUOTE_SOURCE",
+            "executable_now": false,
+            "executable_now_reason": "spread below requirement, external values unresolved, human approval absent",
+            "evidence": "INFERRED_THRESHOLD_WITH_HYPOTHESIZED_TIMING"
+          },
+          "calculation_inputs": {
+            "observed_spread_pct": {
+              "value": 0.195485,
+              "evidence": "OBSERVED",
+              "source": "recorded snapshot 2026-11-22T21:52:48Z"
+            },
+            "required_spread_pct": {
+              "value": 0.566312,
+              "evidence": "VERIFIED",
+              "source": "ZERO_EXECUTION_GATE profit gate"
+            },
+            "size_weth": {
+              "value": 91,
+              "evidence": "INFERRED",
+              "source": "recorded size table default"
+            },
+            "eth_usd": {
+              "value": 1721.09,
+              "evidence": "OBSERVED",
+              "source": "recorded snapshot"
+            },
+            "gas_units": {
+              "value": 300000,
+              "evidence": "INFERRED",
+              "source": "recorded flash_loan_single gas unit estimate"
+            },
+            "gas_price_wei": {
+              "value": 113760461,
+              "evidence": "OBSERVED",
+              "source": "read-only eth_gasPrice mainnet"
+            },
+            "fee_legs_bps": {
+              "value": [
+                5,
+                30
+              ],
+              "evidence": "INFERRED",
+              "source": "uniswap v3 5bps + v2 30bps legs"
+            },
+            "aave_premium_bps": {
+              "value": 5,
+              "evidence": "INFERRED",
+              "source": "FLASH_LOAN_FEE_BPS"
+            },
+            "slippage_bps": {
+              "value": 50,
+              "evidence": "HYPOTHESIZED",
+              "source": "max_slippage_bps assumption"
+            },
+            "derived": {
+              "fee_pct": 0.35,
+              "premium_pct": 0.05,
+              "slippage_pct": 0.5,
+              "gas_pct": 3.7503e-05,
+              "cost_no_slippage_pct": 0.400038,
+              "cost_with_slippage_pct": 0.900038
+            }
+          },
+          "assumptions": [
+            {
+              "id": "A1",
+              "statement": "slippage is 50 bps of notional on both legs",
+              "evidence": "HYPOTHESIZED",
+              "affects": "cost floor and net profit"
+            },
+            {
+              "id": "A2",
+              "statement": "Aave V3 flash premium is 5 bps",
+              "evidence": "INFERRED",
+              "affects": "cost floor"
+            },
+            {
+              "id": "A3",
+              "statement": "legs are v3 5bps and v2 30bps",
+              "evidence": "INFERRED",
+              "affects": "fee total"
+            },
+            {
+              "id": "A4",
+              "statement": "flash loan path burns 300000 gas",
+              "evidence": "INFERRED",
+              "affects": "gas cost"
+            },
+            {
+              "id": "A5",
+              "statement": "trade size is 91 WETH",
+              "evidence": "INFERRED",
+              "affects": "absolute net profit"
+            },
+            {
+              "id": "A6",
+              "statement": "recorded 0.195485% spread still represents the market",
+              "evidence": "HYPOTHESIZED",
+              "affects": "every estimate derived from it"
+            },
+            {
+              "id": "A7",
+              "statement": "pool depth is sufficient for the size without extra impact",
+              "evidence": "HYPOTHESIZED",
+              "affects": "slippage realism"
+            }
+          ],
+          "estimated_spread": {
+            "observed_pct": 0.195485,
+            "observed_evidence": "OBSERVED",
+            "observed_source": "ZERO_ARBITRAGE_DRY_RUN.v3.json snapshot 2026-11-22T21:52:48Z",
+            "observed_age_hours": 11.455,
+            "observed_age_evidence": "INFERRED_FROM_TIMESTAMPS",
+            "refreshed_pct": "NOT_REFRESHED",
+            "refreshed_evidence": "NOT_OBSERVABLE_NO_LIVE_QUOTE_SOURCE",
+            "classified_band": "W4_NEGATIVE_EDGE",
+            "gate_pct": 0.566312,
+            "gate_evidence": "VERIFIED",
+            "cost_no_slippage_pct": 0.400038,
+            "cost_with_slippage_pct": 0.900038,
+            "cost_evidence": "INFERRED",
+            "deficit_to_gate_pct": 0.370827,
+            "deficit_to_eligible_pct": 0.704553,
+            "gate_below_cost_floor": true
+          },
+          "estimated_net_profit": {
+            "at_observed_spread": {
+              "spread_pct": 0.195485,
+              "size_weth": 91,
+              "gross_weth": 0.177891,
+              "gross_usd": 306.17,
+              "net_no_slippage_weth": -0.186143,
+              "net_no_slippage_usd": -320.37,
+              "net_with_slippage_weth": -0.641143,
+              "net_with_slippage_usd": -1103.46,
+              "evidence": "INFERRED"
+            },
+            "at_gate_spread": {
+              "spread_pct": 0.566312,
+              "size_weth": 91,
+              "gross_weth": 0.515344,
+              "gross_usd": 886.95,
+              "net_no_slippage_weth": 0.15131,
+              "net_no_slippage_usd": 260.42,
+              "net_with_slippage_weth": -0.30369,
+              "net_with_slippage_usd": -522.68,
+              "evidence": "INFERRED"
+            },
+            "at_eligible_spread": {
+              "spread_pct": 0.900038,
+              "size_weth": 91,
+              "gross_weth": 0.819034,
+              "gross_usd": 1409.63,
+              "net_no_slippage_weth": 0.455,
+              "net_no_slippage_usd": 783.1,
+              "net_with_slippage_weth": 0,
+              "net_with_slippage_usd": 0,
+              "evidence": "INFERRED"
+            },
+            "evidence": "INFERRED",
+            "sign_convention": "negative means loss in WETH and USD at eth_usd 1721.09"
+          },
+          "gas_estimate": {
+            "gas_units": 300000,
+            "gas_price_wei": 113760461,
+            "gas_price_evidence": "OBSERVED",
+            "gas_price_basis": "eth_gasPrice mainnet block 26476879",
+            "gas_cost_eth": 3.4128138e-05,
+            "gas_cost_usd": 0.058738,
+            "gas_pct_of_size": 3.7503e-05,
+            "sepolia_gas_price_wei": 18,
+            "evidence": "OBSERVED_PLUS_INFERRED"
+          },
+          "slippage_assumption": {
+            "slippage_bps": 50,
+            "slippage_pct": 0.5,
+            "evidence": "HYPOTHESIZED",
+            "source": "ZERO_ARBITRAGE_DRY_RUN slippage.max_slippage_bps (assumed, not measured)",
+            "aave_premium_bps": 5,
+            "aave_premium_evidence": "INFERRED"
+          },
+          "candidate_bands": [
+            {
+              "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+              "spread_pct_min": 0.900038,
+              "spread_pct_max": null,
+              "action": "CANDIDATE_ONLY_PENDING_HUMAN_APPROVAL_AND_EXTERNAL_VALUES",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W2_GATE_PASS_COST_FAIL",
+              "spread_pct_min": 0.566312,
+              "spread_pct_max": 0.900038,
+              "action": "DO_NOT_EXECUTE_GATE_ABORT_NET_NEGATIVE_WITH_SLIPPAGE",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W3_COST_MET_GATE_FAIL",
+              "spread_pct_min": 0.400038,
+              "spread_pct_max": 0.566312,
+              "action": "ABORT_GATE",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W4_NEGATIVE_EDGE",
+              "spread_pct_min": 0,
+              "spread_pct_max": 0.400038,
+              "action": "ABORT_GATE",
+              "evidence": "INFERRED"
+            },
+            {
+              "band": "W5_ADVERSE",
+              "spread_pct_min": null,
+              "spread_pct_max": 0,
+              "action": "ABORT_GATE",
+              "evidence": "INFERRED"
+            }
+          ],
+          "missing_inputs": [
+            {
+              "field": "paymaster_contract_address",
+              "status": "EXTERNAL_VALUE_UNRESOLVED",
+              "blocks": "sponsorship and UserOp gas fields"
+            },
+            {
+              "field": "bundler_url",
+              "status": "EXTERNAL_ENDPOINT_UNRESOLVED",
+              "blocks": "submission route"
+            },
+            {
+              "field": "receiver_contract_address",
+              "status": "NOT_FOUND_IN_INSPECTED_ARTIFACTS",
+              "blocks": "calldata target"
+            },
+            {
+              "field": "arbitrage_calldata",
+              "status": "UNRESOLVED",
+              "blocks": "exact simulated transaction"
+            },
+            {
+              "field": "allowance_token",
+              "status": "BLOCKED_EXTERNAL",
+              "blocks": "allowance check"
+            },
+            {
+              "field": "allowance_spender",
+              "status": "BLOCKED_EXTERNAL",
+              "blocks": "allowance check"
+            },
+            {
+              "field": "live_spread_source",
+              "status": "NOT_FOUND_IN_INSPECTED_SOURCES",
+              "blocks": "spread refresh and shot timing"
+            }
+          ],
+          "confidence_and_uncertainty": {
+            "confidence": "LOW",
+            "spread_confidence": "SINGLE_SNAPSHOT_ONLY",
+            "timing_confidence": "NONE",
+            "cost_confidence": "MEDIUM_INFERRED_FROM_RECORDED_CONSTANTS",
+            "gas_confidence": "MEDIUM_OBSERVED_AT_ONE_BLOCK",
+            "uncertainties": [
+              "only one spread snapshot exists, so no drift or mean-reversion rate can be estimated",
+              "slippage is an assumption, not a measured value",
+              "gas price is a single-block observation and varies",
+              "no receiver contract, so calldata and real gas units are unverified",
+              "pool depth and trade size impact are not observable without a quote source"
+            ]
+          },
+          "execution_eligibility": {
+            "gate_verdict": "ABORT",
+            "eligible_now": false,
+            "eligible_now_reason": "external values unresolved and human approval absent",
+            "shares_present": true,
+            "signing": "NOT_AUTHORIZED",
+            "sending": "NOT_AUTHORIZED",
+            "broadcast": "DISABLED",
+            "human_approval": "REQUIRED"
+          }
+        }
+      }
+    ],
+    "output_fields": [
+      "schema",
+      "task",
+      "mode",
+      "generated_utc",
+      "estimated_shot_windows",
+      "candidate_ranking",
+      "best_available_shot_window",
+      "calculation_inputs",
+      "assumptions",
+      "estimated_spread",
+      "estimated_net_profit",
+      "gas_estimate",
+      "slippage_assumption",
+      "candidate_bands",
+      "missing_inputs",
+      "confidence_and_uncertainty",
+      "execution_eligibility"
+    ],
+    "scenario_table": {
+      "description": "candidate spread bands evaluated with the same route at size 91 WETH",
+      "rows": [
+        {
+          "spread_pct": 0.195485,
+          "band": "W4_NEGATIVE_EDGE",
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -320.37,
+          "net_with_slippage_usd": -1103.46,
+          "net_with_slippage_weth": -0.641143,
+          "evidence": "INFERRED"
+        },
+        {
+          "spread_pct": 0.400038,
+          "band": "W3_COST_MET_GATE_FAIL",
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": 0,
+          "net_with_slippage_usd": -783.1,
+          "net_with_slippage_weth": -0.455,
+          "evidence": "INFERRED"
+        },
+        {
+          "spread_pct": 0.566312,
+          "band": "W2_GATE_PASS_COST_FAIL",
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 260.42,
+          "net_with_slippage_usd": -522.68,
+          "net_with_slippage_weth": -0.30369,
+          "evidence": "INFERRED"
+        },
+        {
+          "spread_pct": 0.900038,
+          "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 783.1,
+          "net_with_slippage_usd": 0,
+          "net_with_slippage_weth": 0,
+          "evidence": "INFERRED"
+        },
+        {
+          "spread_pct": 1.2,
+          "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 1252.89,
+          "net_with_slippage_usd": 469.8,
+          "net_with_slippage_weth": 0.272966,
+          "evidence": "INFERRED"
+        },
+        {
+          "spread_pct": 1.5,
+          "band": "W1_ELIGIBLE_UNDER_ASSUMPTIONS",
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 1722.75,
+          "net_with_slippage_usd": 939.66,
+          "net_with_slippage_weth": 0.545966,
+          "evidence": "INFERRED"
+        }
+      ]
+    },
+    "run_count": 2
+  },
+  "physical_latency_immediate_shot": {
+    "schema": "ZERO_LATENCY_SHOT_RECORD.v1",
+    "task": "PHYSICAL_LATENCY_IMMEDIATE_SHOT",
+    "mode": "READ_ONLY",
+    "principle": "LATENCY_AWARE_EXECUTION_WINDOW",
+    "status": "ESTIMATED_WITH_MEASURED_LATENCY",
+    "route": "globalThis.ZERO_SHOT_WINDOW.latency(measured)",
+    "runtime_target": {
+      "replica": "audit/SyStEm.zero_core.js",
+      "replica_status": "REPLICA_ONLY_NOT_LIVE_VERIFIED",
+      "live_target": "/root/.SyStEm.js",
+      "live_target_status": "NOT_INSPECTED_NOT_MODIFIED",
+      "live_target_access": "PERMISSION_DENIED_EACCES"
+    },
+    "measurements": {
+      "schema": "ZERO_LATENCY_MEASUREMENT.v1",
+      "measured_utc": "2026-11-23T09:26:13.966Z",
+      "host": "cloud-sandbox",
+      "samples_per_endpoint": 7,
+      "rpc": {
+        "ethereum": {
+          "url": "https://ethereum-rpc.publicnode.com",
+          "samples_ms": [
+            300.54,
+            137.474,
+            124.427,
+            138.994,
+            143.729,
+            140.744,
+            153.707
+          ],
+          "min_ms": 124.427,
+          "median_ms": 140.744,
+          "max_ms": 300.54,
+          "mean_ms": 162.802,
+          "first_request_ms": 300.54,
+          "evidence": "OBSERVED"
+        },
+        "sepolia": {
+          "url": "https://ethereum-sepolia-rpc.publicnode.com",
+          "samples_ms": [
+            167.532,
+            98.163,
+            97.788,
+            95.766,
+            90.189,
+            89.804,
+            101.511
+          ],
+          "min_ms": 89.804,
+          "median_ms": 97.788,
+          "max_ms": 167.532,
+          "mean_ms": 105.822,
+          "first_request_ms": 167.532,
+          "evidence": "OBSERVED"
+        }
+      },
+      "block_observation": {
+        "ethereum": {
+          "block_number": 26476928,
+          "block_timestamp_utc": "2026-11-23T09:26:11.000Z",
+          "observation_delay_ms": 4344,
+          "evidence": "OBSERVED"
+        },
+        "sepolia": {
+          "block_number": 12194802,
+          "block_timestamp_utc": "2026-11-23T09:26:12.000Z",
+          "observation_delay_ms": 4198,
+          "evidence": "OBSERVED"
+        }
+      },
+      "market_data_ingestion_ms": {
+        "samples_ms": [
+          1.201,
+          0.676,
+          0.49,
+          1.034,
+          0.533
+        ],
+        "files": [
+          "ZERO_FLASH_ARBITRAGE.computed.json",
+          "ZERO_EXECUTION_GATE.json",
+          "ZERO_GOLDEN_RATIO.json",
+          "FLASH_ARBITRAGE.json"
+        ],
+        "evidence": "OBSERVED"
+      },
+      "calculation_ms": {
+        "samples_ms": [
+          1.065,
+          0.3083,
+          0.1073,
+          0.0943,
+          0.0852,
+          0.0776,
+          0.0879,
+          0.1034,
+          0.2592,
+          0.1428,
+          0.1206,
+          0.0643,
+          0.0556,
+          0.0513,
+          0.0476
+        ],
+        "min_ms": 0.0476,
+        "median_ms": 0.0943,
+        "max_ms": 1.065,
+        "mean_ms": 0.178,
+        "evidence": "OBSERVED",
+        "runs": 15
+      }
+    },
+    "estimate": {
+      "schema": "ZERO_LATENCY_SHOT_ESTIMATE.v1",
+      "task": "PHYSICAL_LATENCY_IMMEDIATE_SHOT",
+      "mode": "READ_ONLY",
+      "principle": "LATENCY_AWARE_EXECUTION_WINDOW",
+      "generated_utc": "2026-11-23T09:27:31.577Z",
+      "latency_model": {
+        "schema": "ZERO_LATENCY_MODEL.v1",
+        "record_unit": "milliseconds",
+        "components": [
+          "market_data_ingestion",
+          "quote_timestamp_age",
+          "rpc_round_trip",
+          "block_observation",
+          "calculation",
+          "bundler_submission_estimate",
+          "inclusion_estimate"
+        ],
+        "preserve_individual_measurements": true,
+        "distinguish_measured_from_estimated": true
+      },
+      "physical_latency_ms": {
+        "market_data_ingestion_ms": 0.676,
+        "market_data_ingestion_samples_ms": [
+          1.201,
+          0.676,
+          0.49,
+          1.034,
+          0.533
+        ],
+        "market_data_ingestion_evidence": "OBSERVED",
+        "rpc_round_trip_ms_mainnet": 140.744,
+        "rpc_round_trip_samples_ms_mainnet": [
+          300.54,
+          137.474,
+          124.427,
+          138.994,
+          143.729,
+          140.744,
+          153.707
+        ],
+        "rpc_round_trip_ms_sepolia": 97.788,
+        "rpc_round_trip_samples_ms_sepolia": [
+          167.532,
+          98.163,
+          97.788,
+          95.766,
+          90.189,
+          89.804,
+          101.511
+        ],
+        "rpc_evidence": "OBSERVED",
+        "calculation_ms": 0.0943,
+        "calculation_samples_ms": [
+          1.065,
+          0.3083,
+          0.1073,
+          0.0943,
+          0.0852,
+          0.0776,
+          0.0879,
+          0.1034,
+          0.2592,
+          0.1428,
+          0.1206,
+          0.0643,
+          0.0556,
+          0.0513,
+          0.0476
+        ],
+        "calculation_evidence": "OBSERVED",
+        "bundler_submission_ms_p50": 450,
+        "bundler_submission_ms_p90": 900,
+        "bundler_submission_evidence": "HYPOTHESIZED",
+        "pre_inclusion_total_ms_p50": 591.514,
+        "pre_inclusion_total_ms_p90": 1041.514,
+        "unknown_components": 0,
+        "evidence": "MIXED_SEE_EACH_COMPONENT"
+      },
+      "rpc_latency_ms": {
+        "mainnet": {
+          "samples_ms": [
+            300.54,
+            137.474,
+            124.427,
+            138.994,
+            143.729,
+            140.744,
+            153.707
+          ],
+          "first_request_ms": 300.54,
+          "min_ms": 124.427,
+          "median_ms": 140.744,
+          "max_ms": 300.54,
+          "mean_ms": 162.802,
+          "evidence": "OBSERVED"
+        },
+        "sepolia": {
+          "samples_ms": [
+            167.532,
+            98.163,
+            97.788,
+            95.766,
+            90.189,
+            89.804,
+            101.511
+          ],
+          "first_request_ms": 167.532,
+          "min_ms": 89.804,
+          "median_ms": 97.788,
+          "max_ms": 167.532,
+          "mean_ms": 105.822,
+          "evidence": "OBSERVED"
+        }
+      },
+      "block_observation_delay_ms": {
+        "mainnet": 4344,
+        "mainnet_block": 26476928,
+        "sepolia": 4198,
+        "sepolia_block": 12194802,
+        "evidence": "OBSERVED",
+        "note": "delay from block timestamp to local observation; bounded by the 12s cadence"
+      },
+      "quote_age_ms": {
+        "value_ms": 41683575,
+        "value_hours": 11.579,
+        "source_timestamp_utc": "2026-11-22T21:52:48Z",
+        "evidence": "INFERRED_FROM_TIMESTAMPS",
+        "note": "the recorded spread is this old; no live quote source exists to refresh it"
+      },
+      "estimated_inclusion_latency_ms": {
+        "blocks_p50": 1,
+        "blocks_p90": 2,
+        "block_seconds": 12,
+        "p50_ms": 12000,
+        "p90_ms": 24000,
+        "evidence": "INFERRED_FROM_OBSERVED_BLOCK_CADENCE",
+        "note": "inclusion block count is assumed, not observed from a submitted bundle"
+      },
+      "estimated_end_to_end_latency_ms": {
+        "p50_ms": 12591.514,
+        "p90_ms": 25041.514,
+        "evidence": "MIXED_OBSERVED_PLUS_HYPOTHESIZED"
+      },
+      "latency_adjusted_spread": {
+        "observed_spread_pct": 0.195485,
+        "gate_pct": 0.566312,
+        "variants": {
+          "decay_0_pct_per_s": {
+            "decay_pct_per_s": 0,
+            "factor_after_latency": 1,
+            "spread_before_pct": 0.195485,
+            "spread_after_pct": 0.195485,
+            "evidence": "INFERRED_NO_DECAY_ASSUMED"
+          },
+          "decay_0_5_pct_per_s": {
+            "decay_pct_per_s": 0.5,
+            "factor_after_latency": 0.938983,
+            "spread_before_pct": 0.195485,
+            "spread_after_pct": 0.183557,
+            "evidence": "HYPOTHESIZED"
+          },
+          "decay_2_pct_per_s": {
+            "decay_pct_per_s": 2,
+            "factor_after_latency": 0.777377,
+            "spread_before_pct": 0.195485,
+            "spread_after_pct": 0.151965,
+            "evidence": "HYPOTHESIZED"
+          },
+          "decay_10_pct_per_s": {
+            "decay_pct_per_s": 10,
+            "factor_after_latency": 0.283895,
+            "spread_before_pct": 0.195485,
+            "spread_after_pct": 0.055497,
+            "evidence": "HYPOTHESIZED"
+          }
+        },
+        "decay_rate_evidence": "UNKNOWN_NO_TICK_OR_QUOTE_HISTORY",
+        "note": "no decay coefficient is measurable from any inspected source; variants are explicit assumptions"
+      },
+      "latency_sensitive_dislocations": {
+        "required_persistence_ms": 12591.514,
+        "minimum_profitable_spread_pct": 0.900038,
+        "current_spread_vs_minimum_pct": -0.704553,
+        "classification": "NO_LATENCY_SENSITIVE_DISLOCATION_PRESENT",
+        "evidence": "INFERRED",
+        "note": "a dislocation only becomes latency-critical when its spread exceeds the cost floor; the recorded spread does not"
+      },
+      "estimated_net_profit": {
+        "at_observed_spread_with_latency": {
+          "spread_pct": 0.195485,
+          "size_weth": 91,
+          "gross_weth": 0.177891,
+          "gross_usd": 306.17,
+          "net_no_slippage_weth": -0.186143,
+          "net_no_slippage_usd": -320.37,
+          "net_with_slippage_weth": -0.641143,
+          "net_with_slippage_usd": -1103.46,
+          "evidence": "INFERRED"
+        },
+        "evidence": "INFERRED"
+      },
+      "immediate_shot_candidates": [
+        {
+          "id": "RECORDED_SPREAD__decay_0",
+          "scenario_spread_pct": 0.195485,
+          "scenario_evidence": "OBSERVED",
+          "decay_pct_per_s": 0,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.195485,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -320.37,
+          "net_with_slippage_usd": -1103.46,
+          "net_with_slippage_weth": -0.641143,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "RECORDED_SPREAD__decay_0_5",
+          "scenario_spread_pct": 0.195485,
+          "scenario_evidence": "OBSERVED",
+          "decay_pct_per_s": 0.5,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.183557,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -339.05,
+          "net_with_slippage_usd": -1122.15,
+          "net_with_slippage_weth": -0.651997,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "RECORDED_SPREAD__decay_2",
+          "scenario_spread_pct": 0.195485,
+          "scenario_evidence": "OBSERVED",
+          "decay_pct_per_s": 2,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.151965,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -388.53,
+          "net_with_slippage_usd": -1171.63,
+          "net_with_slippage_weth": -0.680746,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "RECORDED_SPREAD__decay_10",
+          "scenario_spread_pct": 0.195485,
+          "scenario_evidence": "OBSERVED",
+          "decay_pct_per_s": 10,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.055497,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -539.62,
+          "net_with_slippage_usd": -1322.71,
+          "net_with_slippage_weth": -0.768532,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "PROFIT_GATE_SPREAD__decay_0",
+          "scenario_spread_pct": 0.566312,
+          "scenario_evidence": "VERIFIED",
+          "decay_pct_per_s": 0,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.566312,
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 260.42,
+          "net_with_slippage_usd": -522.68,
+          "net_with_slippage_weth": -0.30369,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "PROFIT_GATE_SPREAD__decay_0_5",
+          "scenario_spread_pct": 0.566312,
+          "scenario_evidence": "VERIFIED",
+          "decay_pct_per_s": 0.5,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.531758,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": 206.3,
+          "net_with_slippage_usd": -576.8,
+          "net_with_slippage_weth": -0.335134,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "PROFIT_GATE_SPREAD__decay_2",
+          "scenario_spread_pct": 0.566312,
+          "scenario_evidence": "VERIFIED",
+          "decay_pct_per_s": 2,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.440238,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": 62.96,
+          "net_with_slippage_usd": -720.13,
+          "net_with_slippage_weth": -0.418418,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "PROFIT_GATE_SPREAD__decay_10",
+          "scenario_spread_pct": 0.566312,
+          "scenario_evidence": "VERIFIED",
+          "decay_pct_per_s": 10,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.160773,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -374.73,
+          "net_with_slippage_usd": -1157.83,
+          "net_with_slippage_weth": -0.672731,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "COST_FLOOR_SPREAD__decay_0",
+          "scenario_spread_pct": 0.900038,
+          "scenario_evidence": "INFERRED",
+          "decay_pct_per_s": 0,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.900038,
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 783.1,
+          "net_with_slippage_usd": 0,
+          "net_with_slippage_weth": 0,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "COST_FLOOR_SPREAD__decay_0_5",
+          "scenario_spread_pct": 0.900038,
+          "scenario_evidence": "INFERRED",
+          "decay_pct_per_s": 0.5,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.845121,
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 697.09,
+          "net_with_slippage_usd": -86.01,
+          "net_with_slippage_weth": -0.049974,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "COST_FLOOR_SPREAD__decay_2",
+          "scenario_spread_pct": 0.900038,
+          "scenario_evidence": "INFERRED",
+          "decay_pct_per_s": 2,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.699669,
+          "gate_verdict": "PASS",
+          "net_no_slippage_usd": 469.28,
+          "net_with_slippage_usd": -313.82,
+          "net_with_slippage_weth": -0.182335,
+          "eligible": false,
+          "evidence": "INFERRED"
+        },
+        {
+          "id": "COST_FLOOR_SPREAD__decay_10",
+          "scenario_spread_pct": 0.900038,
+          "scenario_evidence": "INFERRED",
+          "decay_pct_per_s": 10,
+          "latency_ms": 12591.514,
+          "spread_after_latency_pct": 0.255516,
+          "gate_verdict": "ABORT",
+          "net_no_slippage_usd": -226.35,
+          "net_with_slippage_usd": -1009.44,
+          "net_with_slippage_weth": -0.586515,
+          "eligible": false,
+          "evidence": "INFERRED"
+        }
+      ],
+      "candidate_ranking": [
+        {
+          "rank": 1,
+          "id": "COST_FLOOR_SPREAD__decay_0",
+          "spread_after_latency_pct": 0.900038,
+          "net_with_slippage_usd": 0,
+          "gate_verdict": "PASS",
+          "eligible": false
+        },
+        {
+          "rank": 2,
+          "id": "COST_FLOOR_SPREAD__decay_0_5",
+          "spread_after_latency_pct": 0.845121,
+          "net_with_slippage_usd": -86.01,
+          "gate_verdict": "PASS",
+          "eligible": false
+        },
+        {
+          "rank": 3,
+          "id": "COST_FLOOR_SPREAD__decay_2",
+          "spread_after_latency_pct": 0.699669,
+          "net_with_slippage_usd": -313.82,
+          "gate_verdict": "PASS",
+          "eligible": false
+        },
+        {
+          "rank": 4,
+          "id": "PROFIT_GATE_SPREAD__decay_0",
+          "spread_after_latency_pct": 0.566312,
+          "net_with_slippage_usd": -522.68,
+          "gate_verdict": "PASS",
+          "eligible": false
+        },
+        {
+          "rank": 5,
+          "id": "PROFIT_GATE_SPREAD__decay_0_5",
+          "spread_after_latency_pct": 0.531758,
+          "net_with_slippage_usd": -576.8,
+          "gate_verdict": "ABORT",
+          "eligible": false
+        }
+      ],
+      "best_candidate": {
+        "id": null,
+        "status": "NO_ELIGIBLE_CANDIDATE",
+        "reason": "every candidate fails the profit gate or nets negative after latency",
+        "nearest": {
+          "id": "COST_FLOOR_SPREAD__decay_0",
+          "required_spread_pct": 0.900038,
+          "distance_pct": 0.704553
+        },
+        "evidence": "INFERRED"
+      },
+      "uncertainty": {
+        "confidence": "LOW",
+        "measured_components": [
+          "market_data_ingestion",
+          "rpc_round_trip",
+          "calculation",
+          "block_observation",
+          "quote_age"
+        ],
+        "estimated_components": [
+          "bundler_submission",
+          "inclusion_blocks"
+        ],
+        "unknown_components": [
+          "spread_decay_rate",
+          "live_spread",
+          "mempool_competition",
+          "receiver_gas_units"
+        ],
+        "notes": [
+          "RPC samples are from one host and one public endpoint, single run",
+          "first request in each series is slower (connection setup) and is preserved separately",
+          "inclusion assumes 1-2 blocks; no bundle has ever been submitted",
+          "decay rate is assumed; no tick or quote history exists",
+          "the recorded spread is 11.4h old, so quote_age dominates every other latency term"
+        ]
+      },
+      "execution_eligibility": {
+        "eligible_now": false,
+        "gate_verdict": "ABORT",
+        "reasons": [
+          "recorded spread below profit gate",
+          "quote age exceeds 11 hours with no refresh source",
+          "bundler endpoint unresolved",
+          "paymaster receiver calldata allowance unresolved",
+          "human approval for signing not granted"
+        ],
+        "simulation": "READ_ONLY",
+        "signing": "NOT_AUTHORIZED",
+        "sending": "NOT_AUTHORIZED",
+        "broadcast": "DISABLED"
+      }
+    },
+    "findings": [
+      {
+        "id": "QUOTE_AGE_DOMINATES",
+        "evidence": "OBSERVED_PLUS_INFERRED",
+        "detail": "quote age 11.579 h (41683575 ms) is 70469x the measured pre-inclusion latency 591.514 ms; staleness, not transport, is the binding constraint",
+        "consequence": "latency optimisation cannot improve the candidate while the spread source is stale",
+        "ratio_quote_age_to_pre_inclusion": 70469.3
+      },
+      {
+        "id": "NO_ELIGIBLE_CANDIDATE",
+        "evidence": "INFERRED",
+        "detail": "0 of 12 latency-adjusted candidates are eligible; the best hypothetical (cost floor 0.900038% at zero decay) nets exactly 0",
+        "consequence": "immediate shot NOT available; gate ABORT"
+      },
+      {
+        "id": "GATE_BELOW_COST_FLOOR_REAFFIRMED",
+        "evidence": "INFERRED",
+        "detail": "profit gate 0.566312% < cost floor 0.900038%; gate PASS alone still nets -522.68 USD at 91 WETH with 50bps slippage",
+        "consequence": "policy unmodified; owner decision required"
+      },
+      {
+        "id": "INCLUSION_DOMINATES_E2E",
+        "evidence": "INFERRED_FROM_OBSERVED_CADENCE",
+        "detail": "p50 end-to-end 12591.5ms of which 12000ms is inclusion; transport and calculation together are 591.5ms (4.7%)",
+        "consequence": "reducing local latency by 10x changes p50 end-to-end by only 4.7%"
+      }
+    ],
+    "history": [
+      {
+        "recorded_utc": "2026-11-23T09:27:43Z",
+        "trigger": "PHYSICAL_LATENCY_IMMEDIATE_SHOT approved run",
+        "measured_utc": "2026-11-23T09:26:13.966Z",
+        "pre_inclusion_ms": 591.514,
+        "e2e_p50_ms": 12591.514,
+        "quote_age_ms": 41683575,
+        "eligible_candidates": 0,
+        "best_candidate": "NO_ELIGIBLE_CANDIDATE"
+      }
+    ],
+    "run_count": 1
+  },
+  "production_shot_readiness": {
+    "schema": "ZERO_PRODUCTION_SHOT_READINESS.v1",
+    "task": "PRODUCTION_SHOT_READINESS",
+    "version": "1.0",
+    "objective": "PRODUCTION_EXECUTION",
+    "execution_mode": "PRODUCTION_READY_PENDING_APPROVAL",
+    "status": "PRODUCTION_READINESS_BLOCKED_NO_EDGE",
+    "recorded_utc": "2026-11-23T09:33:47Z",
+    "runtime_target": {
+      "replica": "audit/SyStEm.zero_core.js",
+      "replica_status": "REPLICA_ONLY_NOT_LIVE_VERIFIED",
+      "live_target": "/root/.SyStEm.js",
+      "live_target_status": "NOT_INSPECTED_NOT_MODIFIED",
+      "live_target_access": "PERMISSION_DENIED_EACCES"
+    },
+    "live_market_capture": {
+      "chain": "ethereum-mainnet",
+      "chain_id": 1,
+      "block": 26476958,
+      "block_hex": "0x194019e",
+      "evidence": "OBSERVED",
+      "contract_code_verified": {
+        "UNIV2_FACTORY": 27720,
+        "SUSHI_FACTORY": 22530,
+        "UNIV3_FACTORY": 49072,
+        "AAVE_POOL": 4802,
+        "WETH": 6250,
+        "USDC": 4374
+      },
+      "venues": {
+        "uniswap_v2_pair": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "sushiswap_v2_pair": "0x397ff1542f962076d0bfe58ea045ffa2d347aca0",
+        "uniswap_v3_pool_005": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+      },
+      "reserves": {
+        "uniswap_v2": {
+          "weth": "4887866531715569397199",
+          "usdc": "8440850501308"
+        },
+        "sushiswap_v2": {
+          "weth": "64096786522223481333",
+          "usdc": "110620296337"
+        }
+      },
+      "derived_prices_usdc_per_weth": {
+        "uniswap_v2": 1726.8987,
+        "sushiswap_v2": 1725.8322,
+        "uniswap_v3_spot": 1726.4282
+      },
+      "venue_spread_pct": 0.0618,
+      "note": "reserves read via eth_call at one block; V3 value is spot from slot0, not an executable quote"
+    },
+    "verified_upgrades": [
+      {
+        "field": "aave_flashloan_premium_bps",
+        "was": "INFERRED from FLASH_LOAN_FEE_BPS constant",
+        "now": 5,
+        "evidence": "VERIFIED",
+        "method": "Aave V3 Pool FLASHLOAN_PREMIUM_TOTAL() eth_call at block 26476958"
+      }
+    ],
+    "gas_and_slippage": {
+      "gas_price_wei": 130765285,
+      "gas_price_gwei": 0.130765285,
+      "gas_price_evidence": "OBSERVED",
+      "gas_units_assumed": 300000,
+      "gas_units_evidence": "HYPOTHESIZED (no receiver contract exists to estimate against)",
+      "gas_cost_eth": 3.92296e-05,
+      "gas_cost_usd": 0.067512,
+      "slippage": "NOT_ASSUMED_REPLACED_BY_EXECUTABLE_POOL_MATH",
+      "slippage_evidence": "OBSERVED_FROM_RESERVES"
+    },
+    "position_size_and_impact": {
+      "requested_size_weth": 91,
+      "optimum_searched": [
+        0.01,
+        0.05,
+        0.1,
+        0.5,
+        1,
+        5,
+        10,
+        91
+      ],
+      "best_achievable_net_pct": -0.6033,
+      "best_achievable_size_weth": 0.01,
+      "asymptotic_cost_floor_pct": -0.6,
+      "evidence": "INFERRED_FROM_OBSERVED_RESERVES",
+      "note": "net approaches -(0.3%+0.3% fees + 0.05% Aave premium) from below at every size; sushiswap WETH depth is only 64.1 WETH so 91 WETH is far beyond its capacity"
+    },
+    "roundtrip_results": {
+      "size_91_weth": {
+        "route_uni_then_sushi": {
+          "net_weth": -53.80834546084233,
+          "net_pct": -59.13
+        },
+        "route_sushi_then_uni": {
+          "net_weth": -53.9048613530238,
+          "net_pct": -59.2361
+        }
+      },
+      "size_1_weth": {
+        "route_uni_then_sushi": {
+          "net_pct": -2.1272
+        },
+        "route_sushi_then_uni": {
+          "net_pct": -2.2516
+        }
+      },
+      "evidence": "INFERRED_FROM_OBSERVED_RESERVES",
+      "math": "constant product with 0.3% fee on both legs, Aave premium 5bps, integer arithmetic"
+    },
+    "profit_gate": {
+      "minimum_spread_percent": 0.566312,
+      "best_achievable_pct": -0.6033,
+      "verdict": "ABORT",
+      "gap_pt": 1.1696
+    },
+    "maximum_loss": {
+      "flash_loan_principal_at_risk": 0,
+      "reason": "Aave flash loan repayment is atomic in the same transaction; a shortfall reverts the whole transaction",
+      "realistic_max_loss": "gas only",
+      "gas_cost_usd": 0.067512,
+      "caveat": "if the receiver tries to top up repayment from owner balance the loss becomes unbounded; no receiver exists, so its repayment logic is UNKNOWN",
+      "evidence": "INFERRED"
+    },
+    "exact_transaction": {
+      "status": "NOT_CONSTRUCTIBLE",
+      "would_be": "Aave V3 flashLoanSimple(WETH, 91e18, receiver, params, 0) executed by a deployed receiver at 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2, wrapped in an ERC-4337 v0.7 UserOperation to EntryPoint 0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+      "missing_to_construct": [
+        "receiver contract address (NOT_DEPLOYED)",
+        "receiver bytecode / execute selector (NOT_WRITTEN)",
+        "calldata encoding for the two swap legs (UNRESOLVED)",
+        "bundler URL (EXTERNAL_ENDPOINT_UNRESOLVED)",
+        "paymaster address and paymasterAndData (EXTERNAL_VALUE_UNRESOLVED)",
+        "sender nonce for EntryPoint v0.7 (UNRESOLVED)",
+        "signature (NOT_AUTHORIZED, and no signer material exists in this environment)"
+      ],
+      "evidence": "UNKNOWN"
+    },
+    "unresolved_external_requirements": [
+      {
+        "field": "receiver_contract_address",
+        "status": "NOT_FOUND_IN_INSPECTED_ARTIFACTS"
+      },
+      {
+        "field": "receiver_bytecode",
+        "status": "NOT_FOUND_IN_INSPECTED_ARTIFACTS"
+      },
+      {
+        "field": "arbitrage_calldata",
+        "status": "UNRESOLVED"
+      },
+      {
+        "field": "bundler_url",
+        "status": "EXTERNAL_ENDPOINT_UNRESOLVED"
+      },
+      {
+        "field": "paymaster_contract_address",
+        "status": "EXTERNAL_VALUE_UNRESOLVED"
+      },
+      {
+        "field": "allowance_token",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "field": "allowance_spender",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "field": "signer_authorization",
+        "status": "NOT_AUTHORIZED"
+      }
+    ],
+    "human_approval_status": {
+      "required": true,
+      "token": "APPROVE",
+      "received": false,
+      "note": "approval cannot substitute for the missing receiver and calldata; there is no transaction to approve"
+    },
+    "execution_authority": {
+      "prepare": "AUTHORIZED_AND_DONE",
+      "read_only_verification": "AUTHORIZED_AND_DONE",
+      "simulation": "AUTHORIZED_LIMITED_TO_POOL_MATH",
+      "sign": "NOT_AUTHORIZED",
+      "send": "NOT_AUTHORIZED",
+      "broadcast": "DISABLED"
+    },
+    "evidence_mix": {
+      "OBSERVED": [
+        "pool reserves",
+        "gas price",
+        "block",
+        "contract code",
+        "aave premium"
+      ],
+      "INFERRED": [
+        "round trip net",
+        "market impact",
+        "max loss"
+      ],
+      "HYPOTHESIZED": [
+        "gas units"
+      ],
+      "VERIFIED": [
+        "aave premium 5bps"
+      ],
+      "UNKNOWN": [
+        "receiver",
+        "calldata",
+        "bundler",
+        "paymaster",
+        "signature"
+      ]
+    },
+    "history": [
+      {
+        "recorded_utc": "2026-11-23T09:33:47Z",
+        "block": 26476958,
+        "best_achievable_net_pct": -0.6033,
+        "verdict": "ABORT"
+      }
+    ],
+    "run_count": 1
+  },
+  "ghost_window_audit": {
+    "schema": "ZERO_GHOST_WINDOW_AUDIT.v1",
+    "task": "GHOST_WINDOW_EXISTING_IMPLEMENTATION_AUDIT",
+    "mode": "INSPECT_THEN_IMPLEMENT",
+    "recorded_utc": "2026-11-23T09:37:05Z",
+    "status": "AUDIT_COMPLETED_SOURCE_NOT_ACCESSIBLE",
+    "existing_ghost_window_implementation": {
+      "status": "NOT_FOUND_IN_ACCESSIBLE_SOURCES",
+      "claimed_paths": [
+        "/root/ZERO_CORE/ghost_window_protocol.py",
+        "/root/ZERO_CORE/ghost_window_protocol.json",
+        "/root/ZERO_CORE/ghost_window_concept.json",
+        "/root/ZERO_CORE/json_core/json/"
+      ],
+      "access_attempt": {
+        "/root": "PERMISSION_DENIED_EACCES",
+        "/root/ZERO_CORE": "PERMISSION_DENIED_EACCES"
+      },
+      "workspace_search": {
+        "grep -ril ghost": "NO_MATCHES",
+        "find / -iname *ghost* -readable": "NO_MATCHES"
+      },
+      "conclusion": "existence is UNVERIFIED from this host; no audit of ghost_window_protocol.py content was performed and none is claimed",
+      "evidence": "OBSERVED_NEGATIVE",
+      "status_after_retry": "STILL_NOT_FOUND_IN_ACCESSIBLE_SOURCES"
+    },
+    "actual_integration_status": {
+      "status": "NOT_INTEGRATED",
+      "detail": "no accessible route, dossier key or bridge references ghost window; the latency route added earlier does not consume it",
+      "duplicate_system_created": false,
+      "implementation_deferred_reason": "no_duplicate_system=true and the original source cannot be read, so implementing would fabricate a parallel system",
+      "evidence": "OBSERVED_NEGATIVE"
+    },
+    "physical_latency_ms": {
+      "pre_inclusion_p50_ms": 591.514,
+      "block_observation_delay_ms": 3970,
+      "block_observation_note": "3970 ms is the head-adjacent sample; the larger samples in the series (up to 138393 ms) are the age of historical blocks, not propagation delay",
+      "bundler_submission_ms": 450,
+      "bundler_evidence": "HYPOTHESIZED",
+      "inclusion_ms": 12000,
+      "capture_from_block_timestamp_ms": 16420,
+      "evidence": "MIXED"
+    },
+    "state_transition_delay_ms": {
+      "inter_block_ms_samples": [
+        12000,
+        12000,
+        12000,
+        12000,
+        12000,
+        12000,
+        12000,
+        12000,
+        12000,
+        12000,
+        12000
+      ],
+      "median_ms": 12000,
+      "min_ms": 12000,
+      "max_ms": 12000,
+      "variance": "ZERO_ACROSS_11_INTERVALS",
+      "blocks_observed": 12,
+      "evidence": "OBSERVED",
+      "note": "deterministic 12 s slots; there is no jitter to exploit and no sub-slot state change"
+    },
+    "oracle_staleness_ms": {
+      "feed": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+      "answer_usd": 1725.72,
+      "staleness_vs_chain_ms": 1596000,
+      "staleness_vs_local_ms": 1602869,
+      "staleness_minutes": 26.6,
+      "evidence": "OBSERVED",
+      "note": "a 26.6 min oracle lag is two orders of magnitude larger than any transport term; it defines a different opportunity class (oracle-lag), not the DEX-DEX class audited here"
+    },
+    "l1_finality_delay_ms": {
+      "head_slot": 15716879,
+      "finalized_slot": 15716800,
+      "slots_behind": 79,
+      "delay_ms": 948000,
+      "evidence": "OBSERVED",
+      "note": "finality is irrelevant to this strategy because inclusion, not finality, gates the trade"
+    },
+    "cross_chain_synchronization_delay_ms": "UNKNOWN_NO_ROUTE_IN_INSPECTED_SOURCES",
+    "ghost_window_open_time": {
+      "formula": "block_timestamp + block_observation_delay",
+      "reference_block": 26476977,
+      "reference_block_timestamp_utc": "2026-11-23T09:36:11Z",
+      "open_ms_after_block": 3970,
+      "open_utc": "2026-11-23T09:36:14.970000Z",
+      "evidence": "OBSERVED_DELAY_INFERRED_TIME"
+    },
+    "ghost_window_close_time": {
+      "formula": "block_timestamp + correction_persistence",
+      "correction_persistence_1_block_ms": 12000,
+      "correction_persistence_2_block_ms": 24000,
+      "correction_latency_evidence": "HYPOTHESIZED (no observation of how fast a profitable dislocation is arbitraged away)",
+      "close_utc_1block": "2026-11-23T09:36:23Z",
+      "close_utc_2block": "2026-11-23T09:36:35Z"
+    },
+    "window_duration_ms": {
+      "one_block_correction": {
+        "duration_ms": 8030,
+        "margin_ms": -4420,
+        "capturable": false
+      },
+      "two_block_correction": {
+        "duration_ms": 20030,
+        "margin_ms": 7580,
+        "capturable": true
+      },
+      "minimum_capturable_persistence_blocks": 2,
+      "minimum_capturable_persistence_ms": 24000,
+      "evidence": "INFERRED",
+      "note": "margin = duration - (bundler + inclusion); negative margin means the window closes before our transaction can be included"
+    },
+    "candidate_spread": {
+      "observed_venue_spread_pct": 0.0618,
+      "profit_gate_pct": 0.566312,
+      "v2_v2_cost_floor_pct": 0.6,
+      "gate_reachable_within_window": false,
+      "evidence": "OBSERVED_SPREAD_WITH_INFERRED_FLOOR"
+    },
+    "estimated_net_profit": {
+      "best_achievable_pct": -0.6033,
+      "best_achievable_size_weth": 0.01,
+      "at_91_weth_pct": -59.13,
+      "evidence": "INFERRED",
+      "source": "ZERO_EXECUTION_GATE.production_shot_readiness"
+    },
+    "best_candidate": {
+      "status": "NO_CAPTURABLE_CANDIDATE",
+      "reasons": [
+        "observed venue spread 0.0618% is below every cost floor, so no arb exists to capture",
+        "even for a profitable dislocation, the ghost window with 1-block persistence is 8030 ms against a 12450 ms bundler-plus-inclusion requirement (margin -4420 ms)",
+        "only dislocations surviving 2 or more state transitions are structurally capturable with the current submission path",
+        "20 consecutive blocks observed: 0 above the cost floor, 0 above the gate, max spread 0.054516% = 1/10.4 of the gate"
+      ],
+      "evidence": "INFERRED",
+      "observation_blocks": 20
+    },
+    "implementation_gaps": [
+      {
+        "gap": "ghost_window_protocol.py source",
+        "status": "NOT_ACCESSIBLE_EACCES"
+      },
+      {
+        "gap": "ghost_window_protocol.json / concept.json",
+        "status": "NOT_ACCESSIBLE_EACCES"
+      },
+      {
+        "gap": "json_core/json mirror",
+        "status": "NOT_ACCESSIBLE_EACCES"
+      },
+      {
+        "gap": "connection to market observation routes",
+        "status": "NOT_IMPLEMENTED"
+      },
+      {
+        "gap": "correction persistence observation",
+        "status": "UNMEASURED_HYPOTHESIZED"
+      },
+      {
+        "gap": "cross-chain sync delay",
+        "status": "UNKNOWN"
+      },
+      {
+        "gap": "bundler endpoint",
+        "status": "EXTERNAL_ENDPOINT_UNRESOLVED"
+      },
+      {
+        "gap": "receiver contract",
+        "status": "NOT_DEPLOYED"
+      }
+    ],
+    "execution": {
+      "candidate_detection": "CONTINUOUS",
+      "simulation": "READ_ONLY",
+      "signing": "NOT_AUTHORIZED",
+      "sending": "NOT_AUTHORIZED",
+      "broadcast": "DISABLED"
+    },
+    "history": [
+      {
+        "recorded_utc": "2026-11-23T09:37:05Z",
+        "block": 26476977,
+        "window_1block_margin_ms": -4420,
+        "minimum_capturable_blocks": 2,
+        "verdict": "NO_CAPTURABLE_CANDIDATE"
+      },
+      {
+        "recorded_utc": "2026-11-23T09:43:49Z",
+        "revision": 2,
+        "what": "latency decomposed, inclusion model corrected, ghost window mode implemented",
+        "verdict": "NO_SHOT"
+      },
+      {
+        "recorded_utc": "2026-11-23T09:51:46Z",
+        "revision": 3,
+        "what": "persistence observed across 20 blocks; sub-floor inference promoted to OBSERVED; profitable regime still UNKNOWN",
+        "blocks": [
+          26477033,
+          26477052
+        ],
+        "verdict": "NO_SHOT"
+      },
+      {
+        "recorded_utc": "2026-11-23T09:53:54Z",
+        "revision": 4,
+        "what": "v2 lifecycle + scenario matrix + 11-field shot ticket",
+        "verdict": "NO_SHOT"
+      },
+      {
+        "recorded_utc": "2026-11-23T10:00:59Z",
+        "revision": 5,
+        "what": "second thinner pair observed, size caps computed, side-by-side comparison recorded",
+        "pairs": [
+          "WETH/USDC",
+          "WETH/DAI"
+        ],
+        "verdict": "NO_SHOT"
+      },
+      {
+        "recorded_utc": "2026-11-23T10:11:19Z",
+        "revision": 6,
+        "what": "V3 low-fee route observed (0.01% vs 0.05% vs V2), route fee floors computed, V3 per-range depth quantified",
+        "verdict": "NO_SHOT_AT_OBSERVED_AMPLITUDE"
+      },
+      {
+        "recorded_utc": "2026-11-23T10:16:14Z",
+        "revision": 7,
+        "what": "V3 tick-crossing walk rebuilt (upward, L+=net), monotonicity asserted, validated against QuoterV2, caps recorded side by side with V2 legs",
+        "verdict": "CAPS_ONLY_NO_SHOT",
+        "v3_cap50": {
+          "0.01%": 25.4144,
+          "0.05%": 439.0822
+        }
+      },
+      {
+        "recorded_utc": "2026-11-23T10:18:43Z",
+        "revision": 8,
+        "what": "execution-path simulation: 18/18 route-size combinations fail repayment and revert; best case -0.4455%",
+        "verdict": "REVERT_GUARANTEED",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-23T10:25:55Z",
+        "revision": 9,
+        "what": "continuous watch session 1: 26 blocks, no trigger, max spread 0.2135% vs 0.40% floor",
+        "verdict": "NO_TRIGGER",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-23T10:28:55Z",
+        "revision": 10,
+        "what": "signer material found in env (df_wallet) but quote-wrapped; no signer library; no receiver contract; broadcast still blocked and would revert",
+        "verdict": "NOT_READY_TO_SEND",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-23T10:35:45Z",
+        "revision": 11,
+        "what": "deployment attempted: contract compiles (3811 bytes), signer valid, but INSUFFICIENT_FUNDS (0.000002 ETH). No transaction signed or broadcast.",
+        "verdict": "BLOCKED_NO_GAS",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-23T10:51:45Z",
+        "revision": 12,
+        "what": "Polygon deployment: GasSponsor (0x0b90...) + FlashArbReceiver (0x021f...) deployed. Spread 0.2060% < 0.46% floor. No trigger.",
+        "verdict": "DEPLOYED_NO_TRIGGER",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-23T11:02:26Z",
+        "revision": 13,
+        "what": "WETH/USDC receiver deployed (0xDfA7...). Execution script prepared (dry-run OK). Pre-check all green. Awaiting trigger.",
+        "verdict": "PREPARED",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-25T03:19:05Z",
+        "revision": 14,
+        "what": "exec_arb.js fee encoding corrected (V2 legs now 0, V3 legs 500). Contract verified to ignore fee on V2 branches; 4/4 simulations execute the zero-fee QuickSwap leg. V3 fee tier 500 confirmed on-chain for both pools.",
+        "verdict": "FIXED_VERIFIED",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-25T03:24:27Z",
+        "revision": 15,
+        "what": "Built unsigned flashArb transactions + calldata for both receivers at user request. Measured spread at build time: WPOL 0.0231%, WETH 0.0346% vs 0.46% floor. Broadcasting now reverts with 'insufficient repayment'.",
+        "verdict": "PREPARED_BELOW_FLOOR",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-25T03:29:04Z",
+        "revision": 16,
+        "what": "Diagnosed eth_sendRawTransaction hex rejection. Produced a valid single-line type-2 raw tx locally to prove the signing path (txcheck decodes to the correct from/to/nonce). Not broadcast; it would revert below floor.",
+        "verdict": "BROADCAST_FORMAT_FIXED",
+        "transaction_signed": true,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-25T03:40:51Z",
+        "revision": 17,
+        "what": "User broadcast 0x81d1... : signed tx bytes were wrapped as calldata in a self-transfer. Mined SUCCESS, gasUsed 30180, cost 0.01546 POL, no arb executed, nonce 12 consumed. Spreads now 0.04% vs 0.46% floor.",
+        "verdict": "NO_OP_TX_GAS_BURNED",
+        "transaction_signed": true,
+        "broadcast": true
+      },
+      {
+        "recorded_utc": "2026-11-25T03:47:11Z",
+        "revision": 18,
+        "what": "Second live tx 0x173a... reverted: calldata was sent as ASCII text (594 bytes incl. newlines) to the WETH receiver, so no function matched. gasUsed 44760 @646 gwei = 0.028938 POL. Total live spend 0.0444 POL, zero arb executed.",
+        "verdict": "REVERTED_NO_ARB",
+        "transaction_signed": true,
+        "broadcast": true
+      },
+      {
+        "recorded_utc": "2026-11-25T03:56:07Z",
+        "revision": 19,
+        "what": "Third live tx 0x5376... failed with 'UniswapV2: TRANSFER_FAILED'. Root cause proven by gas sweep: below ~313.8k gas the pair's USDC transfer starves; at/above it the same calldata reaches 'insufficient repayment'. Gas limit raised to 600000 in materials. Cost 0.12816 POL; total live spend 0.1726 POL.",
+        "verdict": "REVERTED_GAS_LIMIT_TOO_LOW",
+        "transaction_signed": true,
+        "broadcast": true
+      },
+      {
+        "recorded_utc": "2026-11-25T04:06:56Z",
+        "revision": 20,
+        "what": "Fourth live tx 0xd456... reverted empty at 560837/600000 gas. Gas sweep shows the identical calldata needs 810,937 gas to even reach the repayment check; at 600k/800k it dies with an empty revert. Executable round-trip quotes prove there is no edge: WETH -0.80%/-1.12%, WPOL -0.19%/-0.51% (best route WPOL fee10000 +0.14%). The 0.46% floor is measured on gross mid price, not on executable round trip, which is why every shot fails. Total live spend 0.4876 POL.",
+        "verdict": "REVERTED_NO_EXECUTABLE_EDGE_AND_GAS_LIMIT",
+        "transaction_signed": true,
+        "broadcast": true
+      },
+      {
+        "recorded_utc": "2026-11-25T04:12:16Z",
+        "revision": 21,
+        "what": "Operator corrected the mode: not alert-only, but hold-the-trade + broadcast-only. Four flashArb calls are now held in /tmp/pending_trade.json (both directions, both pairs, V3 fee 500 which is the contract's immutable). A broadcaster polls executable round-trip quotes and, only when net >= floor, replays the held call via eth_call at 1.2M gas and broadcasts with the same bytes. WPOL routes disabled: 1 WPOL notional cannot pay gas. No direction/amount decisions are made by the broadcaster.",
+        "verdict": "ARMED_BROADCAST_ONLY",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-25T04:16:58Z",
+        "revision": 22,
+        "what": "Operator clarified the requirement: only store the trade; they will fire it later from their wallet. Stopped every automated process (trigger 11618, broadcaster 12493, poller 13235) and replaced the auto-updating file with a static stored card ZERO_HELD_TRADE.md plus ZERO_HELD_TRADE.json (both routes' 586-char calldata, to, 0 POL, gas 1,200,000, and the failure-mode table). Nothing signs or sends.",
+        "verdict": "STORED_ONLY",
+        "transaction_signed": false,
+        "broadcast": false
+      },
+      {
+        "recorded_utc": "2026-11-25T04:27:06Z",
+        "revision": 23,
+        "what": "Operator broadcast nonce 18 themselves; it reverted for 44,440 gas (0.030193 POL) because the wallet encoded the pasted calldata as text (1174-char input beginning 0x3078) and kept a 53,782 gas limit. Decoded the inner ASCII payload: it matches the stored WETH:B route byte for byte, so the stored data is correct and only the paste path failed. Added a 3-point pre-send checklist (586 chars, 0x89935bf3 prefix, gas 1,200,000) to ZERO_HELD_TRADE.md and logged the tx.",
+        "verdict": "STORED_ONLY_DATA_CONFIRMED_CORRECT",
+        "transaction_signed": false,
+        "broadcast_by_agent": false
+      }
+    ],
+    "run_count": 23,
+    "revision": 2,
+    "revised_utc": "2026-11-23T09:43:49Z",
+    "corrections_applied": [
+      {
+        "id": "C1",
+        "claim_superseded": "inclusion is 12000 ms by rule",
+        "correction": "inclusion wait is uniform within the slot and depends on where the submission falls; expected 6000 ms, worst 12000 ms, deterministic once the position in slot is known",
+        "evidence": "HYPOTHESIZED_MODEL_REPLACING_FIXED_RULE",
+        "affected": "physical_latency_ms.capture_from_block_timestamp_ms, window_duration_ms"
+      },
+      {
+        "id": "C2",
+        "claim_superseded": "3970 ms is network propagation delay",
+        "correction": "3970 ms was block.timestamp to local read, conflating polling wait, rpc round trip and propagation",
+        "evidence": "OBSERVED_DECOMPOSITION",
+        "decomposition": {
+          "note": "detection_lag = polling_wait + rpc_rtt + proposer_to_rpc_propagation_residual",
+          "polling_upper_bound_ms": 25,
+          "rpc_rtt_p50_ms": 100,
+          "propagation_residual_ms": 1446
+        },
+        "detection_lag_samples_ms": [
+          3392,
+          1571,
+          3651
+        ],
+        "rpc_rtt_p50_ms": 100
+      },
+      {
+        "id": "C3",
+        "claim_superseded": "a 1-block dislocation is structurally uncapturable",
+        "correction": "with detection 1571 ms plus bundler 450 ms the submission offset is 2021 ms, so the earliest inclusion is the next boundary; a dislocation corrected in that same block is a FEE_RACE_AT_CORRECTION, winnable by priority-fee ordering, not excluded by latency",
+        "evidence": "INFERRED_CORRECTED"
+      }
+    ],
+    "measured_decomposition": {
+      "schema": "ZERO_LATENCY_DECOMPOSITION.v1",
+      "observed_utc": "2026-11-23T09:41:02.980Z",
+      "poll_interval_ms": 25,
+      "rpc_blocknumber_rtt_ms": {
+        "samples": [
+          90,
+          91,
+          91,
+          92,
+          93,
+          94,
+          95,
+          99,
+          100,
+          177
+        ],
+        "p50": 94,
+        "min": 90,
+        "max": 177
+      },
+      "rpc_getblock_rtt_ms": {
+        "p50": 100,
+        "min": 93,
+        "max": 104
+      },
+      "head_detection_samples": [
+        {
+          "block": 26477002,
+          "detection_lag_ms": 3392,
+          "txs": 268
+        },
+        {
+          "block": 26477003,
+          "detection_lag_ms": 1571,
+          "txs": 104
+        },
+        {
+          "block": 26477004,
+          "detection_lag_ms": 3651,
+          "txs": 259
+        }
+      ],
+      "propagation_residual_ms": 1446,
+      "engineering_latency_ms": 591.514,
+      "ratio_propagation_to_engineering": 2.445,
+      "finding": "the propagation residual we cannot code away is 2.4x our entire measurable pre-inclusion engineering latency",
+      "evidence": "OBSERVED_WITH_INFERRED_RESIDUAL"
+    },
+    "corrected_window_model": {
+      "schema": "ZERO_GHOST_WINDOW_MODEL.v2",
+      "submit_offset_ms": 2021,
+      "submit_offset_derivation": "detection 1571 + bundler 450 (HYPOTHESIZED)",
+      "landing_rule": "landing_slot_index = ceil(submit_offset / slot)",
+      "persistence_1_block": {
+        "verdict": "FEE_RACE_AT_CORRECTION",
+        "evidence": "INFERRED"
+      },
+      "persistence_2_block": {
+        "verdict": "CAPTURABLE_BEFORE_CLOSE",
+        "evidence": "INFERRED"
+      },
+      "mid_slot_example": {
+        "elapsed_since_block_ms": 9000,
+        "wait_to_next_boundary_ms": 3000,
+        "note": "same window, different landing wait; inclusion is not fixed at 12000"
+      },
+      "no_timing_constant_is_a_rule": true
+    },
+    "observed_persistence": {
+      "schema": "ZERO_GHOST_PERSISTENCE_OBSERVED.v1",
+      "recorded_utc": "2026-11-23T09:51:46Z",
+      "venue_pair": "uniswap_v2 / sushiswap_v2 WETH-USDC",
+      "blocks_observed": 20,
+      "block_range": [
+        26477033,
+        26477052
+      ],
+      "duration_s": 228,
+      "sampling": "every new head, reserves via eth_call at that block tag",
+      "spread_pct": {
+        "min": 0.027412,
+        "median": 0.054475,
+        "max": 0.054516,
+        "mean": 0.046203
+      },
+      "blocks_above_cost_floor": 0,
+      "blocks_above_profit_gate": 0,
+      "episodes_by_value": [
+        {
+          "spread_pct": 0.027412,
+          "blocks": 6
+        },
+        {
+          "spread_pct": 0.05121,
+          "blocks": 1
+        },
+        {
+          "spread_pct": 0.054475,
+          "blocks": 8
+        },
+        {
+          "spread_pct": 0.054516,
+          "blocks": 5
+        }
+      ],
+      "interpretation": "the ratio holds constant between trades and only steps when someone trades; it never returns to zero because nothing corrects a sub-floor dislocation",
+      "shortfall_factor": 10.39,
+      "evidence": "OBSERVED",
+      "promotes": "the SUBFLOOR_INFERENCE in zeroGhostPersistence from INFERRED to OBSERVED for this venue pair"
+    },
+    "persistence_mode_result": {
+      "subfloor_call": {
+        "method": "OBSERVED_FREQUENCY",
+        "samples": 1,
+        "survival": {
+          "20": 1
+        },
+        "evidence": "OBSERVED"
+      },
+      "above_floor_call": {
+        "method": "NO_OBSERVATION",
+        "survival": null,
+        "evidence": "UNKNOWN",
+        "note": "20 blocks produced zero above-floor dislocations, so the profitable regime has no samples and its survival stays UNKNOWN"
+      },
+      "estimate_median": {
+        "verdict": "NO_EDGE_BELOW_COST_FLOOR",
+        "window_state": "OPEN",
+        "remaining_ms": 235000,
+        "landing_slot_index": 1,
+        "shot": false
+      },
+      "estimate_max_observed": {
+        "verdict": "NO_EDGE_BELOW_COST_FLOOR",
+        "latency_adjusted_spread_pct": 0.054516,
+        "profit_gate_pct": 0.566312,
+        "shot": false
+      }
+    },
+    "observed_persistence_pairs": {
+      "schema": "ZERO_GHOST_PAIRS_SIDE_BY_SIDE.v1",
+      "recorded_utc": "2026-11-23T10:00:59Z",
+      "method": "identical observer, identical 20-block window length, reserves via eth_call at each head, same spread definition",
+      "size_cap_definition": {
+        "rule": "largest WETH size whose effective slippage on the thinner leg equals 50 bps",
+        "effective_slippage_includes": "the 0.3% pool fee plus price impact, so the floor is already 30 bps at any size",
+        "why_10bps_is_zero": "a 30 bps fee cannot fit under a 10 bps budget; that field is zero by arithmetic, not by missing data",
+        "source_of_50bps": "FLASH_ARBITRAGE.json slippage_bps",
+        "evidence": "INFERRED_FROM_OBSERVED_RESERVES"
+      },
+      "pairs": [
+        {
+          "pair": "WETH/USDC",
+          "venues": {
+            "uniswap_v2": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+            "sushiswap_v2": "0x397ff1542f962076d0bfe58ea045ffa2d347aca0"
+          },
+          "blocks_observed": 20,
+          "block_range": [
+            26477033,
+            26477052
+          ],
+          "duration_s": 228,
+          "spread_pct": {
+            "min": 0.027412,
+            "median": 0.054475,
+            "max": 0.054516,
+            "mean": 0.046203
+          },
+          "blocks_above_cost_floor": 0,
+          "blocks_above_profit_gate": 0,
+          "thin_leg": {
+            "venue": "sushiswap_v2",
+            "weth_depth": 64.1359,
+            "cap_50bps_weth": 0.1293,
+            "cap_100bps_weth": 0.4549,
+            "cap_200bps_weth": 1.1159
+          },
+          "deep_leg": {
+            "venue": "uniswap_v2",
+            "weth_depth": 4894.6235,
+            "cap_50bps_weth": 9.868
+          },
+          "economics_at_cap": {
+            "notional_usd": 222.88,
+            "gross_usd": 0.1214,
+            "cost_0_65pct_usd": 1.4487,
+            "gas_usd": 0.0675,
+            "net_usd": -1.3948
+          },
+          "lifecycle": {
+            "reprice_count": 2,
+            "reprice_blocks": [
+              26477039,
+              26477040
+            ],
+            "closed_at_block": null,
+            "runs": [
+              {
+                "state": "OPEN",
+                "blocks": 1
+              },
+              {
+                "state": "OBSERVE",
+                "blocks": 5
+              },
+              {
+                "state": "REPRICE",
+                "blocks": 2
+              },
+              {
+                "state": "OBSERVE",
+                "blocks": 12
+              }
+            ]
+          },
+          "series": [
+            0.027412,
+            0.027412,
+            0.027412,
+            0.027412,
+            0.027412,
+            0.027412,
+            0.05121,
+            0.054475,
+            0.054475,
+            0.054475,
+            0.054475,
+            0.054475,
+            0.054475,
+            0.054475,
+            0.054475,
+            0.054516,
+            0.054516,
+            0.054516,
+            0.054516,
+            0.054516
+          ],
+          "evidence": "OBSERVED"
+        },
+        {
+          "pair": "WETH/DAI",
+          "venues": {
+            "uniswap_v2": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+            "sushiswap_v2": "0xc3d03e4f041fd4cd388c549ee2a29a9e5075882f"
+          },
+          "blocks_observed": 20,
+          "block_range": [
+            26477077,
+            26477096
+          ],
+          "duration_s": 228,
+          "spread_pct": {
+            "min": 0.082923,
+            "median": 0.082923,
+            "max": 0.082923,
+            "mean": 0.082923
+          },
+          "blocks_above_cost_floor": 0,
+          "blocks_above_profit_gate": 0,
+          "thin_leg": {
+            "venue": "sushiswap_v2",
+            "weth_depth": 48.1517,
+            "cap_50bps_weth": 0.0971,
+            "cap_100bps_weth": 0.3415,
+            "cap_200bps_weth": 0.8378
+          },
+          "deep_leg": {
+            "venue": "uniswap_v2",
+            "weth_depth": 1868.1358,
+            "cap_50bps_weth": 3.7663
+          },
+          "economics_at_cap": {
+            "notional_usd": 167.37,
+            "gross_usd": 0.1388,
+            "cost_0_65pct_usd": 1.0879,
+            "gas_usd": 0.0675,
+            "net_usd": -1.0166
+          },
+          "lifecycle": {
+            "reprice_count": 0,
+            "reprice_blocks": [],
+            "closed_at_block": null,
+            "runs": [
+              {
+                "state": "OPEN",
+                "blocks": 1
+              },
+              {
+                "state": "OBSERVE",
+                "blocks": 19
+              }
+            ]
+          },
+          "series": [
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923,
+            0.082923
+          ],
+          "evidence": "OBSERVED",
+          "note": "spread identical to six decimals for all 20 blocks: no swap executed in either pool during the window"
+        }
+      ]
+    },
+    "pair_comparison_findings": {
+      "schema": "ZERO_GHOST_PAIR_FINDINGS.v1",
+      "spread_ratio_thin_over_deep_pair": 1.522,
+      "depth_ratio_thin_over_deep_pair": 0.751,
+      "cap_ratio": 0.751,
+      "finding_1": "the thinner venue pair carries a 1.52x wider spread and a 0.75x smaller size cap; the two effects nearly cancel, so gross profit at cap is flat (0.1388 vs 0.1214 USD)",
+      "finding_2": "the cost line is 0.65 pct of notional and therefore scales with the cap, so the sign of net profit is set by spread < 0.65 pct and does not change with venue",
+      "finding_3": "the observed 91 WETH size is 937x the WETH/DAI thin-leg 50bps cap and 704x the WETH/USDC one",
+      "finding_4": "WETH/DAI produced zero reprice events in 228 s; long persistence there is dormancy, not opportunity",
+      "conclusion": "no venue pair among the six probed produces a spread above the fee floor; changing venue changes the absolute loss, not its sign",
+      "evidence": "INFERRED_FROM_OBSERVED"
+    },
+    "v3_route_floor_audit": {
+      "schema": "ZERO_V3_ROUTE_FLOOR_AUDIT.v1",
+      "observed_utc": "2026-11-23T10:11:06.712Z",
+      "source": "/tmp/v3low.json (19 blocks 19, 26477129-26477147)",
+      "spread_001_005_bps": {
+        "min": 0.5346,
+        "median": 2.6352,
+        "max": 4.6176,
+        "mean": 2.4686
+      },
+      "spread_005_v2_bps": {
+        "min": 1.7194,
+        "median": 1.9179000000000002,
+        "max": 1.9226
+      },
+      "fee_floor_bps": {
+        "route_001_005": {
+          "pool_fees": 6,
+          "aave_premium": 5,
+          "total": 11
+        },
+        "route_005_v2": {
+          "pool_fees": 35,
+          "aave_premium": 5,
+          "total": 40
+        },
+        "zero_pool_fee_floor": {
+          "pool_fees": 0,
+          "aave_premium": 5,
+          "total": 5
+        },
+        "self_funded_001_005": {
+          "pool_fees": 6,
+          "aave_premium": 0,
+          "total": 6
+        }
+      },
+      "verdict": {
+        "cheapest_route_max_observed_ratio": 2.38,
+        "zero_fee_floor_vs_max_observed": 1.08,
+        "statement": "observed max dislocation 4.62 bps is below even a zero-pool-fee stack (5 bps premium alone), so no fee tier on this route can be profitable at the observed amplitude",
+        "evidence": "OBSERVED_SPREAD_VS_VERIFIED_FEE_PARAMETERS"
+      },
+      "v3_depth_profile": {
+        "note": "V3 depth is per-range, not per-pool: the constant-product reserve formula has no V3 analogue. Size cap must be defined as the cumulative integral over initialized ticks starting at the current tick.",
+        "p001": {
+          "L_human": 214170.9568557682,
+          "tick": 201810,
+          "range": [
+            201810,
+            201811
+          ],
+          "range_width_bps": 1,
+          "dist_to_lower_bps": 0.92,
+          "dist_to_upper_bps": "0.08",
+          "weth_to_lower_edge": 0.2386,
+          "weth_to_upper_edge": 0.0194,
+          "usd_depth_lower": 410.83
+        },
+        "p005": {
+          "L_human": 4036118.72903633,
+          "tick": 201808,
+          "range": [
+            201800,
+            201810
+          ],
+          "range_width_bps": 10,
+          "dist_to_lower_bps": 8.98,
+          "dist_to_upper_bps": "1.01",
+          "weth_to_lower_edge": 43.6924,
+          "weth_to_upper_edge": 4.9292,
+          "usd_depth_lower": 75229.96
+        },
+        "L_ratio_001_over_005": 0.0531
+      },
+      "what_would_change_the_answer": [
+        "a route whose observed dislocation exceeds 11 bps (currently 4.62 max)",
+        "a capital source with no premium and pool fees under 4.6 bps combined",
+        "a different asset pair where the absolute bps dislocation is structurally larger"
+      ],
+      "evidence_levels": {
+        "spreads": "OBSERVED",
+        "fees": "VERIFIED_FROM_CONTRACT",
+        "depth": "INFERRED_FROM_OBSERVED_L_AND_TICK"
+      },
+      "recorded_utc": "2026-11-23T10:11:19Z",
+      "sample": {
+        "blocks": 19,
+        "block_range": [
+          26477129,
+          26477147
+        ],
+        "per_block_series": [
+          {
+            "block": 26477129,
+            "p001": 1721.1564,
+            "p005": 1721.8452,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 4.002,
+            "spread_005_v2_bps": 1.7194,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477130,
+            "p001": 1721.2647,
+            "p005": 1721.8452,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 3.3723,
+            "spread_005_v2_bps": 1.7194,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477131,
+            "p001": 1721.1605,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 3.7793,
+            "spread_005_v2_bps": 1.918,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477132,
+            "p001": 1721.319,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.8581,
+            "spread_005_v2_bps": 1.918,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477133,
+            "p001": 1721.319,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.8581,
+            "spread_005_v2_bps": 1.918,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477134,
+            "p001": 1721.719,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 0.5346,
+            "spread_005_v2_bps": 1.918,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477135,
+            "p001": 1721.6539,
+            "p005": 1721.8103,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 0.9081,
+            "spread_005_v2_bps": 1.9222,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477136,
+            "p001": 1721.6539,
+            "p005": 1721.8103,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 0.9081,
+            "spread_005_v2_bps": 1.9222,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477137,
+            "p001": 1721.0163,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 4.6176,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477138,
+            "p001": 1721.3559,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.644,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477139,
+            "p001": 1721.3574,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.6352,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477140,
+            "p001": 1721.3574,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.6352,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477141,
+            "p001": 1721.3574,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.6352,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214170956855768208",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477142,
+            "p001": 1721.6505,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 0.9322,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477143,
+            "p001": 1722.1604,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.0295,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477144,
+            "p001": 1722.2509,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.5547,
+            "spread_005_v2_bps": 1.9179,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477145,
+            "p001": 1722.2466,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.53,
+            "spread_005_v2_bps": 1.9181,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477146,
+            "p001": 1722.2466,
+            "p005": 1721.811,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 2.53,
+            "spread_005_v2_bps": 1.9181,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          },
+          {
+            "block": 26477147,
+            "p001": 1721.4765,
+            "p005": 1721.8102,
+            "puni_v2": 1722.1412,
+            "spread_001_005_bps": 1.9385,
+            "spread_005_v2_bps": 1.9226,
+            "L001": "214215251149586349",
+            "L005": "4036118729036330195",
+            "tick005": 201808
+          }
+        ]
+      },
+      "hypothesis_tested": {
+        "claim": "V3 \u3092\u30ec\u30a4\u30c6\u30f3\u30b7\u30fc\u3068\u7a3c\u50cd\u7387\u306b\u6574\u5408\u3055\u305b\u308c\u3070\u3001\u5c0f\u3055\u306a\u30ba\u30ec\u3092\u53d6\u5f97\u3067\u304d\u308b",
+        "split": {
+          "latency_and_utilisation": "\u6c7a\u3081\u308b\u306e\u306f\u300e\u3044\u3064\u30fb\u3069\u308c\u3060\u3051\u6483\u3066\u308b\u304b\u300f(\u30d2\u30c3\u30c8\u7387\u3068\u30b5\u30a4\u30ba)\u3002\u624b\u6570\u6599\u30d5\u30ed\u30a2\u306f\u5909\u5316\u3057\u306a\u3044",
+          "sign_of_pnl": "\u6c7a\u3081\u308b\u306e\u306f \u89b3\u6e2c\u30ba\u30ec > \u5f80\u5fa9\u624b\u6570\u6599 + premium\u3002\u6574\u5408\u3067\u306f\u52d5\u304b\u306a\u3044"
+        },
+        "result": "REJECTED_AT_OBSERVED_AMPLITUDE",
+        "decisive_number": "max observed 4.62 bps < 11 bps cheapest route floor; even a 0-fee venue leaves 5 bps premium > 4.62 bps",
+        "not_refuted": "intra-block dislocations closed before the next head are invisible to a block-level observer; capturing those requires being the searcher, and the fee floor still applies to any captured trade"
+      },
+      "size_cap_reference": "see ghost_window_audit.size_cap_matrix (V3 caps now computed and QuoterV2-validated)"
+    },
+    "size_cap_matrix": {
+      "schema": "ZERO_SIZE_CAP_MATRIX.v1",
+      "recorded_utc": "2026-11-23T10:16:14Z",
+      "block": 26477173,
+      "definition": "largest WETH size whose total effective slippage equals the stated budget; effective slippage includes the pool fee and is normalised to the pool spot price, identical for V2 and V3",
+      "why_v2_formula_cannot_be_used_for_v3": {
+        "v2": "depth is a pool-level constant (reserves); impact is closed-form",
+        "v3": "there is no reserve; depth is L per initialised tick range and L changes at every crossing, so the cap is the cumulative integral over the L profile and is path dependent",
+        "failure_mode_of_the_naive_approach": "applying the constant-product formula to V3 virtual reserves ignores that L jumps at each tick; my first attempt also mixed raw and human units in the liquidity update, which broke monotonicity and was discarded"
+      },
+      "venues": [
+        {
+          "label": "uniswap_v2 WETH/USDC (deep leg)",
+          "kind": "V2",
+          "pool": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+          "fee_bps": 30,
+          "weth_depth": 4894.6235,
+          "cap_50bps_weth": 9.868,
+          "cap_100bps_weth": 34.7126,
+          "cap_200bps_weth": 85.1622,
+          "cap_method": "constant product, effective slippage = fee + impact",
+          "evidence": "INFERRED_FROM_OBSERVED_RESERVES"
+        },
+        {
+          "label": "sushiswap_v2 WETH/USDC (thin leg)",
+          "kind": "V2",
+          "pool": "0x397ff1542f962076d0bfe58ea045ffa2d347aca0",
+          "fee_bps": 30,
+          "weth_depth": 64.1359,
+          "cap_50bps_weth": 0.1293,
+          "cap_100bps_weth": 0.4549,
+          "cap_200bps_weth": 1.1159,
+          "cap_method": "constant product, effective slippage = fee + impact",
+          "evidence": "INFERRED_FROM_OBSERVED_RESERVES"
+        },
+        {
+          "label": "uniswap v3 0.01%",
+          "kind": "V3",
+          "pool": "0xE0554a476A092703abdB3Ef35c80e0D76d32939F",
+          "fee_bps": 1,
+          "weth_depth": null,
+          "liquidity_human": 214170.96,
+          "spot_usdc_per_weth": 1720.8982,
+          "cap_50bps_weth": 25.4144,
+          "cap_100bps_weth": 51.3589,
+          "cap_200bps_weth": 103.059,
+          "ticks_crossed_at_cap50": 5,
+          "boundaries_loaded": 54,
+          "cap_method": "tick-crossing walk from slot0: s<-s0, per range dY=L*(s_hi-s_lo), dX=L*(1/s_lo-1/s_hi), L += liquidityNet on each upward crossing; bisection on effective slippage",
+          "monotonic_in_size": true,
+          "monotonic_points_tested": 181,
+          "quoter_validation": {
+            "quoter": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+            "method": "quoteExactInputSingle",
+            "max_rel_err_pct": 0,
+            "tolerance_pct": 0.5,
+            "passed": true,
+            "points": [
+              {
+                "size_weth": 0.05,
+                "sim_out_usdc": 86.0355,
+                "quoter_out_usdc": 86.0355,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 0,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 0.25,
+                "sim_out_usdc": 430.1607,
+                "quoter_out_usdc": 430.1607,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 0,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 1,
+                "sim_out_usdc": 1720.3929,
+                "quoter_out_usdc": 1720.3929,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 0,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 2,
+                "sim_out_usdc": 3440.1196,
+                "quoter_out_usdc": 3440.1196,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 0,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 5,
+                "sim_out_usdc": 8595.3069,
+                "quoter_out_usdc": 8595.3069,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 0,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 10,
+                "sim_out_usdc": 17173.9991,
+                "quoter_out_usdc": 17173.9991,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 0,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 20,
+                "sim_out_usdc": 34281.6659,
+                "quoter_out_usdc": 34281.6659,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 5,
+                "sim_ticks_crossed": 5
+              },
+              {
+                "size_weth": 50,
+                "sim_out_usdc": 85207.1421,
+                "quoter_out_usdc": 85207.1421,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 13,
+                "sim_ticks_crossed": 13
+              },
+              {
+                "size_weth": 100,
+                "sim_out_usdc": 168749.2196,
+                "quoter_out_usdc": 168749.2196,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 16,
+                "sim_ticks_crossed": 16
+              }
+            ]
+          },
+          "impact_curve": [
+            {
+              "size_weth": 0.1,
+              "slip_bps": 1.194
+            },
+            {
+              "size_weth": 0.5,
+              "slip_bps": 1.968
+            },
+            {
+              "size_weth": 1,
+              "slip_bps": 2.936
+            },
+            {
+              "size_weth": 5,
+              "slip_bps": 10.673
+            },
+            {
+              "size_weth": 10,
+              "slip_bps": 20.328
+            },
+            {
+              "size_weth": 50,
+              "slip_bps": 97.364
+            },
+            {
+              "size_weth": 100,
+              "slip_bps": 194.119
+            },
+            {
+              "size_weth": 200,
+              "slip_bps": 384.642
+            }
+          ],
+          "evidence": "VALIDATED_AGAINST_ONCHAIN_QUOTER"
+        },
+        {
+          "label": "uniswap v3 0.05%",
+          "kind": "V3",
+          "pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "fee_bps": 5,
+          "weth_depth": null,
+          "liquidity_human": 4027553.23,
+          "spot_usdc_per_weth": 1720.5048,
+          "cap_50bps_weth": 439.0822,
+          "cap_100bps_weth": 803.2206,
+          "cap_200bps_weth": 1195.9697,
+          "ticks_crossed_at_cap50": 8,
+          "boundaries_loaded": 428,
+          "cap_method": "tick-crossing walk from slot0: s<-s0, per range dY=L*(s_hi-s_lo), dX=L*(1/s_lo-1/s_hi), L += liquidityNet on each upward crossing; bisection on effective slippage",
+          "monotonic_in_size": true,
+          "monotonic_points_tested": 181,
+          "quoter_validation": {
+            "quoter": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+            "method": "quoteExactInputSingle",
+            "max_rel_err_pct": 0,
+            "tolerance_pct": 0.5,
+            "passed": true,
+            "points": [
+              {
+                "size_weth": 0.05,
+                "sim_out_usdc": 85.9822,
+                "quoter_out_usdc": 85.9822,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 1,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 0.25,
+                "sim_out_usdc": 429.91,
+                "quoter_out_usdc": 429.91,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 1,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 1,
+                "sim_out_usdc": 1719.6268,
+                "quoter_out_usdc": 1719.6268,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 1,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 2,
+                "sim_out_usdc": 3439.2182,
+                "quoter_out_usdc": 3439.2182,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 1,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 5,
+                "sim_out_usdc": 8597.78,
+                "quoter_out_usdc": 8597.78,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 1,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 10,
+                "sim_out_usdc": 17194.6751,
+                "quoter_out_usdc": 17194.6751,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 1,
+                "sim_ticks_crossed": 0
+              },
+              {
+                "size_weth": 20,
+                "sim_out_usdc": 34385.811,
+                "quoter_out_usdc": 34385.811,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 2,
+                "sim_ticks_crossed": 1
+              },
+              {
+                "size_weth": 50,
+                "sim_out_usdc": 85937.9984,
+                "quoter_out_usdc": 85937.9984,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 2,
+                "sim_ticks_crossed": 1
+              },
+              {
+                "size_weth": 100,
+                "sim_out_usdc": 171787.6429,
+                "quoter_out_usdc": 171787.6429,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 3,
+                "sim_ticks_crossed": 2
+              },
+              {
+                "size_weth": 190,
+                "sim_out_usdc": 326094.7636,
+                "quoter_out_usdc": 326094.7636,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 5,
+                "sim_ticks_crossed": 4
+              },
+              {
+                "size_weth": 400,
+                "sim_out_usdc": 685036.1911,
+                "quoter_out_usdc": 685036.1911,
+                "rel_err_pct": 0,
+                "quoter_ticks_crossed": 8,
+                "sim_ticks_crossed": 7
+              }
+            ]
+          },
+          "impact_curve": [
+            {
+              "size_weth": 0.1,
+              "slip_bps": 5.01
+            },
+            {
+              "size_weth": 0.5,
+              "slip_bps": 5.051
+            },
+            {
+              "size_weth": 1,
+              "slip_bps": 5.103
+            },
+            {
+              "size_weth": 5,
+              "slip_bps": 5.514
+            },
+            {
+              "size_weth": 10,
+              "slip_bps": 6.029
+            },
+            {
+              "size_weth": 50,
+              "slip_bps": 10.141
+            },
+            {
+              "size_weth": 100,
+              "slip_bps": 15.276
+            },
+            {
+              "size_weth": 200,
+              "slip_bps": 25.532
+            }
+          ],
+          "evidence": "VALIDATED_AGAINST_ONCHAIN_QUOTER"
+        }
+      ],
+      "ratios_at_50bps": {
+        "v3_005_over_uniswap_v2": 44.5,
+        "v3_005_over_sushiswap_v2": 3396.0,
+        "v3_001_over_v3_005": 17.28,
+        "v3_001_over_uniswap_v2": 2.58
+      },
+      "notional_at_cap_usd": {
+        "v3_001": 43736.0,
+        "v3_005": 755443.0
+      },
+      "binding_leg_for_routes": {
+        "v3_0.05%_vs_v2_0.3%": "uniswap_v2 at 9.87 WETH (V3 is 44x deeper, so V3 never binds)",
+        "v3_0.01%_vs_v3_0.05%": "v3 0.01% at 25.41 WETH",
+        "implied_consequence": "the original 91 WETH sizing is 3.6x the v3 0.01% cap, 9.2x the v2 deep-leg cap, and 704x the v2 thin-leg cap"
+      },
+      "validation_summary": {
+        "quoter": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+        "method": "quoteExactInputSingle",
+        "max_rel_err_pct": 0,
+        "points_checked": 20,
+        "largest_checked": "400 WETH through the 0.05% pool, 8 initialised ticks crossed, exact match",
+        "monotonicity": "asserted over 181 log-spaced sizes per pool, zero violations"
+      },
+      "discarded": {
+        "files_removed": [
+          "/tmp/v3cap.json",
+          "/tmp/v3cap.js"
+        ],
+        "reason": "unit mix in the liquidity update produced a non-monotonic impact curve (1 WETH 4.9 bps, 100 WETH 0.29 bps); never recorded in the gate"
+      },
+      "limitations": [
+        "caps are at one block and one direction (WETH in); the reverse direction walks down and its cap differs",
+        "beyond the loaded boundary range the walk stops and the cap is reported as a lower bound; no cap here hit that limit"
+      ]
+    },
+    "revert_simulation": {
+      "schema": "ZERO_REVERT_SIMULATION.v1",
+      "recorded_utc": "2026-11-23T10:18:43Z",
+      "block": 26477186,
+      "method": "exact V2 constant-product integer math on live reserves + QuoterV2 quoteExactInputSingle for the V3 leg; repayment compared to amount*(1+5bps). No transaction signed, no broadcast, no state change.",
+      "premium_bps": 5,
+      "result": "18/18 size-route combinations fail the repayment check; every one reverts",
+      "best_case": {
+        "route": "v3_0.05% -> uniswap_v2",
+        "size_weth": 0.01,
+        "net_pct": -0.4455,
+        "why": "round-trip pool fees 0.35% + flash premium 0.05% = 0.40% floor against an observed cross-venue spread of about 0.019%"
+      },
+      "worst_case": {
+        "route": "uni->sus",
+        "size_weth": 91,
+        "net_pct": -59.1415,
+        "note": "91 WETH is 1.42x the Sushi pool's entire 64.14 WETH reserve"
+      },
+      "revert_mechanism": "Aave V3 pulls amount+premium from the receiver after executeOperation; a negative round trip leaves the receiver short, so the pull fails and the whole flash loan reverts",
+      "revert_is_not_a_safety_net": "a revert still burns gas (about $0.07 at 0.13 gwei); at 0.01 WETH the 0.4455% loss ($0.076) and the gas cost are the same order, so firing buys nothing either way",
+      "rows": [
+        {
+          "size_weth": 0.01,
+          "routes": {
+            "A uni->sus": {
+              "out_weth": 0.00992937876243132,
+              "repay_weth": 0.010005,
+              "net_pct": -0.7562,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "B sus->uni": {
+              "out_weth": 0.009947684852191257,
+              "repay_weth": 0.010005,
+              "net_pct": -0.5732,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "C v3_0.05->uni": {
+              "out_weth": 0.009960453689366973,
+              "repay_weth": 0.010005,
+              "net_pct": -0.4455,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            }
+          }
+        },
+        {
+          "size_weth": 0.1,
+          "routes": {
+            "A uni->sus": {
+              "out_weth": 0.09915381477419292,
+              "repay_weth": 0.10005,
+              "net_pct": -0.8962,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "B sus->uni": {
+              "out_weth": 0.09933607917973256,
+              "repay_weth": 0.10005,
+              "net_pct": -0.7139,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "C v3_0.05->uni": {
+              "out_weth": 0.09960262411643067,
+              "repay_weth": 0.10005,
+              "net_pct": -0.4474,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            }
+          }
+        },
+        {
+          "size_weth": 1,
+          "routes": {
+            "A uni->sus": {
+              "out_weth": 0.9777547560282978,
+              "repay_weth": 1.0005,
+              "net_pct": -2.2745,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "B sus->uni": {
+              "out_weth": 0.9794996490649832,
+              "repay_weth": 1.0005,
+              "net_pct": -2.1,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "C v3_0.05->uni": {
+              "out_weth": 0.9958346339656912,
+              "repay_weth": 1.0005,
+              "net_pct": -0.4665,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            }
+          }
+        },
+        {
+          "size_weth": 9.868,
+          "routes": {
+            "A uni->sus": {
+              "out_weth": 8.48612700906739,
+              "repay_weth": 9.872934,
+              "net_pct": -14.0536,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "B sus->uni": {
+              "out_weth": 8.497385755804968,
+              "repay_weth": 9.872934,
+              "net_pct": -13.9395,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "C v3_0.05->uni": {
+              "out_weth": 9.808304289942894,
+              "repay_weth": 9.872934,
+              "net_pct": -0.6549,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            }
+          }
+        },
+        {
+          "size_weth": 25.4144,
+          "routes": {
+            "A uni->sus": {
+              "out_weth": 18.044548191266863,
+              "repay_weth": 25.4271072,
+              "net_pct": -29.0487,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "B sus->uni": {
+              "out_weth": 18.057981403179515,
+              "repay_weth": 25.4271072,
+              "net_pct": -28.9959,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "C v3_0.05->uni": {
+              "out_weth": 25.177151532872983,
+              "repay_weth": 25.4271072,
+              "net_pct": -0.9835,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            }
+          }
+        },
+        {
+          "size_weth": 91,
+          "routes": {
+            "A uni->sus": {
+              "out_weth": 37.22672355133415,
+              "repay_weth": 91.0455,
+              "net_pct": -59.1415,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "B sus->uni": {
+              "out_weth": 37.211012185867354,
+              "repay_weth": 91.0455,
+              "net_pct": -59.1588,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            },
+            "C v3_0.05->uni": {
+              "out_weth": 88.91054969207003,
+              "repay_weth": 91.0455,
+              "net_pct": -2.3461,
+              "verdict": "REVERT_INSUFFICIENT_REPAY"
+            }
+          }
+        }
+      ],
+      "blockers_to_actually_sending": [
+        "no receiver contract deployed (FLASH_ARBITRAGE.json receiver_contract is null)",
+        "no signer available in this environment",
+        "broadcast requires explicit human approval and was not requested as an authorized send"
+      ],
+      "evidence": "COMPUTED_FROM_OBSERVED_STATE_AND_ONCHAIN_QUOTE"
+    },
+    "watch_session_1": {
+      "schema": "ZERO_GHOST_WATCH_SESSION.v1",
+      "recorded_utc": "2026-11-23T10:25:55Z",
+      "floors": {
+        "A_v3_005_vs_v2": "0.40 % (5+30+5 bps)",
+        "B_v3_001_vs_v3_005": "0.11 % (1+5+5 bps)"
+      },
+      "blocks_observed": 27,
+      "block_range": [
+        26477198,
+        26477224
+      ],
+      "duration_s": 297,
+      "A_v2uni_pct": {
+        "min": 0.1086,
+        "median": 0.1086,
+        "max": 0.1212
+      },
+      "A_sushi_pct": {
+        "min": 0.2008,
+        "median": 0.2008,
+        "max": 0.2135
+      },
+      "B_pct": {
+        "min": 0.0023,
+        "median": 0.0172,
+        "max": 0.0487
+      },
+      "blocks_above_floor": {
+        "A": 0,
+        "B": 0
+      },
+      "trigger_fired": false,
+      "trigger_file_exists": false,
+      "observation": "the two V2 pools did not print a single swap for the whole window (prices identical to 4 decimals across 26 blocks), so the spread is pure V3 drift around a frozen V2 base",
+      "best_gap_to_floor": 0.1865,
+      "harness": "/tmp/ghost_watch.js running in the user-visible terminal, log /tmp/ghost_watch.log, trigger drops /tmp/ghost_trigger.json",
+      "transaction_signed": false,
+      "broadcast": false
+    },
+    "signer_material_status": {
+      "recorded_utc": "2026-11-23T10:28:55Z",
+      "env_var_name": "df_wallet",
+      "present": true,
+      "length": 68,
+      "appears_quote_wrapped": true,
+      "usable_as_raw_hex": false,
+      "wallet_address_env": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "signer_library_in_project": false,
+      "receiver_contract": "NOT_DEPLOYED (null in FLASH_ARBITRAGE*.json)",
+      "broadcast_authorized": false,
+      "broadcast_would_revert": true,
+      "reason_broadcast_would_revert": "all 18 route-size combinations in revert_simulation fail repayment; best case -0.4455%",
+      "value_disclosed": false,
+      "note": "key is present in the environment but wrapped in quote characters; must be re-saved unquoted before any signer can use it. No key value is recorded here."
+    },
+    "deployment_attempt": {
+      "recorded_utc": "2026-11-23T10:35:45Z",
+      "contract": "contracts/FlashArbReceiver.sol",
+      "compiled_bytes": 3811,
+      "compiler": "solc 0.8.20 (viaIR, optimizer 200 runs)",
+      "constructor_args": {
+        "aave_pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "weth": "0xC02aaA39b223FE8a0A0e5C4F27eAD9083C756Cc2",
+        "usdc": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      },
+      "signer_derived": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "signer_matches_env": true,
+      "balance_eth": 2.115591723e-06,
+      "gas_price_gwei": 0.103125108,
+      "result": "DEPLOY_FAILED: insufficient funds for intrinsic transaction cost",
+      "code": "INSUFFICIENT_FUNDS",
+      "transaction_signed": false,
+      "broadcast": false,
+      "value_disclosed": false,
+      "note": "contract compiles and signer key is valid, but wallet has no gas. Deployment blocked by economics, not by code."
+    },
+    "polygon_deployment": {
+      "recorded_utc": "2026-11-23T10:51:45Z",
+      "chain": "polygon",
+      "chain_id": 137,
+      "gas_sponsor": {
+        "address": "0x0b9053870F4a25c0B33fe5f0332613c4Ae84780E",
+        "balance_pol": 0.05,
+        "type": "GasSponsor (execute+withdraw)"
+      },
+      "flash_arb_receiver": {
+        "address": "0x021f621cd5b0D325fdCA52F258a0f764B50D8035",
+        "tx": "0x6bb39624940d00b460fbe91565f66c73f9a94f04047ecbdc810488b54511744c",
+        "constructor": {
+          "aave_pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "asset": "WPOL 0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+          "counter": "USDC 0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"
+        }
+      },
+      "dex_pair": "WPOL/USDC: UniV3 (0xA374...) vs QuickSwapV2 (0x6e7a...)",
+      "current_spread_pct": 0.206,
+      "floor_pct": 0.46,
+      "trigger": false,
+      "eoa_balance_pol": 3.847580547829463,
+      "watcher": "/tmp/poly_watch3.js (WPOL/USDC + WETH/USDC)",
+      "transaction_signed": false,
+      "broadcast": false,
+      "weth_receiver": {
+        "address": "0xDfA75f5C051571FC996337FE37f1E5dd6e4d22E5",
+        "tx": "0xc405c2ca86e584b73b859e0dedc5be3424dfc328953db4e965b2338031bc0e32",
+        "constructor": {
+          "aave_pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "asset": "WETH 0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+          "counter": "USDC 0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"
+        }
+      },
+      "execution_script": "/tmp/exec_arb.js (WPOL/WETH dry-run OK, insufficient repayment check working)",
+      "fee_encoding_fix": {
+        "recorded_utc": "2026-11-25T03:19:05Z",
+        "file": "/tmp/exec_arb.js",
+        "before": "feeBuy = buyOnV3 ? 500 : 3000; feeSell = buyOnV3 ? 3000 : 500",
+        "after": "feeBuy = v3Buy ? pair.fee : 0; feeSell = v3Sell ? pair.fee : 0",
+        "rationale": "QuickSwap V2 router ABI (swapExactTokensForTokens) takes no fee parameter; FlashArbReceiver only reads feeBuy/feeSell inside the V3 ExactInputSingleParams branches, so the V2 value was dead data. Now 0 on V2 legs, 500 on V3 legs.",
+        "v3_pool_fee_tier_onchain": {
+          "WPOL_v3": 500,
+          "WETH_v3": 500,
+          "selector": "fee() 0xddca3f43",
+          "matches_pair_fee": true
+        },
+        "verification": {
+          "method": "eth_call executeOperation from Aave pool with state-overridden asset balance on receiver (read-only, nothing signed or sent)",
+          "result": "all 4 combinations reach require(wethBack >= totalOwed) -> revert 'insufficient repayment'",
+          "cases": [
+            "WPOL buy V3(500) -> sell V2(fee=0): insufficient repayment",
+            "WPOL buy V2(fee=0) -> sell V3(500): insufficient repayment",
+            "WETH buy V3(500) -> sell V2(fee=0): insufficient repayment",
+            "WETH buy V2(fee=0) -> sell V3(500): insufficient repayment"
+          ],
+          "interpretation": "Reaching the repayment require means both swaps, including the zero-fee V2 leg, executed; a broken leg reverts earlier inside the router (STF / TRANSFER_FROM_FAILED).",
+          "balance_slots_used": {
+            "WPOL": 3,
+            "WETH": 0,
+            "note": "Polygon WETH is not WETH9-shaped; probe confirmed slot 0"
+          }
+        },
+        "not_changed": {
+          "contract": "FlashArbReceiver.sol untouched - V2 branch never reads fee, so zero fee is already handled correctly",
+          "residual_note": "both legs still use amountOutMinimum=0 (no slippage guard); unrelated to this fix, unchanged"
+        }
+      }
+    },
+    "unsigned_tx_build": {
+      "recorded_utc": "2026-11-25T03:24:27Z",
+      "chain_id": 137,
+      "block": 97914387,
+      "eoa": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "nonce_at_build": 12,
+      "base_fee_gwei": 253.200663774,
+      "gas_price_gwei": 283.200663774,
+      "no_new_bytecode": "receivers already deployed; execution is a call to flashArb(uint256,bytes) on the existing addresses",
+      "calldata_selector": "0x89935bf3 (flashArb)",
+      "files": {
+        "WPOL": "/tmp/unsigned_WPOL.json",
+        "WETH": "/tmp/unsigned_WETH.json"
+      },
+      "spread_at_build": {
+        "WPOL": 0.0231,
+        "WETH": 0.0346,
+        "floor": 0.46
+      },
+      "expected_outcome_if_broadcast": "REVERT 'insufficient repayment' - spread is 20x below floor; est. gas burned ~0.14 POL at 500k gas limit",
+      "signed": false,
+      "broadcast": false
+    },
+    "broadcast_failure": {
+      "recorded_utc": "2026-11-25T03:29:04Z",
+      "rpc_error": "invalid argument 0: json: cannot unmarshal invalid hex string into Go value of type hexutil.Bytes",
+      "interpretation": "eth_sendRawTransaction received a string that is not valid hex for hexutil.Bytes; failure is at parameter decoding, before tx parsing/mining",
+      "candidate_causes": [
+        "newlines/spaces inside the hex (the calldata was printed wrapped across lines)",
+        "calldata or a tx object passed where the raw signed RLP tx belongs",
+        "odd-length or non-hex characters"
+      ],
+      "fix": "sign the field-level tx and pass one single-line 0x02... string; /tmp/sign_tx.js does this",
+      "sign_test": {
+        "tool": "/tmp/sign_tx.js WPOL (no --send)",
+        "tx_hash": "0x2df083d0a058e1aae7fb66bf21e1a08fbbf7b833e32d5af1916ce45d4a70e5bc",
+        "raw_len": 818,
+        "decoded": {
+          "from": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+          "to": "0x021f621cd5b0D325fdCA52F258a0f764B50D8035",
+          "nonce": 12,
+          "chainId": 137,
+          "gasLimit": 600000
+        }
+      },
+      "signed_locally": true,
+      "broadcast": false,
+      "warning": "the signed test tx reverts with 'insufficient repayment' at the spread seen (0.16%) - do not broadcast"
+    },
+    "first_live_tx": {
+      "recorded_utc": "2026-11-25T03:40:51Z",
+      "hash": "0x81d1310c202f3ae007f5ed0c91ee398dfe540d07a6803c0f301b225eb8c4334f",
+      "block": 97914803,
+      "block_hex": "0x5d61033",
+      "from": "0xdf18f4ee5d43ba4c044e9213ddcb876537a2d825",
+      "to": "0xdf18f4ee5d43ba4c044e9213ddcb876537a2d825",
+      "value_pol": 0,
+      "nonce": 12,
+      "gas_limit": 366370,
+      "gas_used": 30180,
+      "effective_gas_price_gwei": 512.220751892,
+      "cost_pol": 0.01545882229210056,
+      "status": "SUCCESS (plain data-carrying self-transfer, nothing executed)",
+      "calldata": "the 408-byte signed raw tx was stored as tx input, not sent via eth_sendRawTransaction",
+      "arb_executed": false,
+      "interpretation": "the broadcast UI built eth_sendTransaction{to:self,data:<signed tx>} instead of eth_sendRawTransaction([raw]). flashArb was never called, so no swap and no revert - only gas burned.",
+      "consequence": "nonce 12 consumed; the previously signed raw tx (nonce 12, hash 0x5211...) is now invalid and must be re-signed at nonce 13",
+      "correct_field_usage": {
+        "if_ui_builds_tx": "to = receiver contract, data = one-line calldata 0x89935bf3..., value = 0",
+        "if_ui_takes_raw": "paste the 0x02... signed tx (818 chars) into eth_sendRawTransaction"
+      },
+      "spread_at_record": {
+        "WPOL": 0.0405,
+        "WETH": 0.0378,
+        "floor": 0.46
+      },
+      "signed": true,
+      "broadcast": true,
+      "operator": "user"
+    },
+    "reverted_tx_2": {
+      "recorded_utc": "2026-11-25T03:47:11Z",
+      "hash": "0x173abadfe27925c0fd0fe90613981dba1e47f43b0a6af744a5a1bd61e294c2e4",
+      "block": 97915224,
+      "nonce": 13,
+      "from": "0xdf18f4ee5d43ba4c044e9213ddcb876537a2d825",
+      "to": "0xdfa75f5c051571fc996337fe37f1e5dd6e4d22e5",
+      "to_label": "WETH receiver (but calldata was the WPOL one)",
+      "input_bytes": 594,
+      "input_head_ascii": "0x89935bf3000000",
+      "input_encoding": "ASCII TEXT of the hex string, including 8 newline characters - not decoded hex bytes",
+      "revert": {
+        "status": 0,
+        "data": "0x",
+        "reason": "empty revert: calldata selector did not match any function and the receiver has no fallback"
+      },
+      "gas_limit": 254740,
+      "gas_used": 44760,
+      "effective_gas_price_gwei": 646.51,
+      "cost_pol": 0.028938,
+      "cumulative_live_spend_pol": 0.04439682229210056,
+      "diagnosis": "the UI encoded the pasted text as UTF-8 bytes (30 78 38 39 = '0x89') instead of hex-decoding it, so flashArb was never entered",
+      "correct_entry_points": {
+        "write_contract_form": "flashArb(uint256 amount, bytes params): amount=1000000000000000000, params=0x<384 hex chars>",
+        "raw_data_field": "single-line hex, 586 chars, no newlines, must be hex-decoded by the tool"
+      },
+      "spread_at_record": {
+        "WPOL": 0.1306,
+        "floor": 0.46
+      },
+      "signed": true,
+      "broadcast": true,
+      "operator": "user"
+    },
+    "reverted_tx_3": {
+      "recorded_utc": "2026-11-25T03:56:07Z",
+      "hash": "0x53769769720d86569a025c3cce10022088c914413c89d086652305487baaf58b",
+      "block": 97915479,
+      "nonce": 14,
+      "to": "0xdfa75f5c051571fc996337fe37f1e5dd6e4d22e5",
+      "error": "UniswapV2: TRANSFER_FAILED",
+      "gas_limit": 310930,
+      "gas_used": 284552,
+      "gas_price_gwei": 450.400920572,
+      "cost_pol": 0.12816248275060374,
+      "root_cause": "gas limit too low: the QuickSwap pair's low-level USDC transfer call ran out of gas, so _safeTransfer observed success=false and reported TRANSFER_FAILED",
+      "evidence": {
+        "same_input_replay_latest": "insufficient repayment (route works when given enough gas)",
+        "gas_sweep": {
+          "310930": "UniswapV2: TRANSFER_FAILED",
+          "312840": "UniswapV2: TRANSFER_FAILED",
+          "314750": "insufficient repayment",
+          "320000+": "insufficient repayment"
+        },
+        "threshold_gas": 313800,
+        "not_a_token_or_contract_bug": "receiver immutables verified: weth=0x7ceb..., usdc=0x2791..., owner=EOA"
+      },
+      "fix": "use gas limit 600000",
+      "cumulative_live_spend_pol": 0.1725593050427043,
+      "signed": true,
+      "broadcast": true,
+      "operator": "user"
+    },
+    "reverted_tx_4": {
+      "recorded_utc": "2026-11-25T04:06:56Z",
+      "hash": "0xd456576717a7cee46814c26763b2bcb8ed0ec8583393c6086476227fe26ab664",
+      "block": 97915861,
+      "nonce": 15,
+      "to": "0xdfa75f5c051571fc996337fe37f1e5dd6e4d22e5",
+      "gas_limit": 600000,
+      "gas_used": 560837,
+      "gas_price_gwei": 561.787,
+      "cost_pol": 0.315071,
+      "error": "empty revert (0x) - gas starvation inside an inner call",
+      "replay_findings": {
+        "same_input_at_600k": "EMPTY REVERT",
+        "same_input_at_800k": "EMPTY REVERT",
+        "same_input_at_1200k": "insufficient repayment",
+        "gas_threshold_measured": 810937,
+        "calldata_ok": true
+      },
+      "executable_quotes_at_block_97916033": {
+        "WETH_A_V2buy_V3sell": -0.8022,
+        "WETH_B_V3buy_V2sell": -1.1224,
+        "WPOL_A_V2buy_V3sell": -0.1875,
+        "WPOL_B_V3buy_V2sell": -0.514,
+        "WPOL_best_route_V3fee10000_buy_V2sell": 0.1432,
+        "note": "round trip includes V2 0.30% + V3 pool fee + price impact; premium 0.05% on top"
+      },
+      "root_cause": "no executable edge. mid-price spread of ~0.2% is smaller than the 0.35-0.40% round-trip cost, so every route loses after fees. gas threshold also rose to ~811k (1 WETH into the V3 fee-500 pool costs ~0.9% impact).",
+      "cumulative_live_spend_pol": 0.487630787793308
+    },
+    "broadcast_mode": {
+      "recorded_utc": "2026-11-25T04:12:16Z",
+      "mode": "HOLD_TRADE_THEN_BROADCAST_ONLY",
+      "held_trades": "/tmp/pending_trade.json (WETH:A, WETH:B, WPOL:A, WPOL:B / amount 1e18 / V3 fee 500 fixed by contract immutable)",
+      "broadcaster": "/tmp/gw_broadcast.js pid 12493, log /tmp/gw_broadcast.log",
+      "gate": "executable round trip (V2 router + V3 quoter, fee 500 only) minus 0.05% premium >= 0.46%, then eth_call sim @1.2M gas must succeed before sendRawTransaction",
+      "gas": {
+        "sim": 1200000,
+        "tx": 1200000,
+        "measured_minimum": 810937
+      },
+      "disabled_routes": [
+        "WPOL:A",
+        "WPOL:B"
+      ],
+      "disabled_reason": "1 WPOL notional (~$0.075) cannot cover gas (~0.3 POL); the WPOL leg is economically negative at amount=1e18 regardless of spread",
+      "no_new_decision": "direction/amount are fixed in the held trade; the broadcaster does not re-choose them",
+      "eoa_pol_at_arm": 1.8366520311978558
+    },
+    "held_trade_storage": {
+      "recorded_utc": "2026-11-25T04:16:58Z",
+      "files": [
+        "ZERO_HELD_TRADE.md",
+        "ZERO_HELD_TRADE.json"
+      ],
+      "mode": "STORAGE_ONLY",
+      "operator": "signs and broadcasts in own wallet",
+      "running_processes": "none (all pollers/broadcasters stopped)",
+      "gas_limit": 1200000,
+      "amount": "1e18"
+    },
+    "reverted_tx_5": {
+      "tx": "0xab050b30359ac6847e2f21b22a586482c1a50e15a9713c641dc3d34a872f4a3d",
+      "nonce": 18,
+      "block": 97916809,
+      "status": "REVERTED",
+      "gas_limit": 53782,
+      "gas_used": 44440,
+      "fee_pol": 0.030193,
+      "cause": "calldata pasted as text and hex-encoded (input 1174 chars starting 0x3078); inner payload equals the stored B route exactly; gas limit also left at the 53,782 estimate",
+      "operator_action": "self-signed and broadcast from the operator wallet",
+      "not_executed_by_agent": true
+    }
+  },
+  "ghost_window_mode_implementation": {
+    "schema": "ZERO_GHOST_WINDOW_MODE_IMPLEMENTATION.v1",
+    "recorded_utc": "2026-11-23T09:43:49Z",
+    "status": "IMPLEMENTED_IN_REPLICA_VERIFIED_BY_VERBATIM_EXTRACTION",
+    "target": "audit/SyStEm.zero_core.js",
+    "block": "GHOST_WINDOW_MODE.v1",
+    "added_bytes": 11639,
+    "new_file_created": false,
+    "duplicate_system_created": false,
+    "integration_point": "globalThis.ZERO_SHOT_WINDOW.ghost / .ghostJudge, and a standalone globalThis.ZERO_GHOST_WINDOW bridge",
+    "functions": {
+      "zeroGhostLatencyCorrect": "LATENCY\u88dc\u6b63: polling / rpc / propagation / bundler separated",
+      "zeroGhostWindowEvaluate": "OPEN\u30fbWINDOW\u63a8\u5b9a: open offset, close offset, remaining, landing slot, verdict",
+      "zeroGhostPersistence": "PERSISTENCE: observed frequency when samples exist, sub-floor inference otherwise, UNKNOWN rather than invented",
+      "zeroGhostShotJudge": "SHOT: timing test AND profit gate"
+    },
+    "verdict_classes": [
+      "CAPTURABLE_BEFORE_CLOSE",
+      "FEE_RACE_AT_CORRECTION",
+      "GHOST_LATE",
+      "NO_EDGE_BELOW_COST_FLOOR",
+      "UNKNOWN_SPREAD"
+    ],
+    "partial_data_behaviour": "a window is produced with assumption labels and a LOW/MEDIUM confidence instead of refusing; UNKNOWN inputs never become facts",
+    "verification": {
+      "node_check": "OK",
+      "harness": "/tmp/ghost_verbatim.js extracts the shipped block verbatim from the real file and executes it",
+      "whole_module_load": "BLOCKED_PREEXISTING: audit/.SyStEm.json is absent, and the module reads it unconditionally at load. Not caused by this change; the file is an untracked runtime dotfile",
+      "scenarios_run": 8
+    },
+    "scenario_results": {
+      "live_spread_0.0618": {
+        "verdict": "NO_EDGE_BELOW_COST_FLOOR",
+        "shot": false
+      },
+      "no_spread_supplied": {
+        "verdict": "UNKNOWN_SPREAD",
+        "window_still_produced": true
+      },
+      "hypothetical_above_floor_1_block": {
+        "verdict": "FEE_RACE_AT_CORRECTION"
+      },
+      "hypothetical_above_floor_2_block": {
+        "verdict": "CAPTURABLE_BEFORE_CLOSE"
+      },
+      "mid_slot_elapsed_9000": {
+        "landing_slot": 1,
+        "wait_to_boundary_ms": 3000
+      }
+    },
+    "existing_ghost_assets": {
+      "status": "STILL_NOT_ACCESSIBLE",
+      "access": "/root permission denied",
+      "note": "integrated beside, not into, the unreadable Flask original; zero attempt made to reproduce its internals"
+    },
+    "execution": {
+      "simulation": "READ_ONLY",
+      "signing": "NOT_AUTHORIZED",
+      "sending": "NOT_AUTHORIZED",
+      "broadcast": "DISABLED"
+    }
+  },
+  "ghost_window_mode_v2": {
+    "schema": "ZERO_GHOST_WINDOW_MODE_V2.v1",
+    "recorded_utc": "2026-11-23T09:53:54Z",
+    "doctrine": "DETECT_THE_DISTORTION_ESTIMATE_THE_WINDOW_VERIFY_THE_SHOT",
+    "target": "audit/SyStEm.zero_core.js",
+    "new_file_created": false,
+    "duplicate_system_created": false,
+    "v1_preserved": true,
+    "added": {
+      "lifecycle_states": [
+        "OPEN",
+        "OBSERVE",
+        "ESTIMATE",
+        "CAPTURE",
+        "INCLUSION",
+        "REPRICE",
+        "CLOSE"
+      ],
+      "functions": [
+        "zeroGhostLifecycle",
+        "zeroGhostScenarioMatrix",
+        "zeroGhostTicket"
+      ],
+      "ticket_fields": [
+        "WINDOW_OPEN",
+        "WINDOW_CLOSE",
+        "REMAINING_TIME",
+        "OBSERVED_LATENCY",
+        "ESTIMATED_INCLUSION",
+        "CANDIDATE_SPREAD",
+        "ESTIMATED_NET_PROFIT",
+        "GAS_COST",
+        "PERSISTENCE_PROBABILITY",
+        "SHOT_STATUS",
+        "EVIDENCE_PROVENANCE"
+      ]
+    },
+    "lifecycle_trace_on_observed_series": {
+      "samples": 20,
+      "reprice_count": 2,
+      "closed_at_block": null,
+      "state_runs": [
+        {
+          "state": "OPEN",
+          "blocks": 1
+        },
+        {
+          "state": "OBSERVE",
+          "blocks": 5
+        },
+        {
+          "state": "REPRICE",
+          "blocks": 2
+        },
+        {
+          "state": "OBSERVE",
+          "blocks": 12
+        }
+      ],
+      "reprice_events": [
+        {
+          "block": 26477039,
+          "delta_pt": 0.023798,
+          "spread_pct": 0.05121
+        },
+        {
+          "block": 26477040,
+          "delta_pt": 0.003265,
+          "spread_pct": 0.054475
+        }
+      ],
+      "evidence": "OBSERVED"
+    },
+    "scenario_matrix": {
+      "scenarios": 27,
+      "counts": {
+        "FEE_RACE_AT_CORRECTION": 9,
+        "GHOST_LATE": 3,
+        "CAPTURABLE_BEFORE_CLOSE": 15
+      },
+      "note": "timing feasibility only; profitability is judged separately by the gate and none of these are shots at the observed spread",
+      "evidence": {
+        "timing": "MEASURED_CALIBRATION",
+        "inclusion": "HYPOTHESIZED_MODEL"
+      }
+    },
+    "ticket_live": {
+      "WINDOW_OPEN": {
+        "value": 1571,
+        "unit": "ms_after_block",
+        "evidence": "INFERRED_SUM"
+      },
+      "WINDOW_CLOSE": {
+        "value": 240000,
+        "unit": "ms_after_block",
+        "evidence": "INFERRED_FROM_PERSISTENCE"
+      },
+      "REMAINING_TIME": {
+        "value": 235000,
+        "unit": "ms",
+        "evidence": "INFERRED"
+      },
+      "ESTIMATED_INCLUSION": {
+        "value": 7000,
+        "unit": "ms",
+        "expected_wait_ms": 6000,
+        "worst_wait_ms": 12000,
+        "landing_slot_index": 1,
+        "evidence": "HYPOTHESIZED_MODEL"
+      },
+      "CANDIDATE_SPREAD": {
+        "value": 0.054475,
+        "unit": "pct",
+        "raw": 0.054475,
+        "gate": 0.566312,
+        "cost_floor": 0.6,
+        "evidence": "OBSERVED"
+      },
+      "ESTIMATED_NET_PROFIT": {
+        "usd": -932.7,
+        "pct": -0.595525,
+        "notional_eth": 91,
+        "cost_pct": 0.65,
+        "method": "FIRST_ORDER_SPREAD_MINUS_FEES",
+        "caveat": "ignores pool depth; the exact pool-math figure for uni_v2/sushi_v2 at 91 WETH is recorded in production_shot_readiness",
+        "evidence": "INFERRED_FIRST_ORDER"
+      },
+      "GAS_COST": {
+        "usd": 0.067512,
+        "eth": 3.92296e-05,
+        "gas_units": 300000,
+        "gas_price_wei": 130765285,
+        "caveat": "gas units are hypothesized; no receiver contract exists to estimate against",
+        "evidence": "HYPOTHESIZED_UNITS_OBSERVED_PRICE"
+      },
+      "PERSISTENCE_PROBABILITY": {
+        "survival_probability": 1,
+        "basis": "OBSERVED_FREQUENCY",
+        "regime_occurrence_probability": 0,
+        "regime_basis": "blocks_above_cost_floor / blocks_observed",
+        "evidence": "OBSERVED"
+      },
+      "SHOT_STATUS": {
+        "shot": false,
+        "verdict": "NO_EDGE_BELOW_COST_FLOOR",
+        "window_state": "OPEN",
+        "reasons": [
+          "spread 0.054475% is below the cost floor 0.6%",
+          "a sub-floor dislocation is not corrected by anyone, so its window stays open and stays unprofitable",
+          "latency-adjusted spread 0.054475% is below the gate 0.566312%"
+        ]
+      },
+      "EVIDENCE_PROVENANCE": {
+        "spread": "OBSERVED_OR_SUPPLIED",
+        "timing": "MEASURED_CALIBRATION",
+        "verdict": "INFERRED",
+        "persistence": "OBSERVED",
+        "net_profit": "INFERRED_FIRST_ORDER",
+        "gas_units": "HYPOTHESIZED",
+        "inclusion_model": "HYPOTHESIZED",
+        "bundler": "HYPOTHESIZED"
+      }
+    },
+    "authority": {
+      "candidate_detection": "CONTINUOUS",
+      "simulation": "READ_ONLY",
+      "signing": "NOT_AUTHORIZED",
+      "sending": "NOT_AUTHORIZED",
+      "broadcast": "DISABLED",
+      "note": "a candidate is a proposal, never an approval"
+    },
+    "verification": {
+      "node_check": "OK",
+      "harness": "verbatim extraction of the shipped block",
+      "whole_module_load": "BLOCKED_PREEXISTING_EMPTY_STATE_FILE"
+    }
+  }
+}

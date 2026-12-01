@@ -1,0 +1,7 @@
+# ZERO_DEPLOY.json checksum (coreutils format)
+# bytes            34784
+# lines            975
+# canonical_sha256 a40d4cf4ff76d5564ba0121f667226b4a97b361611ee70113557928765635ee8
+# verify_file      sha256sum -c ZERO_DEPLOY.sha256
+# canonical_check  rerun: node audit/build_deploy.js
+e94a2f780386bac9ce7bc094455ac665eddfe5e79156f9295a36a230e3c2f507  ZERO_DEPLOY.json
