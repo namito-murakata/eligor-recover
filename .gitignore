@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.tmp/
+MATERIALS/
+*.pem
+*.bak.*
+*.zip
+*.png
+*.log
+*.pid
+*.pyc

@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "exa-js": "2.29.0",
+    "openai": "7.66.0",
+    "playwright-core": "1.65.1",
+    "solc": "^0.8.39"
+  },
+  "scripts": {
+    "browserless:example": "node --env-file-if-exists=.env.local scripts/browserless-example.js",
+    "exa:search": "node --env-file-if-exists=.env.local scripts/exa-search.js",
+    "routerplus:ask": "node --env-file-if-exists=.env.local scripts/routerplus-ask.js"
+  }
+}

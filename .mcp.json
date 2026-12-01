@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "z2h": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@zerotohundred/mcp-server@0.3.2"
+      ]
+    }
+  }
+}
