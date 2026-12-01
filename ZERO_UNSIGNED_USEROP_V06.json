@@ -1,0 +1,83 @@
+{
+  "schema": "ZERO_UNSIGNED_USEROP_V06.v1",
+  "mode": "JSON_NATIVE",
+  "license": "JSSH-2026-0001",
+  "entrypoint_version": "v0.6",
+  "entrypoint_address": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+  "entrypoint_verified": true,
+  "user_operation_type": "UserOperation",
+  "status": "TEMPLATE_UNSIGNED",
+  "execution": "NOT_EXECUTED",
+  "signature": "0x",
+  "fields": {
+    "sender": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "wallet public address (local derivation)",
+      "ref": "wallets[0].address"
+    },
+    "nonce": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "eth_getTransactionCount per chain",
+      "ref": "wallets[0].nonce"
+    },
+    "initCode": {
+      "value": "0x",
+      "state": "RESOLVED",
+      "note": "0x if account already deployed; else factory+calldata"
+    },
+    "callData": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "arbitrage calldata (receiver contract ABI)",
+      "ref": "receiver_contract"
+    },
+    "callGasLimit": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "estimation",
+      "ref": "gas"
+    },
+    "verificationGasLimit": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "estimation",
+      "ref": "gas"
+    },
+    "preVerificationGas": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "estimation",
+      "ref": "gas"
+    },
+    "maxFeePerGas": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "even when sponsored, EntryPoint requires it",
+      "ref": "gas"
+    },
+    "maxPriorityFeePerGas": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "even when sponsored, EntryPoint requires it",
+      "ref": "gas"
+    },
+    "paymasterAndData": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "paymaster contract address + sponsor policy",
+      "ref": "sepolia.gas_sponsorship.paymaster_address"
+    },
+    "signature": {
+      "value": "0x",
+      "state": "RESOLVED",
+      "note": "unsigned; signing requires HUMAN_APPROVAL"
+    }
+  },
+  "notes": [
+    "v0.6 uses separate gas fields",
+    "paymasterAndData layout: paymaster(20)+paymasterVerificationGasLimit(16)+paymasterPostOpGasLimit(16)+paymasterData",
+    "maxFeePerGas is required even when sponsored"
+  ]
+}

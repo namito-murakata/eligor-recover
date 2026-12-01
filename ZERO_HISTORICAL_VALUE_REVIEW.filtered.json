@@ -1,0 +1,399 @@
+{
+  "schema": "ZERO_HISTORICAL_VALUE_REVIEW.filtered.v1",
+  "mode": "READ_ONLY",
+  "timestamp": "2026-11-25T07:13:13.917Z",
+  "files_scanned": 5,
+  "files": [
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "schema": "ZERO_ALLOWANCE_FULL_HISTORY.v1.reconciled"
+    },
+    {
+      "file": "ZERO_EXECUTION_GATE.json",
+      "schema": "ZERO_EXECUTION_GATE.v1"
+    },
+    {
+      "file": "ZERO_HELD_TRADE.json",
+      "schema": "UNKNOWN"
+    },
+    {
+      "file": "ZERO_HELD_WITHDRAW.json",
+      "schema": "ZERO_HELD_WITHDRAW.v1"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "schema": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.v1"
+    }
+  ],
+  "finding_count": 32,
+  "findings": [
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDT/balance",
+      "field": "balance",
+      "value": "0",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "balance",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDT/allowance_at_dossier",
+      "field": "allowance_at_dossier",
+      "value": "50000",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "allowance_at_dossier",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "ALLOWANCE"
+    },
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDT/allowance_raw_at_dossier",
+      "field": "allowance_raw_at_dossier",
+      "value": "50000000000",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "allowance_raw_at_dossier",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "ALLOWANCE"
+    },
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDT/allowance_now",
+      "field": "allowance_now",
+      "value": "0",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "allowance_now",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "ALLOWANCE"
+    },
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDC/balance_raw",
+      "field": "balance_raw",
+      "value": "10",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "balance_raw",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDC/balance_human",
+      "field": "balance_human",
+      "value": "0.00001",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "balance_human",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json",
+      "pointer": "$/ethereum/tokens/USDC/allowance_to_puller",
+      "field": "allowance_to_puller",
+      "value": "0",
+      "context": {
+        "status": "RECONCILED_WITH_1_UNRESOLVED_TARGET",
+        "field": "allowance_to_puller",
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825"
+      },
+      "classification": "ALLOWANCE"
+    },
+    {
+      "file": "ZERO_EXECUTION_GATE.json",
+      "pointer": "$/ghost_window_audit/deployment_attempt/balance_eth",
+      "field": "balance_eth",
+      "value": "0.000002115591723",
+      "context": {
+        "status": "AUDIT_COMPLETED_SOURCE_NOT_ACCESSIBLE",
+        "field": "balance_eth"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_EXECUTION_GATE.json",
+      "pointer": "$/ghost_window_audit/polygon_deployment/gas_sponsor/balance_pol",
+      "field": "balance_pol",
+      "value": "0.05",
+      "context": {
+        "status": "AUDIT_COMPLETED_SOURCE_NOT_ACCESSIBLE",
+        "field": "balance_pol",
+        "chain": "polygon"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_EXECUTION_GATE.json",
+      "pointer": "$/ghost_window_audit/polygon_deployment/eoa_balance_pol",
+      "field": "eoa_balance_pol",
+      "value": "3.847580547829463",
+      "context": {
+        "status": "AUDIT_COMPLETED_SOURCE_NOT_ACCESSIBLE",
+        "field": "eoa_balance_pol",
+        "chain": "polygon"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/BNB/native_balance",
+      "field": "native_balance",
+      "value": "0.0000000001",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/BNB/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "100000000",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/POLYGON/native_balance",
+      "field": "native_balance",
+      "value": "1.738666516012575628",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/POLYGON/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "1738666516012575628",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/ARBITRUM/native_balance",
+      "field": "native_balance",
+      "value": "0.000000479622516",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/ARBITRUM/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "479622516000",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/OPTIMISM/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/OPTIMISM/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/BASE/native_balance",
+      "field": "native_balance",
+      "value": "0.000000627678255148",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/BASE/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "627678255148",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/AVALANCHE/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/AVALANCHE/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/LINEA/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/LINEA/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/MONAD/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/MONAD/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/SONIC/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/SONIC/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/HYPEREVM/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/HYPEREVM/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/SEI/native_balance",
+      "field": "native_balance",
+      "value": "0.0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance"
+      },
+      "classification": "BALANCE"
+    },
+    {
+      "file": "ZERO_MULTICHAIN_UNCLAIMED_SCAN.json",
+      "pointer": "$/chains/SEI/native_balance_raw",
+      "field": "native_balance_raw",
+      "value": "0",
+      "context": {
+        "owner": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+        "field": "native_balance_raw"
+      },
+      "classification": "BALANCE"
+    }
+  ],
+  "errors": [],
+  "conclusion": {
+    "current_balances_verified": false,
+    "historical_values_recovered": true,
+    "allowance_separated_from_balance": true,
+    "source_provenance_preserved": true
+  }
+}

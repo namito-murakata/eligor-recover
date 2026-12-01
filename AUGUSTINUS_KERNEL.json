@@ -1,0 +1,122 @@
+{
+  "schema": "AUGUSTINUS_BUNDLE_RUNNER.v1",
+  "mode": "READ_ONLY",
+  "bundle": {
+    "status": "IN_MEMORY",
+    "files": 4,
+    "sha256": "d5c50d61bacf0015b208ff9fee1842402add372a971de91f6dcfdee40ed50e5b"
+  },
+  "core": {
+    "identity": "AUGUSTINUS",
+    "state": "READY",
+    "nodes": 2,
+    "edges": 1,
+    "events": 1
+  },
+  "integration": {
+    "true_gate": "TESTED_IN_MEMORY",
+    "existing_core_modified": false,
+    "permanent_integration": "NOT_ESTABLISHED"
+  },
+  "tests": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "results": [
+      {
+        "test": "CORE_INSTANCE",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "WORD32_MAX",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "WORD64_MAX",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "WORD32_OVERFLOW",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "DAG_VALID_EDGE",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "DAG_CYCLE_REJECTION",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "HUMAN_GATE_REJECTION",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "HUMAN_GATE_APPROVAL",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "ED25519_SIGN_VERIFY",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "TRUE_GATE_SUCCESS_RELEASE",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "TRUE_GATE_FAILURE_RELEASE",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "TRUE_GATE_EXCEPTION_RELEASE",
+        "status": "PASS",
+        "result": true
+      },
+      {
+        "test": "UNKNOWN_NOT_PROMOTED",
+        "status": "PASS",
+        "result": true
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "file": "CORE/AUGUSTINUS.js",
+      "status": "READ",
+      "bytes": 9693
+    },
+    {
+      "file": "WORD_KERNEL/WORD_KERNEL.js",
+      "status": "READ",
+      "bytes": 2419
+    },
+    {
+      "file": "CORE/CHAOS_BRIDGE.js",
+      "status": "READ",
+      "bytes": 2832
+    },
+    {
+      "file": "/root/AUGUSTINUS/CORE/kernel.json",
+      "status": "FILE_NOT_FOUND"
+    },
+    {
+      "file": "TODO.md",
+      "status": "READ",
+      "bytes": 968
+    }
+  ],
+  "filesystem_write": false,
+  "network_access": false,
+  "status": "TESTS_PASSED"
+}

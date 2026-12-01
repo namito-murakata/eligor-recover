@@ -1,0 +1,38 @@
+{
+  "schema": "ZERO_HELD_WITHDRAW.v1",
+  "mode": "HELD_STORAGE_ONLY",
+  "license": "JSSH-2026-0001",
+  "execution": {
+    "transaction_sent": false,
+    "signature_requested": false,
+    "state_changed": false
+  },
+  "chain": "ethereum",
+  "chain_id": 1,
+  "from": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+  "to": "0xa8Fe35107D5f796c8B12208eBFc9dD7BB188a61E",
+  "value_wei": "0",
+  "amount_out_wei": "1000000000000000",
+  "amount_out_human": "0.001 ETH",
+  "recipient": "0xf7a353faf6e6bd4732b0f234c656dbfde53b0e91",
+  "nonce_at_storage": 100,
+  "gas_limit_manual": 80000,
+  "gas_estimate": 58776,
+  "max_fee_gwei_approx": 0.087,
+  "max_cost_eth": "0.00000514",
+  "data": "0xead5d359000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c680000000000000000000000000000000000000000000000000000000000000000001",
+  "data_len_chars": 202,
+  "data_len_bytes": 100,
+  "selector": "0xead5d359",
+  "decoded": "withdraw(address token=0x0, uint256 amount=1000000000000000, bool flag=true)",
+  "simulated": true,
+  "simulation_result": "success (no revert, block 26490297)",
+  "pre_fire_checks": [
+    "data length exactly 202 chars including 0x",
+    "prefix 0xead5d359",
+    "gas limit manual 80000",
+    "nonce re-verify before firing"
+  ],
+  "unknown_preserved": true,
+  "fabricated_values": false
+}

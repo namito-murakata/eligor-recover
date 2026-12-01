@@ -1,0 +1,277 @@
+{
+  "schema": "ZERO_V07_ABI_ARTIFACT.v1",
+  "license": "JSSH-2026-0001",
+  "mode": "JSON_NATIVE",
+  "status": "METAMORPHOSED_FROM_EXISTING_CONFIGURATION",
+  "execution": "NOT_EXECUTED",
+  "source": {
+    "abi_source": "EXISTING_JSON_AND_DOSSIER",
+    "abi_action": "METAMORPHOSE_EXISTING_CONFIGURATION",
+    "new_abi_artifact": true,
+    "no_fabricated_abi": true,
+    "dossier_references": [
+      "ZERO_WALLET_INPUTS.json",
+      "ZERO_EXECUTION_GATE.json",
+      "ZERO_DEPLOY.json",
+      "ZERO_WALLET_REGISTRY.json",
+      "ZERO_UNSIGNED_USEROP_V06.json",
+      "ZERO_UNSIGNED_USEROP_V07.json",
+      "audit/SyStEm.zero_core.js"
+    ],
+    "existing_routes_reused": [
+      "prepare (existing route)",
+      "sign (existing route; not authorized)",
+      "send (existing route; not authorized)"
+    ],
+    "no_new_route_created": true
+  },
+  "entrypoint": {
+    "version": "v0.7",
+    "user_operation_type": "PackedUserOperation",
+    "address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "chain_id": 11155111,
+    "verification": {
+      "is_contract": true,
+      "code_hex_chars": 32072,
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+      "verified_at": "2026-11-23",
+      "candidate_v0_6": {
+        "address": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+        "is_contract": true,
+        "code_hex_chars": 47380,
+        "status": "VERIFIED_CANDIDATE_NOT_SELECTED"
+      }
+    }
+  },
+  "abi_metamorphosis": {
+    "from": "ZERO_UNSIGNED_USEROP_V06 UserOperation",
+    "to": "ZERO_UNSIGNED_USEROP_V07 PackedUserOperation",
+    "mapping": [
+      {
+        "from": "callGasLimit, verificationGasLimit",
+        "to": "accountGasLimits (bytes32: verificationGasLimit << 128 | callGasLimit)",
+        "status": "METAMORPHOSED"
+      },
+      {
+        "from": "maxFeePerGas, maxPriorityFeePerGas",
+        "to": "gasFees (bytes32: maxPriorityFeePerGas << 128 | maxFeePerGas)",
+        "status": "METAMORPHOSED"
+      },
+      {
+        "from": "paymasterAndData (v0.6 layout)",
+        "to": "paymasterAndData (v0.7 layout: paymaster(20)+verificationGasLimit(16)+postOpGasLimit(16)+data)",
+        "status": "METAMORPHOSED"
+      },
+      {
+        "from": "sender, nonce, initCode, callData, preVerificationGas, signature",
+        "to": "same conceptual fields in PackedUserOperation",
+        "status": "PRESERVED"
+      }
+    ],
+    "fabricated_abi": false,
+    "note": "No contract ABI was invented; this artifact records the selected EntryPoint version and the transformation of the already recorded UserOperation field layouts."
+  },
+  "paymaster_signature_evidence": {
+    "required": true,
+    "status": "SKIPPED_BY_OWNER",
+    "paymaster_address": null,
+    "bundler_url": null,
+    "sponsor_policy": null,
+    "signature_scope_verified": false,
+    "chain_and_recipient_verified": false,
+    "evidence": "No paymaster contract address exists in the reviewed dossier; earlier EOA-equal value was retracted. An EOA cannot sponsor UserOps.",
+    "blocked": [
+      "paymaster_address unresolved (SKIPPED_BY_OWNER)",
+      "bundler_url unresolved (UNKNOWN)",
+      "sponsor_policy unresolved (SKIPPED_BY_OWNER)",
+      "paymaster signature scope unresolved",
+      "receiver_contract unresolved",
+      "allowances unresolved",
+      "ERC-4337 sender nonce unresolved",
+      "callData/gas unresolved"
+    ],
+    "paymaster_status": "SKIPPED_BY_OWNER",
+    "policy_creation": "DEFERRED",
+    "bundler_status": "UNKNOWN",
+    "receiver_status": "UNKNOWN"
+  },
+  "f7_recipient_verification": {
+    "recipient_label": "F7_LEDGER_STAX",
+    "recipient_address": "0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91",
+    "env_var": "F7_LEDGER",
+    "address_source": "OWNER_PROVIDED_PUBLIC_ADDRESS_2026-11-23",
+    "status": "RESOLVED",
+    "df_wallet_substituted": false,
+    "chain_verified": true,
+    "code_check": {
+      "sepolia": "0x (EOA)",
+      "mainnet": "0x (EOA)",
+      "method": "eth_getCode",
+      "sepolia_block": "0xba1368",
+      "mainnet_block": "0x19400f4"
+    },
+    "verification": "PUBLIC_ADDRESS_RECORDED; EOA ON BOTH CHAINS; VALID RECIPIENT",
+    "note": "The df wallet address was not used as recipient.",
+    "rpc_verification": {
+      "sepolia": {
+        "chain_id": "0xaa36a7",
+        "block": "0xba1368",
+        "balance_wei": "0x1cb3092f63b70",
+        "nonce": "0x1",
+        "code": "0x",
+        "is_contract": false
+      },
+      "ethereum": {
+        "chain_id": "0x1",
+        "block": "0x19400f4",
+        "balance_wei": "0x857a2a9b79",
+        "nonce": "0xb",
+        "code": "0x",
+        "is_contract": false
+      },
+      "method": "eth_chainId+eth_blockNumber+eth_getBalance+eth_getTransactionCount+eth_getCode",
+      "verified_at": "2026-11-23"
+    }
+  },
+  "ec_ledger_registration": {
+    "label": "EC_LEDGER",
+    "address": "0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43",
+    "env_var": "EC_LEDGER",
+    "address_source": "OWNER_PROVIDED_PUBLIC_ADDRESS_2026-11-23",
+    "status": "REGISTERED_PUBLIC_ADDRESS_RECORDED",
+    "semantic": "UNCONFIRMED (owner-labeled EC_LEDGER; not F7 recipient; SKIPPED_BY_OWNER mapping)",
+    "chain_verified": true,
+    "code_check": {
+      "sepolia": "0x (EOA)",
+      "mainnet": "0x (EOA)",
+      "method": "eth_getCode"
+    },
+    "used_as_paymaster": false,
+    "note": "Both EC and F7 are EOAs; neither is a paymaster contract. Paymaster address leaf remains unresolved. Owner note: use only the paymaster registration destination wallet.",
+    "rpc_verification": {
+      "sepolia": {
+        "chain_id": "0xaa36a7",
+        "block": "0xba1368",
+        "code": "0x",
+        "is_contract": false
+      },
+      "ethereum": {
+        "chain_id": "0x1",
+        "block": "0x19400f4",
+        "code": "0x",
+        "is_contract": false
+      },
+      "verified_at": "2026-11-23"
+    }
+  },
+  "simulation_result": {
+    "status": "BLOCKED",
+    "type": "READ_ONLY_NO_SEND",
+    "observed_spread_pct": 0.195485,
+    "required_spread_pct": 0.566312,
+    "profit_gate": "ABORT",
+    "reasons": [
+      "observed spread 0.195485 is below required spread 0.566312",
+      "net profit at observed spread is negative",
+      "paymaster_address unresolved",
+      "F7_LEDGER_STAX recipient address RESOLVED: 0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91",
+      "allowances not verified"
+    ],
+    "read_only_checks": {
+      "sepolia_chain_id": "0xaa36a7",
+      "sepolia_block_number": "0xba1368",
+      "entrypoint_v0_7_contract": true,
+      "wallet_is_contract": false,
+      "wallet_transaction_count": "0xe",
+      "f7_recipient_code": "0x",
+      "f7_recipient_nonce_sepolia": "0x1",
+      "aave_v3_pool_contract": true,
+      "aave_v3_pool_block": "0x19400f4"
+    }
+  },
+  "profit_gate_result": {
+    "required_spread_pct": 0.566312,
+    "observed_spread_pct": 0.195485,
+    "below_threshold": true,
+    "decision": "ABORT",
+    "net_profit_at_observed_spread_91weth": -0.140609,
+    "refresh_status": "NOT_REFRESHED_NO_LIVE_ROUTE"
+  },
+  "secret_registrations_reported": {
+    "reported_at": "2026-11-23",
+    "items": [
+      {
+        "label": "F7_LEDGER_STAX",
+        "semantic": "recipient address",
+        "location": "secret field",
+        "value_disclosed": false,
+        "status": "REGISTERED_IN_SECRET_FIELD"
+      },
+      {
+        "label": "EC",
+        "env_var": "EC_LEDGER",
+        "address": "0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43",
+        "semantic": "UNCONFIRMED (owner-labeled EC_LEDGER; EOA on sepolia+mainnet)",
+        "location": "secret field + public address provided",
+        "value_disclosed": true,
+        "status": "REGISTERED_AND_RECORDED"
+      },
+      {
+        "label": "F7_LEDGER_STAX",
+        "env_var": "F7_LEDGER",
+        "address": "0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91",
+        "semantic": "recipient address",
+        "location": "secret field + public address provided",
+        "value_disclosed": true,
+        "status": "RESOLVED"
+      }
+    ],
+    "note": "Values remain undisclosed to the agent per secrets policy. EC mapping must be confirmed by owner before any JSON leaf can be resolved."
+  },
+  "blocked_values": [
+    "paymaster_address",
+    "bundler_url",
+    "sponsor_policy",
+    "receiver_contract",
+    "ethereum flash_loan.pool_address",
+    "ethereum flash_loan.receiver_contract",
+    "ethereum requested_amount.borrowability",
+    "ethereum snapshots.v1.verified_profit",
+    "ethereum snapshots.v2.verified_profit",
+    "wallet allowances (both chains)",
+    "ERC-4337 sender nonce",
+    "callData / gas estimates"
+  ],
+  "human_decision": {
+    "current_decision": "NONE",
+    "approval_required": true,
+    "approval_scope": "EXACT_SIMULATED_TRANSACTION",
+    "sign": "NOT_AUTHORIZED",
+    "send": "NOT_AUTHORIZED",
+    "broadcast": "NOT_AUTHORIZED",
+    "after_approval": "USE_EXISTING_SIGN_AND_SEND_ROUTE",
+    "no_reapproval_of_already_verified_preparation": true
+  },
+  "next_action": [
+    "F7_LEDGER_STAX recipient address recorded: 0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91 (env F7_LEDGER).",
+    "Provide a verified paymaster contract address, bundler URL, and sponsor policy.",
+    "Provide or deploy the receiver contract and arbitrage calldata.",
+    "Run read-only token allowance checks for the receiver path.",
+    "Refresh the market spread from source; proceed only if it is at least 0.566312%.",
+    "Present the exact simulated transaction for explicit human approval before sign/send.",
+    "Keep broadcast disabled by policy."
+  ],
+  "rpc_provenance": {
+    "sepolia": {
+      "chain_id": "0xaa36a7",
+      "block": "0xba1368",
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com"
+    },
+    "ethereum": {
+      "chain_id": "0x1",
+      "block": "0x19400f4",
+      "rpc": "https://ethereum-rpc.publicnode.com"
+    },
+    "verified_at": "2026-11-23"
+  }
+}

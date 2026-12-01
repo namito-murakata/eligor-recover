@@ -1,0 +1,125 @@
+{
+  "schema": "ZERO_WALLET_REGISTRY.v1",
+  "license": "JSSH-2026-0001",
+  "mode": "JSON_NATIVE",
+  "purpose": "RECORD_WALLET_AND_KEY_REGISTRATION_WITHOUT_SECRETS",
+  "status": "RPC_VERIFIED_ADDRESSES",
+  "execution": "NOT_EXECUTED",
+  "key_material_recorded": "NONE",
+  "secrets_policy": {
+    "private_key_in_chat": "FORBIDDEN",
+    "private_key_in_file": "FORBIDDEN",
+    "mnemonic_in_chat": "FORBIDDEN",
+    "keystore_password": "FORBIDDEN",
+    "allowed_in_chat": "public 0x address and env var NAME only",
+    "allowed_in_project": "env var reference name only, value never committed",
+    "gitignore": "UNCHANGED_BY_AGENT"
+  },
+  "chains": [
+    {
+      "name": "ethereum",
+      "chain_id": 1,
+      "role": "MAINNET_FLASH_LOAN",
+      "profile": "FLASH_ARBITRAGE.json / ethereum",
+      "registration_status": "REGISTERED_BY_OWNER",
+      "registration_reported_at": "2026-11-23",
+      "address": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "address_status": "RESOLVED_LOCAL_DERIVATION",
+      "address_source": "OWNER_PASTE_ONLY",
+      "balance_native": 2.115591723e-06,
+      "nonce": 96,
+      "account_type": "EOA",
+      "deployed": false,
+      "allowances": "UNKNOWN",
+      "key_reference": "ENV_VAR_NAME_ONLY",
+      "rpc_verification": {
+        "rpc_url": "https://ethereum-rpc.publicnode.com",
+        "chain_id_hex": "0x1",
+        "chain_id_decimal": 1,
+        "block_number_hex": "0x19400f4",
+        "block_number_decimal": 26476788,
+        "balance_wei": "0x1ec9317d7f8",
+        "balance_eth": 2.115591723e-06,
+        "nonce_hex": "0x60",
+        "nonce_decimal": 96,
+        "code": "0x",
+        "is_contract": false,
+        "method": "eth_chainId+eth_blockNumber+eth_getBalance+eth_getTransactionCount+eth_getCode",
+        "verified_at": "2026-11-23",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "name": "sepolia",
+      "chain_id": 11155111,
+      "role": "PIPELINE_VALIDATION_PAYMASTER",
+      "profile": "ZERO_ARBITRAGE_SEPOLIA_PAYMASTER.json",
+      "registration_status": "REGISTERED_BY_OWNER",
+      "registration_reported_at": "2026-11-23",
+      "address": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "address_status": "RESOLVED_LOCAL_DERIVATION",
+      "address_source": "OWNER_PASTE_ONLY",
+      "balance_native": 0.08511243254670953,
+      "nonce": 14,
+      "account_type": "EOA",
+      "deployed": false,
+      "allowances": "UNKNOWN",
+      "key_reference": "ENV_VAR_NAME_ONLY",
+      "rpc_verification": {
+        "rpc_url": "https://ethereum-sepolia-rpc.publicnode.com",
+        "chain_id_hex": "0xaa36a7",
+        "chain_id_decimal": 11155111,
+        "block_number_hex": "0xba1368",
+        "block_number_decimal": 12194664,
+        "balance_wei": "0x12e614e73ea8015",
+        "balance_eth": 0.08511243254670953,
+        "nonce_hex": "0xe",
+        "nonce_decimal": 14,
+        "code": "0x",
+        "is_contract": false,
+        "method": "eth_chainId+eth_blockNumber+eth_getBalance+eth_getTransactionCount+eth_getCode",
+        "verified_at": "2026-11-23",
+        "status": "VERIFIED"
+      }
+    }
+  ],
+  "invariants": [
+    "same address may exist on both chains; chain_id separates them, never reuse a nonce across chains",
+    "a nonce read on ethereum says nothing about the nonce on sepolia",
+    "erc4337 userOp nonce is keyed by (sender, key) and is not the transaction nonce",
+    "a sponsored userOp still needs maxFeePerGas in the struct"
+  ],
+  "verification_required": [
+    "VERIFY_ADDRESS_CHECKSUM",
+    "VERIFY_BALANCE_ETHEREUM",
+    "VERIFY_BALANCE_SEPOLIA",
+    "VERIFY_ACCOUNT_DEPLOYED_OR_COUNTERFACTUAL",
+    "VERIFY_ENTRYPOINT_DEPOSIT_IF_AA",
+    "VERIFY_NONCE_PER_CHAIN",
+    "VERIFY_TOKEN_ALLOWANCES_FOR_RECEIVER",
+    "VERIFY_KEY_LOADS_FROM_ENV_WITHOUT_LOGGING"
+  ],
+  "blocked_until_supplied": [
+    "public address per chain",
+    "key storage location as env var name",
+    "account type (EOA or ERC4337)"
+  ],
+  "next_action": [
+    "record public addresses, then run read-only RPC balance and nonce checks",
+    "confirm whether the sepolia account is an ERC4337 account before any userOp is built",
+    "never print, log or commit the key value"
+  ],
+  "rpc_verification_summary": {
+    "sepolia": {
+      "chain_id": "0xaa36a7",
+      "block": "0xba1368",
+      "rpc": "https://ethereum-sepolia-rpc.publicnode.com"
+    },
+    "ethereum": {
+      "chain_id": "0x1",
+      "block": "0x19400f4",
+      "rpc": "https://ethereum-rpc.publicnode.com"
+    },
+    "verified_at": "2026-11-23"
+  }
+}

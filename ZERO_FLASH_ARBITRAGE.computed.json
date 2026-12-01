@@ -1,0 +1,335 @@
+{
+  "schema": "ZERO_FLASH_ARBITRAGE.v4.computed",
+  "license": "JSSH-2026-0001",
+  "mode": "JSON_NATIVE",
+  "status": "COMPUTED_FROM_RECORDED_SNAPSHOT",
+  "execution": "NOT_EXECUTED",
+  "builder": "audit/build_computed_arb.js",
+  "authority": {
+    "decision": "HUMAN",
+    "human_approval_required": true,
+    "private_key_disclosure": false,
+    "automatic_broadcast": false
+  },
+  "snapshot": {
+    "source": "ZERO_ARBITRAGE_DRY_RUN.v3.json",
+    "created_utc": "2026-11-22T21:52:48Z",
+    "eth_usd": 1721.09,
+    "weth_usd": 1720.95,
+    "gas_gwei": 0.117,
+    "gas_wei": 117042444,
+    "observed_spread_pct": 0.195485,
+    "breakeven_pct_recorded": 0.55,
+    "note": "all computed values below are arithmetic on these recorded constants, not live market data"
+  },
+  "assumptions": {
+    "aave_premium_bps": 5,
+    "premium_source": "zero_arbitrage_dry_run.py FLASH_LOAN_FEE_BPS",
+    "slippage_bps": 50,
+    "slippage_source": "ZERO_ARBITRAGE_DRY_RUN slippage.max_slippage_bps",
+    "fee_tiers_bps": {
+      "uniswap_v3_500": 5,
+      "quickswap_v2": 30,
+      "sushiswap_v2": 30
+    },
+    "fee_unit": "hundredths_of_bip_assumed",
+    "gas_units": {
+      "single_swap": 150000,
+      "flash_loan_single": 300000,
+      "multi_hop": 450000
+    },
+    "reference_legs": "v3_v2 = 0.05% + 0.30%",
+    "pol_price": "UNPRICED_NO_SOURCE",
+    "polygon_gas_units": 800000
+  },
+  "ethereum": {
+    "profile": "ETHEREUM_AAVE_FLASH_LOAN",
+    "breakeven_cost_table": [
+      {
+        "scenario": "v3_v3",
+        "leg_fees_bps": [
+          5,
+          5
+        ],
+        "fee_total_bps": 10,
+        "breakeven_without_slippage_pct": 0.15,
+        "breakeven_with_slippage_pct": 0.65
+      },
+      {
+        "scenario": "v3_v2",
+        "leg_fees_bps": [
+          5,
+          30
+        ],
+        "fee_total_bps": 35,
+        "breakeven_without_slippage_pct": 0.4,
+        "breakeven_with_slippage_pct": 0.9
+      },
+      {
+        "scenario": "v2_v2",
+        "leg_fees_bps": [
+          30,
+          30
+        ],
+        "fee_total_bps": 60,
+        "breakeven_without_slippage_pct": 0.65,
+        "breakeven_with_slippage_pct": 1.15
+      }
+    ],
+    "recorded_breakeven_pct": 0.55,
+    "golden_ratio": {
+      "phi": 1.6180339887,
+      "fire_threshold_pct": 0.55,
+      "fee_floor_pct": 0.35,
+      "ratio_actual": 1.571429,
+      "ratio_against_0_34": 1.617647,
+      "phi_error_actual_pct": 2.88,
+      "phi_error_against_0_34_pct": 0.024,
+      "margin_above_cost_pct": 36.364,
+      "golden_section_margin_pct": 38.197,
+      "threshold_to_preserve_phi_with_slippage": 1.3753,
+      "gas_cost_pct_of_threshold": 0.009576,
+      "slippage_zero_required_for_exact_phi": true,
+      "note": "the phi structure holds against a 0.34% cost floor; with the measured 0.35% it is 1.571 and the margin is 36.4% not 38.2%"
+    },
+    "computed_gap": {
+      "recorded_vs_no_slippage_v3_v2": "recorded 0.55% omits swap fees; v3_v2 without slippage is 0.40%",
+      "recorded_vs_with_slippage_v3_v2": "with 50bps slippage v3_v2 becomes 0.90%, i.e. 0.35pt above the recorded 0.55%"
+    },
+    "size_table_at_observed_spread": [
+      {
+        "size_weth": 1,
+        "size_usd": 1720.95,
+        "gross_weth": 0.001955,
+        "premium_weth": 0.0005,
+        "fees_v3_v2_weth": 0.0035,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 0.005,
+        "net_no_slippage_weth": -0.002098,
+        "net_with_slippage_weth": -0.007098,
+        "net_no_slippage_usd": -3.61,
+        "net_with_slippage_usd": -12.21
+      },
+      {
+        "size_weth": 10,
+        "size_usd": 17209.5,
+        "gross_weth": 0.019548,
+        "premium_weth": 0.005,
+        "fees_v3_v2_weth": 0.035,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 0.05,
+        "net_no_slippage_weth": -0.020504,
+        "net_with_slippage_weth": -0.070504,
+        "net_no_slippage_usd": -35.29,
+        "net_with_slippage_usd": -121.33
+      },
+      {
+        "size_weth": 91,
+        "size_usd": 156606.45,
+        "gross_weth": 0.177891,
+        "premium_weth": 0.0455,
+        "fees_v3_v2_weth": 0.3185,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 0.455,
+        "net_no_slippage_weth": -0.186161,
+        "net_with_slippage_weth": -0.641161,
+        "net_no_slippage_usd": -320.37,
+        "net_with_slippage_usd": -1103.41
+      },
+      {
+        "size_weth": 100,
+        "size_usd": 172095,
+        "gross_weth": 0.195485,
+        "premium_weth": 0.05,
+        "fees_v3_v2_weth": 0.35,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 0.5,
+        "net_no_slippage_weth": -0.204568,
+        "net_with_slippage_weth": -0.704568,
+        "net_no_slippage_usd": -352.05,
+        "net_with_slippage_usd": -1212.53
+      },
+      {
+        "size_weth": 1000,
+        "size_usd": 1720950,
+        "gross_weth": 1.95485,
+        "premium_weth": 0.5,
+        "fees_v3_v2_weth": 3.5,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 5,
+        "net_no_slippage_weth": -2.045203,
+        "net_with_slippage_weth": -7.045203,
+        "net_no_slippage_usd": -3519.69,
+        "net_with_slippage_usd": -12124.44
+      },
+      {
+        "size_weth": 50000,
+        "size_usd": 86047500,
+        "gross_weth": 97.7425,
+        "premium_weth": 25,
+        "fees_v3_v2_weth": 175,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 250,
+        "net_no_slippage_weth": -102.257553,
+        "net_with_slippage_weth": -352.257553,
+        "net_no_slippage_usd": -175980.14,
+        "net_with_slippage_usd": -606217.64
+      }
+    ],
+    "selected": {
+      "observed_spread_pct": 0.195485,
+      "size_91_weth": {
+        "size_weth": 91,
+        "size_usd": 156606.45,
+        "gross_weth": 0.177891,
+        "premium_weth": 0.0455,
+        "fees_v3_v2_weth": 0.3185,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 0.455,
+        "net_no_slippage_weth": -0.186161,
+        "net_with_slippage_weth": -0.641161,
+        "net_no_slippage_usd": -320.37,
+        "net_with_slippage_usd": -1103.41
+      },
+      "size_50000_weth": {
+        "size_weth": 50000,
+        "size_usd": 86047500,
+        "gross_weth": 97.7425,
+        "premium_weth": 25,
+        "fees_v3_v2_weth": 175,
+        "gas_weth": 0.000053,
+        "slippage_50bps_weth": 250,
+        "net_no_slippage_weth": -102.257553,
+        "net_with_slippage_weth": -352.257553,
+        "net_no_slippage_usd": -175980.14,
+        "net_with_slippage_usd": -606217.64
+      },
+      "capital_implied_50000_weth_usd": 86047500,
+      "premium_50000_weth": 25,
+      "premium_50000_weth_usd": 43023.75
+    },
+    "verdict": {
+      "profitable_without_slippage_at_observed_spread": false,
+      "profitable_with_50bps_slippage_at_observed_spread": false,
+      "observed_spread_clears_computed_breakeven": false,
+      "required_spread_no_slippage_pct": 0.4,
+      "required_spread_with_slippage_pct": 0.9,
+      "gross_spread_vs_fee_total": {
+        "observed_spread_pct": 0.195485,
+        "fee_total_pct": 0.35,
+        "shortfall_pct": 0.154515
+      },
+      "reading": "at the recorded 0.1955% spread the two leg fees alone are 0.35%, so net is negative even with zero slippage; the trade is not executable at recorded data"
+    }
+  },
+  "polygon": {
+    "profile": "POLYGON_DEX_ARBITRAGE",
+    "gas_in_pol": {
+      "at_normal_30_gwei": 0.024,
+      "at_spike_100_gwei": 0.08,
+      "gas_limit": 800000,
+      "usd": "UNCOMPUTABLE_WITHOUT_POL_PRICE"
+    },
+    "pair_economics_at_reference_loan": {
+      "reference_loan_wpol": 150000,
+      "rows": [
+        {
+          "pair": "WPOL_USDC",
+          "enabled": true,
+          "fee_total_bps": 35,
+          "breakeven_no_slippage_pct": 0.35,
+          "breakeven_with_slippage_pct": 0.85,
+          "fire_threshold_pct": 0.55,
+          "fires_above_breakeven_without_slippage": true,
+          "fires_above_breakeven_with_slippage": false,
+          "gross_at_fire_wpol": 825,
+          "fees_wpol": 525,
+          "net_at_fire_no_slippage_wpol": 300,
+          "net_at_fire_with_slippage_wpol": -450
+        },
+        {
+          "pair": "WETH_USDC",
+          "enabled": true,
+          "fee_total_bps": 35,
+          "breakeven_no_slippage_pct": 0.35,
+          "breakeven_with_slippage_pct": 0.85,
+          "fire_threshold_pct": 0.55,
+          "fires_above_breakeven_without_slippage": true,
+          "fires_above_breakeven_with_slippage": false,
+          "gross_at_fire_wpol": 825,
+          "fees_wpol": 525,
+          "net_at_fire_no_slippage_wpol": 300,
+          "net_at_fire_with_slippage_wpol": -450
+        },
+        {
+          "pair": "WPOL_USDT",
+          "enabled": false,
+          "fee_total_bps": 60,
+          "breakeven_no_slippage_pct": 0.6,
+          "breakeven_with_slippage_pct": 1.1,
+          "fire_threshold_pct": 0.55,
+          "fires_above_breakeven_without_slippage": false,
+          "fires_above_breakeven_with_slippage": false,
+          "gross_at_fire_wpol": 825,
+          "fees_wpol": 900,
+          "net_at_fire_no_slippage_wpol": -75,
+          "net_at_fire_with_slippage_wpol": -825
+        }
+      ]
+    },
+    "loan_sizing": {
+      "loan_ratio": 0.15,
+      "if_base_is_loan_max_wmatic": 22500,
+      "if_base_is_loan_min_wmatic": 150,
+      "status": "BASE_UNDEFINED_TWO_READINGS_COMPUTED"
+    },
+    "verdicts": {
+      "wpol_usdt_fires_below_cost": true,
+      "unchanged_pairs_fire_above_cost_without_slippage": true,
+      "unchanged_pairs_fire_above_cost_with_slippage": false
+    }
+  },
+  "remains_null": [
+    {
+      "field": "ethereum.flash_loan.pool_address",
+      "why": "not present in any reviewed document",
+      "fill": "cast call <aave_pool> 'FLASHLOAN_PREMIUM_TOTAL()(uint128)'"
+    },
+    {
+      "field": "ethereum.flash_loan.asset_address",
+      "why": "mainnet WETH address is in the generator constant; not re-verified on chain",
+      "fill": "cast code 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    },
+    {
+      "field": "ethereum.flash_loan.receiver_contract",
+      "why": "receiver never deployed in any reviewed artifact",
+      "fill": "deploy + verify bytecode hash"
+    },
+    {
+      "field": "polygon.token_decimals",
+      "why": "decimals per token not in source",
+      "fill": "cast call <token> 'decimals()(uint8)'"
+    },
+    {
+      "field": "polygon.pool_reserves",
+      "why": "requires eth_call to pool slot0/getReserves",
+      "fill": "cast call <pool> 'slot0()(...)' / 'getReserves()(...)'"
+    },
+    {
+      "field": "polygon.pol_price",
+      "why": "no price source recorded",
+      "fill": "quote POL/USD then multiply gas_in_pol"
+    },
+    {
+      "field": "live_spread_now",
+      "why": "every recorded spread is a historical snapshot",
+      "fill": "re-run dry run against live quotes"
+    }
+  ],
+  "next_action": [
+    "confirm breakeven policy: 0.55% recorded is fee-free; use 0.90% (v3_v2 + 50bps) for gating",
+    "WPOL_USDT stays disabled: its own numbers show 0.55% fire vs 0.60% cost",
+    "fill POL price to convert 0.000024 POL into USD",
+    "re-verify Aave premium on chain before trusting 5 bps"
+  ]
+}

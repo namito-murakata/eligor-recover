@@ -1,0 +1,251 @@
+{
+  "schema": "ZERO_HELD_FLASHARB_MAINNET.v1",
+  "created_utc": "2026-11-25T07:30:00Z",
+  "mode": "HELD_TRADE_STORAGE_ONLY",
+  "note": "保管のみ。署名・送信は一切行わない。ユーザーが自分で撃つ。",
+  "wallet": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+  "chain": "ethereum-mainnet",
+  "chain_id": 1,
+  "rpc": "https://ethereum-rpc.publicnode.com",
+  "nonce_current": 109,
+  "last_failed_tx": "0x97a78315f2781c032059241d982d4f9c87154cdc7f36db0fb9e9e1e419e8a4db",
+  "last_failed_tx_detail": {
+    "block": 26492310,
+    "time_utc": "2026-11-25T12:51:11Z",
+    "nonce": 107,
+    "calldata_len": 714,
+    "gas_limit": 600000,
+    "gas_used": 355683,
+    "gas_price_gwei": 161.999973,
+    "fee_eth": "0.000057620636396559",
+    "revert": "insufficient repayment",
+    "meaning": "gas was sufficient; only the price edge was missing"
+  },
+  "flash_arb_execution": {
+    "tx_hash": "0x9849ed39250e11e8a7bb1c3caa3e3fd75d5fc172d3d32a2740f8327d55de7b29",
+    "block": 26491086,
+    "status": "REVERTED (0x0)",
+    "gas_used": 79480,
+    "from": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+    "to": "0xB3887718901C4f25Ea51cBAF2d3513dF50b6B944",
+    "spread_at_execution_pct": 0.165,
+    "required_spread_pct": 0.566,
+    "verdict": "REVERTED - insufficient repayment (spread 0.165% < 0.566% gate). Contract safety mechanism worked correctly. No principal lost. Gas cost ~79480 gas.",
+    "executed_utc": "2026-11-25T08:00:00Z"
+  },
+  "wallet_eth_balance": "0.00109 ETH (post-deploy)",
+  "gas_price_gwei": 0.1023,
+  "profit_assessment": {
+    "block": 26494701,
+    "spread_pct": 0.2234,
+    "required_spread_pct": 0.566,
+    "measured_breakeven_pct": 0.42,
+    "verdict": "UNPROFITABLE",
+    "reason": "favorable gap 0.2234% (sell V3 / buy V2) < 0.566% gate. Measured round trip: 1 WETH -> 1686.01 USDC -> 0.99848782 WETH vs 1.0005 owed = -0.201%.",
+    "aave_premium_pct": 0.05,
+    "combined_cost_pct": 0.4,
+    "net_expected": "negative at any size due to slippage"
+  },
+  "preflight_6stage_20261125": {
+    "1_chain_contract": "PASS chainId 1, code 3669 B, owner = wallet",
+    "2_wallet_gas": "PASS 0.0008707 ETH, nonce 108, no pending",
+    "3_realized_roundtrip": "FAIL 0.99848782 WETH vs 1.0005 owed (-0.201%)",
+    "4_gate": "FAIL gap 0.2234% < 0.566%",
+    "5_payload": "PASS 714 chars, selector 0x89935bf3, minWethBack = 1.0005 WETH self-guard",
+    "6_dry_run": "REVERT (own minWethBack guard) - correct behaviour",
+    "verdict": "NO-GO",
+    "generator": "node .tmp/gen_payload.js eth (GO => exit 0, NO-GO => exit 2)"
+  },
+  "contract": {
+    "source": "contracts/FlashArbReceiver.sol",
+    "compiled": true,
+    "viaIR": true,
+    "optimizer": "200 runs",
+    "bytecode_bytes": 3955,
+    "abi_entries": 10,
+    "constructor_args": {
+      "aavePool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "weth": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "usdc": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+    },
+    "mainnet_deployed_v1 (no slippage)": "0xB3887718901C4f25Ea51cBAF2d3513dF50b6B944",
+    "mainnet_deployed_v2 (slippage protected)": "0x501eD0c92751DC4C71FbBCc71f75C2C0cd08FA5f",
+    "mainnet_deployed_v3 (no warning)": "0xB3CC0F29fcfFa40B80955E53937b4178F4Ad060D",
+    "mainnet_deployed": "0xB3CC0F29fcfFa40B80955E53937b4178F4Ad060D",
+    "polygon_deployed": "0x021f621cd5b0D325fdCA52F258a0f764B50D8035",
+    "risks": [
+      "slippage protection added: minUsdcOut / minWethBack in params (v2)",
+      "MEV/sandwich attack risk reduced (amountOutMinimum enforced on both swaps)",
+      "spread below profit gate threshold"
+    ],
+    "slippage_protection": {
+      "version": "v2",
+      "params_tuple": "(address routerBuy, address routerSell, bool v3Buy, bool v3Sell, uint24 feeBuy, uint24 feeSell, uint256 minUsdcOut, uint256 minWethBack)",
+      "min_usdc_out": "minimum USDC output from buy swap (WETH->USDC)",
+      "min_weth_back": "minimum WETH output from sell swap (USDC->WETH)",
+      "enforcement": "require(usdcOut >= minUsdcOut) and require(wethBack >= minWethBack)"
+    }
+  },
+  "deployment_tx": {
+    "type": "contract_deployment",
+    "from": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+    "to": null,
+    "value": "0x0",
+    "data_file": ".tmp/deploy_data.txt",
+    "data_length": 8104,
+    "nonce": 104,
+    "gas_estimate": 847239,
+    "gas_price_gwei": 0.1013585,
+    "estimated_cost_eth": "0.0000858",
+    "status": "DEPLOYED (v2 slippage-protected) - tx 0xbaba446506dc071674177487c3b5a8cf209e7a3a6ba8a7685c7de8308210df4e, block 26491533, gas 847239, contract 0x501eD0c92751DC4C71FbBCc71f75C2C0cd08FA5f"
+  },
+  "flash_arb_params": {
+    "contract_address": "0xB3CC0F29fcfFa40B80955E53937b4178F4Ad060D",
+    "note": "deployed. call flashArb(amount, params) to contract address. calldata in .tmp/flasharb_calldata_*.txt",
+    "route": {
+      "step1": "flashLoan WETH from Aave V3 (0.05% premium)",
+      "step2": "swap WETH->USDC on Uniswap V2 (V2 1642.3751 USDC/WETH)",
+      "step3": "swap USDC->WETH on Uniswap V3 0.05% (V3 1644.9049 USDC/WETH)",
+      "step4": "repay flash loan (amount + 0.05%)",
+      "step5": "keep profit (if any)"
+    },
+    "routers": {
+      "buy (WETH->USDC, V2)": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "sell (USDC->WETH, V3)": "0xE592427A0AEce92De3Edee1F18E0157C05861564"
+    },
+    "v3_fee_sell": 500,
+    "max_slippage_bps": 50,
+    "deadline_seconds": 30,
+    "min_usdc_out_1weth": 1634163192,
+    "min_weth_back_1weth": "988502372848841238",
+    "min_usdc_out_0.1weth": 163416319,
+    "min_weth_back_0.1weth": "98850237163904481",
+    "slippage_basis": "0.5% below quoted V2 output / quoted V3 output at capture",
+    "nonce_for_retry": 107,
+    "expected_verdict": "REVERT with 'insufficient repayment' - spread -0.1538% (V2 cheaper than V3), direction not profitable"
+  },
+  "prices_at_capture": {
+    "uniswap_v2": 1642.37506792395,
+    "uniswap_v3_0.05": 1644.9048790383042,
+    "spread_v2_vs_v3_pct": -0.1538,
+    "gas_gwei": 0.094255169,
+    "block": 26492029,
+    "captured_utc": "2026-11-25T11:55:16Z",
+    "source": "on-chain: V2 pair 0xB4e16d01... getReserves(), V3 pool 0x88e6A0c2... slot0()"
+  },
+  "aave_pool_verified": {
+    "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+    "flash_premium_total": 5,
+    "flash_loan_supported": true,
+    "weth_reserve": "confirmed via getFlashLoanPremiumTotal"
+  },
+  "status": "REDEPLOYED v3 (no warning) - new contract 0xB3CC0F29fcfFa40B80955E53937b4178F4Ad060D, tx 0x9a4e55fe6c41673522ee02ae12e6cc4ae62744c08b21351c92a02e54e0ca0042, block 26491701, gas 847239. Unused 'asset' param renamed to unnamed (no compiler warning). Slippage protection retained. Owner verified. Ready for flashArb when spread > 0.566%.",
+  "last_flashArb_attempt": "0x5041f0c327a3bbf931c4ceb4b2d645039f6b000ea7b199aba7f97bd01c6210c7 (block 26491770, nonce 106, REVERTED - UniswapV2Router: INSUFFICIENT_OUTPUT_AMOUNT). Slippage protection correctly prevented execution because actual V2 output < minUsdcOut. Gas used: 142,597. No principal loss (flashloan repaid via revert).",
+  "calldata_regenerated": "2026-11-25. Updated minUsdcOut/minWethBack from live V2 (1642.38) / V3 (1644.90) prices. minUsdcOut=1634163192 (1634.16 USDC), minWethBack=988502372848841238 (0.9885 WETH). Spread currently -0.1538% (V2<V3) → direction buy-V2/sell-V3 is NOT profitable. minWethBack < totalOwed (1.0005 WETH). Retry will revert with 'insufficient repayment' unless spread turns positive.",
+  "next_steps": [
+    "0. Run node .tmp/gen_payload.js eth and fire only when it prints verdict: GO (regenerates min values from live prices)",
+    "1. Sign & send deployment tx (nonce 101, ~0.000084 ETH)",
+    "2. Record deployed contract address",
+    "3. Prepare flashArb calldata with deployed address",
+    "4. Sign & send flashArb tx",
+    "5. Monitor for profit/loss"
+  ],
+  "auto_shoot_20261125": {
+    "script": "scripts/auto_shoot.js",
+    "gate_model": "approved (human, in-file) AND verified (live chain check); anything missing either is dropped before it can become a shot",
+    "approved": {
+      "contract": "0xB3CC0F29fcfFa40B80955E53937b4178F4Ad060D",
+      "wallet": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "routes": [
+        "v3-100-500",
+        "v3-500-100",
+        "v3-500-3000",
+        "v3-3000-500"
+      ],
+      "sizes_weth": [
+        1,
+        10
+      ],
+      "profit_floor_pct": 0.46,
+      "gas_cap_gwei": 2
+    },
+    "excluded": [
+      {
+        "id": "polygon-v1",
+        "reason": "6-param params, no min-out guard on either leg"
+      },
+      {
+        "id": "eth-v2-mixed",
+        "reason": "V2 leg never simulation-verified on the v3 receiver"
+      },
+      {
+        "id": "eth-size-100-plus",
+        "reason": "measured slippage -2.5%..-43% at 100..3000 WETH"
+      }
+    ],
+    "modes": {
+      "live": "default",
+      "dry": "evaluate only",
+      "prove": "one real sign+broadcast then track as pending",
+      "hold": "sign once when the gate closes, keep raw tx, broadcast nothing",
+      "send": "broadcast a held raw tx after scope/nonce/fee checks"
+    },
+    "ghost_gate": {
+      "rule": "V3 spot dislocation >= 0.064% held for 2 consecutive blocks; AND with the profit floor, so a one-block spike never fires",
+      "gap_measure": "|spotA - spotB| / min * 100 over the 0.01/0.05/0.30% pools (same measure as the recorded ZERO_GHOST_WINDOW ticket)",
+      "history": ".tmp/ghost_gap_history.json, per block, 128 blocks max",
+      "overrides": [
+        "--gap-pct",
+        "--persist-blocks"
+      ],
+      "restart_safety": "a missing previous block fails persistence, so a restart always waits one block",
+      "observed_gap_pct": [
+        0.008538,
+        0.023146,
+        0.009017
+      ],
+      "gate_state": "closed — observed gaps are far below 0.064%"
+    },
+    "prove_tx": {
+      "hash": "0xe00c7582fd183fc8629ef51ee421b73d2b3f9f8c6d297eb381e280e1d2b4fe69",
+      "nonce": 108,
+      "block": 26494924,
+      "status": "REVERTED (0x0)",
+      "gas_limit": 600000,
+      "gas_used": 361624,
+      "effective_gas_price_gwei": 0.081258075,
+      "fee_eth": "0.0000293848701138",
+      "calldata_len": 714,
+      "candidate": "1W v3-500-100",
+      "net_at_send_pct": -0.6296,
+      "observed": "appeared as a pending tx in the owner account (eth_getTransactionByHash blockNumber null) before inclusion",
+      "note": "the pipeline itself is proven end to end: sign -> broadcast -> pending -> receipt. The trade reverted because the net edge was negative, which is the contract guard doing its job."
+    },
+    "balance_after_eth": "0.000841313815125177",
+    "recorded_utc": "2026-11-25T21:37:14.944Z"
+  },
+  "hold_mode_20261125": {
+    "script": "scripts/auto_shoot.js",
+    "flags": [
+      "--hold",
+      "--send [file]"
+    ],
+    "behavior": "swim until approved+verified gate closes, sign once, write raw tx to .tmp/hold/ (mode 600), exit without broadcasting; --send broadcasts it",
+    "max_fee": "cap (--cap-gwei, default 2 gwei) used as a ceiling so the held tx keeps working while base fee moves; effective fee is still base+tip",
+    "guards": [
+      "chain 1 / to=contract / from=wallet self-check before the held tx is offered",
+      "account nonce must equal held nonce at send time",
+      "maxFee must be >= base fee at send time"
+    ],
+    "verified_signing_path": {
+      "wallet": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "nonce": 109,
+      "probe_hash": "0xb7058ca764609b039bd28763074dd02b126220fe304c0752b2ad0744f339b58d",
+      "raw_len": 228,
+      "broadcast": false,
+      "self_check": true,
+      "recorded_utc": "2026-11-25T21:46:59Z"
+    },
+    "state": "gate closed (all candidates profit_above_floor false), so nothing has been held yet"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "ZERO_UNSIGNED_USEROP_V07.v1",
+  "mode": "JSON_NATIVE",
+  "license": "JSSH-2026-0001",
+  "entrypoint_version": "v0.7",
+  "entrypoint_address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+  "entrypoint_verified": true,
+  "user_operation_type": "PackedUserOperation",
+  "status": "TEMPLATE_UNSIGNED",
+  "execution": "NOT_EXECUTED",
+  "signature": "0x",
+  "fields": {
+    "sender": {
+      "value": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "state": "RESOLVED",
+      "needed": "local derivation; recorded in ZERO_WALLET_INPUTS; not recipient",
+      "ref": "wallets[0].address"
+    },
+    "nonce": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "eth_getTransactionCount per chain",
+      "ref": "wallets[0].nonce",
+      "note": "recorded EOA transaction nonce on sepolia is 0xe (14) at block 0xba1368; ERC-4337 sender nonce still requires read-only account inspection (unresolved)"
+    },
+    "initCode": {
+      "value": "0x",
+      "state": "RESOLVED",
+      "note": "0x if account already deployed; else factory+calldata"
+    },
+    "callData": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "arbitrage calldata (receiver contract ABI)",
+      "ref": "receiver_contract"
+    },
+    "accountGasLimits": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "bytes32: verificationGasLimit<<128 | callGasLimit",
+      "ref": "gas"
+    },
+    "preVerificationGas": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "estimation",
+      "ref": "gas"
+    },
+    "gasFees": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "bytes32: maxPriorityFeePerGas<<128 | maxFeePerGas",
+      "ref": "gas"
+    },
+    "paymasterAndData": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "needed": "paymaster(20)+verificationGasLimit(16)+postOpGasLimit(16)+data",
+      "ref": "sepolia.gas_sponsorship.paymaster_address",
+      "note": "paymaster address unresolved; cannot construct; EOA cannot sponsor"
+    },
+    "signature": {
+      "value": "0x",
+      "state": "RESOLVED",
+      "note": "unsigned; signing requires HUMAN_APPROVAL"
+    }
+  },
+  "notes": [
+    "v0.7 packs gas fields into bytes32",
+    "paymasterAndData layout differs from v0.6",
+    "maxFeePerGas is required even when sponsored",
+    "sender resolved to wallet address; sender is not F7_LEDGER_STAX recipient",
+    "nonce preserved as unresolved because ERC-4337 sender nonce is not the EOA transaction nonce",
+    "EOA transaction nonce on sepolia verified as 0xe (14) at block 0xba1368 via read-only RPC"
+  ],
+  "rpc_verification": {
+    "sepolia": {
+      "chain_id": "0xaa36a7",
+      "block": "0xba1368",
+      "wallet_nonce_eoa": "0xe",
+      "wallet_code": "0x",
+      "is_contract": false
+    },
+    "method": "eth_chainId+eth_blockNumber+eth_getTransactionCount+eth_getCode",
+    "verified_at": "2026-11-23",
+    "note": "EOA nonce recorded; userOp nonce remains unresolved"
+  }
+}

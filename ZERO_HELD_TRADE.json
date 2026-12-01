@@ -1,0 +1,108 @@
+{
+  "kind": "HELD_TRADE_STORAGE",
+  "stored_at_utc": "2026-11-25T04:17:29Z",
+  "chainId": 137,
+  "purpose": "取引を逃さないための保管。署名・送信はしない（オペレーターがウォレットで撃つ）",
+  "amount_wei": "1000000000000000000",
+  "amount_human": "1 WETH",
+  "to": "0xDfA75f5C051571FC996337FE37f1E5dd6e4d22E5",
+  "value": 0,
+  "gas_limit": 1200000,
+  "gas_limit_reason": "実測 810,937 gas 必要。600,000 では USDC 転送がガス切れし UniswapV2: TRANSFER_FAILED",
+  "v3_fee": 500,
+  "v3_fee_note": "V3レッグのfeeはコントラクトimmutableの500固定。他tierは実行不可",
+  "routes": {
+    "A": {
+      "meaning": "V2で買い(1WETH→USDC) → V3(500)で売り(USDC→WETH)",
+      "data": "0x89935bf30000000000000000000000000000000000000000000000000de0b6b3a7640000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000a5e0829caced8ffdd4de3c43696c57f7d7a678ff000000000000000000000000e592427a0aece92de3edee1f18e0157c0586156400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f4",
+      "len": 586
+    },
+    "B": {
+      "meaning": "V3(500)で買い(1WETH→USDC) → V2で売り(USDC→WETH)",
+      "data": "0x89935bf30000000000000000000000000000000000000000000000000de0b6b3a7640000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564000000000000000000000000a5e0829caced8ffdd4de3c43696c57f7d7a678ff0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000",
+      "len": 586
+    }
+  },
+  "wpol": {
+    "note": "amount 1 POL はガス負けのため未使用",
+    "A": "0x89935bf30000000000000000000000000000000000000000000000000de0b6b3a7640000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000a5e0829caced8ffdd4de3c43696c57f7d7a678ff000000000000000000000000e592427a0aece92de3edee1f18e0157c0586156400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f4",
+    "B": "0x89935bf30000000000000000000000000000000000000000000000000de0b6b3a7640000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564000000000000000000000000a5e0829caced8ffdd4de3c43696c57f7d7a678ff0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000",
+    "to": "0x021f621cd5b0D325fdCA52F258a0f764B50D8035"
+  },
+  "attempts": [
+    {
+      "tx": "0xab050b30359ac6847e2f21b22a586482c1a50e15a9713c641dc3d34a872f4a3d",
+      "nonce": 18,
+      "block": 97916809,
+      "status": "REVERTED",
+      "gas_limit_sent": 53782,
+      "gas_used": 44440,
+      "fee_pol": 0.030193,
+      "input_was": "ASCII text of the B-route calldata (1174 hex chars = 0x + 586 ASCII bytes)",
+      "input_head": "0x30783839393335626633... (0x30='0' 0x78='x' => the string was hex-encoded, not the bytes)",
+      "inner_payload_decoded": "equals routes.B exactly",
+      "diagnosis": "The wallet encoded the pasted string as TEXT data (hexlify of the string) and estimated gas against it (53,782). Selector 0x307830... matches no function; the receiver has no fallback, so it reverts immediately.",
+      "fix": "Paste the 586-char hex into a raw-hex data field (MetaMask: Settings > Advanced > Hex data ON). Verify the field is exactly 586 characters and begins 0x89935bf3. Set gas limit manually to 1,200,000."
+    },
+    {
+      "tx": "0x89902a4a151491a8c7c0e381d01f65feb27f4396d3eb6545e1f27774ade56ef9",
+      "nonce": 21,
+      "block": 97937946,
+      "block_time_utc": "2026-11-25T13:13:08Z",
+      "status": "REVERTED",
+      "route": "B",
+      "amount": "1 WETH",
+      "gas_limit_sent": 300000,
+      "gas_used": 282393,
+      "gas_price_gwei": 705.369968744,
+      "fee_pol": "0.199191541583524392",
+      "params_format": "6-element v1 (no minUsdcOut / minWethBack)",
+      "diagnosis": "Gas limit 300,000 is below the ~810,000 this route needs. callTracer: the Aave flashLoanSimple succeeded through the borrow, then Uniswap V3 pool 0x45dDa9cb... reported 'out of gas' inside the WETH->USDC swap, so the whole tx reverted with empty data.",
+      "replay_evidence": {
+        "gas_600000": "revert 'TF' (USDC transfer failure)",
+        "gas_900000": "revert 'insufficient repayment'",
+        "gas_1500000": "revert 'insufficient repayment'",
+        "note": "Even with enough gas the trade is a loss, so raising gas alone would not have made it succeed."
+      },
+      "market_at_block": {
+        "uniswap_v3_0005": 1645.7254286608577,
+        "quickswap_v2": 1646.3738816467608,
+        "spread_pct": -0.0394,
+        "required_pct": 0.4,
+        "weth_back_estimate": 0.9942,
+        "owed": 1.0005
+      },
+      "fix": "Send with gas limit 1,200,000 (never 300,000). Do not fire until net >= +0.46%; this route was -0.039% gross vs 0.40% cost."
+    }
+  ],
+  "reverse_route_simulation": {
+    "checked_at_utc": "2026-11-25",
+    "block": 97955978,
+    "route": "A (reversed B): QuickSwap sell WETH -> Uniswap V3 500 buy WETH",
+    "data": "identical to routes.A (586 chars) — no new params needed",
+    "gas_limit_used_in_sim": 1200000,
+    "gas_used": 734609,
+    "result": "REVERTED: insufficient repayment",
+    "legs": {
+      "quickswap_usdc_out": 1674.701959,
+      "uniswap_v3_weth_back": 0.9917912472706772,
+      "owed_weth": 1.0005,
+      "net_weth": -0.00870875,
+      "net_pct": -0.871
+    },
+    "market_at_sim": { "quickswap_v2": 1682.746, "uniswap_v3_0005": 1679.9505, "gap_favourable_pct": 0.1664 },
+    "also_tested": "0.1 WETH -> same revert",
+    "conclusion": "Favourable direction but far too small: fee 0.35% + measured slippage ~0.69% eats it. Break-even needs ~0.96% favourable spot gap, ~1.42% for the 0.46% floor."
+  },
+  "preflight_6stage_20261125": {
+    "block": 97956283,
+    "1_chain_contract": "PASS chainId 137, code 3525 B, owner = wallet",
+    "2_wallet_gas": "PASS 1.5395 POL, nonce 22, 279 gwei",
+    "3_realized_roundtrip": "FAIL 1 WETH -> 1679.04 USDC -> 0.99271577 WETH vs 1.0005 owed (-0.778%)",
+    "4_gate": "FAIL gap 0.1807% (sell V3 / buy V2) < 0.96%",
+    "5_payload": "PASS 586 chars, selector 0x89935bf3, 6-param v1 (no min guard)",
+    "6_dry_run": "REVERT insufficient repayment",
+    "verdict": "NO-GO",
+    "generator": "node .tmp/gen_payload.js poly"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "ZERO_WALLET_INPUTS.v2",
+  "license": "JSSH-2026-0001",
+  "source": "owner_paste_2026-11-23b",
+  "secrets_policy": "public address / rpc url / reference address only; no key material",
+  "sepolia": {
+    "network": {
+      "rpc_url": "https://ethereum-sepolia-rpc.publicnode.com",
+      "rpc_verification": {
+        "chain_id_hex": "0xaa36a7",
+        "chain_id_decimal": 11155111,
+        "block_number_hex": "0xba1368",
+        "verified": true,
+        "verified_at": "2026-11-23",
+        "method": "eth_chainId+eth_blockNumber"
+      },
+      "rpc_status": "REACHABLE_CHAIN_ID_11155111_VERIFIED"
+    },
+    "gas_sponsorship": {
+      "bundler_url": "UNKNOWN",
+      "entrypoint_version": "v0.7",
+      "paymaster_address": "UNKNOWN",
+      "entrypoint_candidates": {
+        "v0.6": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+        "v0.7": "0x0000000071727De22E5E9d8BAf0edAc6f37da032"
+      },
+      "entrypoint_candidates_verified": {
+        "v0.6": {
+          "code_hex_chars": 47380,
+          "is_contract": true,
+          "chain_id": 11155111
+        },
+        "v0.7": {
+          "code_hex_chars": 32072,
+          "is_contract": true,
+          "chain_id": 11155111
+        }
+      },
+      "entrypoint_address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032"
+    },
+    "f7_recipient_verification": {
+      "recipient_label": "F7_LEDGER_STAX",
+      "env_var": "F7_LEDGER",
+      "address": "0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91",
+      "address_source": "OWNER_PROVIDED_PUBLIC_ADDRESS_2026-11-23",
+      "status": "VERIFIED",
+      "df_wallet_substituted": false,
+      "sepolia": {
+        "rpc_url": "https://ethereum-sepolia-rpc.publicnode.com",
+        "chain_id_hex": "0xaa36a7",
+        "block_number_hex": "0xba1368",
+        "balance_wei": "0x1cb3092f63b70",
+        "balance_eth": 0.00050488446119,
+        "nonce_hex": "0x1",
+        "nonce_decimal": 1,
+        "code": "0x",
+        "is_contract": false
+      },
+      "ethereum": {
+        "rpc_url": "https://ethereum-rpc.publicnode.com",
+        "chain_id_hex": "0x1",
+        "block_number_hex": "0x19400f4",
+        "balance_wei": "0x857a2a9b79",
+        "balance_eth": 5.73280263033e-07,
+        "nonce_hex": "0xb",
+        "nonce_decimal": 11,
+        "code": "0x",
+        "is_contract": false
+      },
+      "method": "eth_chainId+eth_blockNumber+eth_getBalance+eth_getTransactionCount+eth_getCode",
+      "verified_at": "2026-11-23"
+    }
+  },
+  "ethereum": {
+    "aave_v3": {
+      "pool_address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "verification": "ADDRESS_REFERENCE_ONLY; eth_getCode on ethereum mainnet returned proxy bytecode (transparent upgradeable proxy); implementation slot 0x360894a1... points to implementation",
+      "pool_code_verified": true,
+      "pool_is_proxy": true,
+      "pool_chain_id": 1
+    }
+  },
+  "wallets": [
+    {
+      "name": "ethereum",
+      "address": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "address_source": "LOCAL_PRIVATE_KEY_DERIVATION (env df_wallet -> secp256k1 -> keccak256)",
+      "address_status": "RESOLVED"
+    },
+    {
+      "name": "sepolia",
+      "address": "0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825",
+      "address_source": "LOCAL_PRIVATE_KEY_DERIVATION (env df_wallet -> secp256k1 -> keccak256)",
+      "address_status": "RESOLVED"
+    }
+  ],
+  "notes": {
+    "rpc_url": "owner-supplied public endpoint; verify reachability and chain_id before use",
+    "pool_address": "canonical Aave V3 Pool on Ethereum mainnet (owner reference; verify on-chain before broadcast)",
+    "bundler_url": "UNKNOWN (owner did not provide)",
+    "entrypoint_version": "RESOLVED_BY_CANONICAL_DECISION: v0.7 / PackedUserOperation; both candidates verified as contracts on sepolia",
+    "paymaster_address": "UNKNOWN (owner retracted earlier value; was equal to wallet address, likely EOA)",
+    "wallet_address": "RESOLVED via local private-key derivation; derived address matches env wallet_address; private key never stored",
+    "entrypoint_candidates": "v0.7 selected by ZERO_METAMORPHOSIS_EXECUTION.v1 canonical decision; v0.6 remains candidate evidence only"
+  },
+  "ec_status": {
+    "label": "EC_LEDGER",
+    "env_var": "EC_LEDGER",
+    "address": "0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43",
+    "status": "SKIPPED_BY_OWNER",
+    "reason": "EC mapping not explicitly identified; not assigned to paymaster/bundler/sponsor/receiver/pool",
+    "used_as_paymaster": false
+  }
+}
