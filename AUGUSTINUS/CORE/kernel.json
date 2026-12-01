@@ -1,0 +1,116 @@
+{
+  "payload": {
+    "schema": "AUGUSTINUS_KERNEL.v1",
+    "identity": "AUGUSTINUS",
+    "architecture": {
+      "family": "INDEPENDENT_KERNEL",
+      "word_models": [
+        "32_BIT",
+        "64_BIT"
+      ],
+      "runtime_model": {
+        "schema": "AUGUSTINUS_DUAL_ARCH.v1",
+        "architecture_mode": "DUAL_TARGET",
+        "host": {
+          "platform": "linux",
+          "arch": "x64",
+          "pointer_width": 64,
+          "endianness": "LE",
+          "node_version": "v26.13.1",
+          "node_module_abi": "147",
+          "napi": "10"
+        },
+        "targets": {
+          "32_BIT": {
+            "model": "WORD32",
+            "bits": 32,
+            "pointer_width": 32,
+            "integer_width": 32,
+            "host_width_match": false,
+            "execution_scope": "DATA_MODEL_ONLY",
+            "native_execution": "NOT_ESTABLISHED",
+            "abi": "UNKNOWN"
+          },
+          "64_BIT": {
+            "model": "WORD64",
+            "bits": 64,
+            "pointer_width": 64,
+            "integer_width": 64,
+            "host_width_match": true,
+            "execution_scope": "RUNTIME_WIDTH_MATCH",
+            "native_execution": "NOT_ESTABLISHED",
+            "abi": "UNKNOWN"
+          }
+        },
+        "word_models": {
+          "word32": {
+            "bits": 32,
+            "signed": false,
+            "min": "0",
+            "max": "4294967295"
+          },
+          "word64": {
+            "bits": 64,
+            "signed": false,
+            "min": "0",
+            "max": "18446744073709551615"
+          }
+        },
+        "policies": {
+          "narrowing": "FORBIDDEN",
+          "overflow": "REJECT",
+          "unknown": "PRESERVE",
+          "architecture_coercion": "FORBIDDEN"
+        }
+      },
+      "target_policy": "EXPLICIT_TARGET_SELECTION",
+      "numeric_policy": "STRICT_RANGE_NO_WRAP",
+      "graph_model": "DAG",
+      "unknown_policy": "PRESERVE_UNKNOWN"
+    },
+    "confirmation": {
+      "algorithm": "Ed25519",
+      "trust": "SELF_SIGNED",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJM8Frj1DXUiG/xLh17wGzhy3fe3GlgbBQ3tAtO1OAhQ=\n-----END PUBLIC KEY-----\n",
+      "external_identity_authentication": "UNKNOWN"
+    },
+    "chaosXYZ": {
+      "parameters": {
+        "phi": "1.814",
+        "psi": "2.810",
+        "omega": "3.817",
+        "exponent": "75928"
+      },
+      "implementation": "NOT_INTEGRATED",
+      "verification": "UNKNOWN"
+    },
+    "isolation": {
+      "iost": false,
+      "zero_kernel": false,
+      "network": false
+    },
+    "execution": {
+      "status": "USERSPACE_CORE",
+      "hardware_kernel": false
+    },
+    "runtime": {
+      "identity": "AUGUSTINUS",
+      "state": "READY",
+      "nodes": 2,
+      "edges": 1,
+      "events": 1
+    },
+    "tests": {
+      "word32": true,
+      "word64": true,
+      "range_guard": true,
+      "dag": true,
+      "cycle_guard": true,
+      "human_gate": true
+    }
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "value": "+LuQtPgobqsFwxAOWWh7BZHcO+7VLwOUwK3SGgkpitekkYqLUMJvvuyim8QR/GHK3/mqqSCHYzmoL819kNpFAw=="
+  }
+}
