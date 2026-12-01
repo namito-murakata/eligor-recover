@@ -1,0 +1,1016 @@
+# ZERO / FlashArb 全引き継ぎ資料（完全版）
+
+- 生成日: **2026-11-30**
+- 生成元: Freebuff コードチャット `b2d8631d4d9d9f742cdfd77e`（branch `freebuff/b2d8631d4d9d9f742cdfd77e`）
+- 対象: Ethereum Mainnet フラッシュアービトラージ bot、φ カノニカル計算、全成果物・全実測・全ファイル
+- 目的: **この文書だけで、どの AI（ユーザーの別 AI・別チャットの AI・将来の自分）でも引き継げるようにする**
+- 秘密鍵・`.env.local`・`identity.private.pem` は**一切含まない**。値は意図的に書いていない。
+
+---
+
+## 0. 最初に読む 12 条（別 AI への強制指示）
+
+1. **実弾を勝手に撃つな。** `--prove` / `--send` / `--fire mempool` / `--bundle` は、ユーザーが「fire / 撃って」と言っても、まず `--prove` か `--bundle` かを確認する。`--prove` は 1 発 ≈0.0001 ETH を消費する。
+2. **秘密鍵は環境変数 `df_wallet` のみ。** 値を出力・ログ・ファイル・チャット・コミットに書かない。`.env.local` は引用符付きなので 1 層剥がして使う（コードの `envKey()` が処理済み）。
+3. **利益フロア 0.46% を下げるな。** 下げての発火はユーザーの明示指示がある時だけ。GHOST（gap/persist）は**情報表示のみ**で、発火条件ではない。
+4. **常駐デーモンは現在停止中。** PID 17279 は alive ではない。再開は §12 のコマンドで。
+5. **変更はすべて未コミット。** `git log` は 2 コミットだけで、作業ファイルは全部 `??`（untracked）。`git diff` は空。差分管理の基準がない。
+6. **利益着弾は 0 回。** 構造的に gap < fee で、実データで net ≥0.46% のラウンドは一度も出ていない。
+7. **`ZERO_DEPLOY.json` の `canonical_sha256` は再現しない。** 現物は `a40d4cf4…`、再計算は `90f7c0ea…` / `ff99d50c…` / `952423d9…`。詳細は §8。
+8. **`ZERO_GOLDEN_RATIO.json` の `net_profit_*` 4 値は誤り。** premium と gas が落ちている。正しい値は §8 の表。
+9. **canonical 定義が 3 種類ある。** どれを正とするか未決定。AUGUSTINUS は浮動小数を拒否するため、φ JSON を署名できない。
+10. **60 ブロックより古いリプレイは publicnode が拒否**（`Archive requests require a personal token`）。
+11. **Rain Lõhmus / CIRG の RSA 記事は無関係。** ユーザー自身のロジックと環境の話。記事は Ethereum/ECDSA に言及しておらず、公開された解読証拠もない。**引き継ぎ対象外**。
+12. **ユーザーは「抜けがあれば怒る」。** この文書の §4 全ファイル目録、§9 実測履歴、§10 不整合を省略しないこと。
+
+---
+
+## 1. 30 秒サマリー
+
+- これは **Aave V3 フラッシュローン + Uniswap V2/V3 の WETH/USDC 往復アービトラージ** bot。
+- 契約 `0xB3CC0F29…` は mainnet にデプロイ済み、owner 一致、bytecode 3,669 B。
+- 実行スクリプトは `scripts/auto_shoot.js`（1,466 行）。12 ルート × size 1W/10W を毎ティック QuoterV2 で見積もり、ゲート通過時だけ発火する。
+- **現状は NO-GO。** 2026-11-30 21:48 UTC の dry で、最良 `1W v3-500-3000` の net after gas は **−0.6619%**、floor 0.46% に **1.1219pp 不足**。
+- ghost gap は **0.249875%** で floor 0.064% を超えているが、**ghost は発火条件ではない**（このチャットで外した）。
+- ボトルネックは gap の有無ではなく、**「gap があるルートの LP fee が高い」**こと。0.30% プールは常時 0.14〜0.20% 安いが、売り 0.01/0.05% + 買い 0.30% の fee 0.31〜0.35% が gap を食い切る。
+- φ（黄金比）計算は**算術としては正しい**。ただし「φ 倍なら儲かる」という経済的必然ではない。0.35×φ=0.566312% は**政策値**。
+- **重要:** 2026-11-29 の status では nonce 115 / 残高 0.000566 ETH だったが、2026-11-30 の dry では **nonce 120 / 残高 0.000390 ETH**。このチャットは 11/29 以降に署名・送信していない。**5 件分の nonce が外部で消費されている**（別チャット/ユーザーの prove の可能性）。§2 と §10 を参照。
+
+---
+
+## 2. 現在の実測状態（2026-11-30 21:48:34 UTC、`--dry --once`）
+
+| 項目 | 値 |
+|---|---|
+| mode | DRY（署名なし） |
+| block | **26530886** |
+| gas_gwei | 0.1554 |
+| gas_offered_gwei | 0.1654（tip 0.01 込み） |
+| gas_units | 362,790 |
+| gas_usd | 0.1012 |
+| **balance_eth** | **0.000390376376964539** |
+| **nonce** | **120** |
+| best | `1W v3-500-3000` |
+| net_pct | −0.6559 |
+| net_after_gas_pct | **−0.6619** |
+| weth_back | 0.9939374501175702 |
+| owed | 1.0005 |
+| sim | NOT_RUN（利益ゲートが閉じているため未実行） |
+| blocked | **`GATE_PROFIT_BELOW_FLOOR` のみ**（short 1.1219pp） |
+| ghost gap_now | 0.249875%（floor 0.064%、held 1/2） |
+| spot USDC | f100 1642.40 / f500 1642.17 / f3000 1638.08 |
+| top | `1W v3-100-500` −0.6238 / `1W v3-500-100` −0.6512 / `1W v3-500-3000` −0.6559 / `10W v3-500-3000` −0.7091 |
+| dropped | polygon-v1 / eth-v2-mixed / eth-size-100-plus |
+
+### 前回 status（2026-11-29 09:36:27 UTC）との差分
+
+| 項目 | 11-29 | 11-30 | 差分 |
+|---|---:|---:|---|
+| block | 26520055 | 26530886 | +10,831 |
+| nonce | 115 | 120 | **+5** |
+| balance ETH | 0.000566179915241901 | 0.000390376376964539 | **−0.0001758 ETH** |
+| best | `1W v3-3000-500` | `1W v3-500-3000` | 変化 |
+| net_after_gas | −0.6545% | −0.6619% | ほぼ同じ |
+
+**この 5 nonce はこのチャットの作業ではない。** 11/29 以降、このチャットは `--dry` と `--selftest` しか実行していない（どちらも署名しない）。別チャットの `--prove` か、ユーザー自身の送信と推測される。Etherscan の address ページで nonce 115〜119 の tx を確認すること。**残高は约 $0.66 まで減っており、prove 1 発 ≈$0.05〜0.17 で数発しか残っていない。**
+
+---
+
+## 3. 固定値・アドレス（mainnet）
+
+| 項目 | 値 |
+|---|---|
+| chain | Ethereum Mainnet / chainId **1** |
+| RPC | `https://ethereum-rpc.publicnode.com`（`ETH_RPC` で上書き可） |
+| Flashbots relay | `https://relay.flashbots.net`（`FLASHBOTS_RELAY` で上書き可） |
+| wallet | `0xDf18F4ee5d43BA4C044E9213DdcB876537a2D825` |
+| contract（現行 v3） | `0xB3CC0F29fcfFa40B80955E53937b4178F4Ad060D` |
+| selector `flashArb` | `0x89935bf3` |
+| selector quote | `0xc6a5026a` |
+| WETH | `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2` |
+| USDC | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
+| QuoterV2 | `0x61fFE014bA17989E743c5F6cB21bF9697530B21e` |
+| V3 Router | `0xE592427A0AEce92De3Edee1F18E0157C05861564` |
+| V2 Router | `0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D` |
+| Sushi Router | `0xd9e1cE17f2641f24aE83637ab66a2cca9C378B9F` |
+| Balancer Vault | `0xBA12222222228d8Ba445958a75a0704d566BF2C8` |
+| Curve RateProvider | `0xA834f3d23749233c9B61ba723588570A1cCA0Ed7` |
+| Aave V3 Pool | `0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2` |
+| Aave premium | **5 bps = 0.05%** |
+| V3 pool 0.01% | `0xe0554a476a092703abdb3ef35c80e0d76d32939f` |
+| V3 pool 0.05% | `0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640` |
+| V3 pool 0.30% | `0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8` |
+| V2 pair WETH/USDC | `0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc` |
+| Polygon receiver（別チェーン） | `0x021f621cd5b0D325fdCA52F258a0f764B50D8035` |
+| Polygon bot contract（profile） | `0xf531BAf80C88868157d8a39050C756cb51244931` |
+| EntryPoint v0.6 | `0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789` |
+| EntryPoint v0.7 | `0x0000000071727De22E5E9d8BAf0edAc6f37da032` |
+| F7 recipient | `0xF7A353FAF6E6BD4732b0f234C656DBfDE53B0e91`（EOA、env `F7_LEDGER`） |
+| EC wallet | `0xEC513141a4cdB059FC66e5C85e1A40fFFcDf1D43`（EOA、意味未確認） |
+
+### デプロイ記録（現行 v3）
+
+| 項目 | 値 |
+|---|---|
+| tx | `0x9a4e55fe6c41673522ee02ae12e6cc4ae62744c08b21351c92a02e54e0ca0042` |
+| block | 26491701 |
+| nonce | 105 |
+| gas used | 847,239 |
+| gas price | 0.09130048 gwei |
+| bytecode | 3,669 bytes |
+| constructor | `(aavePool, weth, usdc)` |
+| owner | 一致 ✅ |
+| 旧 v1 | `0xB3887718901C4f25Ea51cBAF2d3513dF50b6B944` |
+| 旧 v2 | `0x501eD0c92751DC4C71FbBCc71f75C2C0cd08FA5f` |
+
+---
+
+## 4. 全ファイル目録（このワークスペース）
+
+> すべてこのチャットのワークスペース直下。`node_modules/`、`.git/`、`.tmp/` を除く。
+> 218 ファイル（`.tmp` 含む）。うち配布バンドルは 174 ファイル。
+
+### 4.1 ルート直下（設定・文書・主要 JSON）
+
+| パス | 役割 |
+|---|---|
+| `AGENTS.md` | 運用ルール。実弾確認・秘密鍵・GHOST 情報表示のみ・VM 復旧 `npm ci` |
+| `SHOOT_CARD.md` | 実行カード。6 段階チェック、実測往復、ガス統計、ghost window、実弾記録 |
+| `ZERO_WALLET_MATERIALS.md` | Polygon 用 calldata（手動送信は停止中、注意書きあり） |
+| `BUNDLE_HANDOVER.txt` | 配布バンドルのハッシュ・サイズ・受け渡し手順 |
+| `ZERO_CODE_CHAT_BUNDLE_20261130.zip` | このチャットの配布用バンドル（174 ファイル、755,667 B） |
+| `ZERO_CODE_CHAT_BUNDLE_20261130.zip.sha256` | 上記の SHA-256 サイドカー |
+| `ZERO_HANDOVER_FULL_20261130.md.txt` | **この文書** |
+| `package.json` | 依存: ethers ^6.17.0, exa-js 2.29.0, playwright-core 1.65.1, solc ^0.8.39 |
+| `package-lock.json` | lockfile。**変更禁止** |
+| `.env.example` | 環境変数の雛形（秘密値なし） |
+| `.env.local` | **秘密値。読むな・配るな・コミットするな**（`df_wallet`, BROWSERLESS_TOKEN, Z2H_API_KEY 等） |
+| `.gitignore` | `.tmp/` 等を除外 |
+| `.mcp.json` | Z2H MCP 設定（148 B、秘密パターンなし。args[1] は 31 文字のパッケージ指定） |
+| `EXA.md` | Exa 検索の接続メモ |
+| `BROWSERLESS.md` | Browserless 接続メモ |
+| `screenshot.png` | 68 KB のスクリーンショット（用途は記録なし） |
+
+### 4.2 設計・計算 JSON
+
+| パス | 役割 |
+|---|---|
+| `FLASH_ARBITRAGE.json` | 設計書 v4。profiles（polygon_mev / ethereum_aave）、guards、unknowns |
+| `FLASH_ARBITRAGE.v1.json` / `.v2.json` / `.v3.json` | 設計書の旧版 |
+| `ZERO_FLASH_ARBITRAGE.computed.json` | 記録スナップショットからの計算。breakeven 表・size 表・Polygon 経済。**net の正しい値の出所** |
+| `ZERO_DEPLOY.json` | デプロイ・マニフェスト v2。`self.canonical_sha256` は再現せず |
+| `ZERO_DEPLOY.json.bak.20261123071612` / `.bak.20261123082000` | 旧版バックアップ |
+| `ZERO_DEPLOY.sha256` | 現物の file sha（一致）と canonical（不一致） |
+| `ZERO_DEPLOY.sha256.bak.20261123082000` | 旧サイドカー |
+| `ZERO_GOLDEN_RATIO.json` | φ 変換 25 値、ABYSS、verdict。`net_profit_*` 4 値が誤り |
+| `ZERO_GOLDEN_RATIO.json.bak.20261123074537` | 旧版 |
+| `ZERO_EXECUTION_GATE.json` | 実行ゲート v1。AA（ERC-4337）準備、v0.7 選択、sign/send pending |
+| `ZERO_EXECUTION_GATE.json.bak.*` ×3 | 旧版 |
+| `ZERO_ARBITRAGE_SEPOLIA_PAYMASTER.json` | Sepolia paymaster/userOp 設計 |
+| `ZERO_UNSIGNED_USEROP_V06.json` / `V07.json` | 未署名 UserOperation テンプレート |
+| `ZERO_UNSIGNED_USEROP_* .bak.*` | 旧版 |
+| `ZERO_V07_ABI_ARTIFACT.json` | EntryPoint v0.7 ABI |
+| `ZERO_WALLET_INPUTS.json` | owner 提供の公開入力（住所・RPC のみ、鍵なし） |
+| `ZERO_WALLET_REGISTRY.json` | ウォレット台帳。ETH/Sepolia の RPC 検証記録（**残高・nonce は古い**） |
+| `ZERO_WALLET_REGISTRY.json.bak.*` | 旧版 |
+| `ZERO_ALLOWANCE_FULL_HISTORY.reconciled.json` | allowance 調査 |
+| `ZERO_MULTICHAIN_UNCLAIMED_SCAN.json` | 未請求残高スキャン |
+| `ZERO_HISTORICAL_VALUE_REVIEW.filtered.json` | 価値レビュー |
+| `AUGUSTINUS_KERNEL.json` | AUGUSTINUS マニフェスト（Ed25519 署名） |
+| `ZERO_HELD_FLASHARB_MAINNET.json` / `.md` | 保管取引カード（nonce 107 時点、**古い**） |
+| `ZERO_HELD_TRADE.json` / `.md` | Polygon 保管トレード |
+| `ZERO_HELD_WITHDRAW.json` / `.md` | vault withdraw 保管 |
+| `ZERO_MATERIALS_20261125.zip` | 2026-11-25 時点の MATERIALS 一式（189 KB） |
+
+### 4.3 `scripts/`（実行コード）
+
+| パス | 役割 |
+|---|---|
+| `scripts/auto_shoot.js` | **本体**。1,466 行。LIVE/DRY/PROVE/HOLD/SEND/BUNDLE/SELFTEST |
+| `scripts/gas_watch.js` | ガス監視 |
+| `scripts/replay_blocks.js` | ブロックリプレイ（60 ブロック制限あり） |
+| `scripts/exa-search.js` | Exa 検索ユーティリティ |
+| `scripts/browserless-example.js` | Browserless 接続例 |
+
+### 4.4 `contracts/`
+
+| パス | 役割 |
+|---|---|
+| `contracts/FlashArbReceiver.sol` | 本体コントラクト（v3、slippage 保護、8 要素 params） |
+| `contracts/GasSponsor.sol` | ガススポンサー（AA 用） |
+
+### 4.5 `AUGUSTINUS/`（ローカル JS カーネル）
+
+| パス | 役割 |
+|---|---|
+| `AUGUSTINUS/CORE/AUGUSTINUS.js` | 331 行。DAG、32/64bit word、Ed25519 署名、`canonical()` は**安全整数のみ** |
+| `AUGUSTINUS/CORE/CHAOS_BRIDGE.js` | chaosXYZ パラメータ（`phi 1.814`, `psi 2.810`, `omega 3.817`, `exponent 75928`）だが `NOT_INTEGRATED` |
+| `AUGUSTINUS/CORE/kernel.json` | Ed25519 署名済みマニフェスト |
+| `AUGUSTINUS/CORE/identity.public.pem` | 公開鍵（配布可） |
+| `AUGUSTINUS/CORE/identity.private.pem` | **秘密鍵。絶対に配るな・読むな** |
+| `AUGUSTINUS/WORD_KERNEL/WORD_KERNEL.js` | 32/64bit encode |
+| `AUGUSTINUS/TODO.md` | 未実装項目 |
+
+### 4.6 `audit/`（生成器・スナップショット・パッチ）
+
+| パス | 役割 |
+|---|---|
+| `audit/build_golden_ratio.js` | **φ 生成器**。PHI=1.6180339887、G/Ginv、25 inputs、ABYSS、verdict。`ZERO_GOLDEN_RATIO.json` を書く |
+| `audit/build_deploy.js` | `ZERO_DEPLOY.json` + `.sha256` 生成器。canonical = `H(JSON.stringify(sortDeep(out),null,2))`（self 付与前） |
+| `audit/build_computed_arb.js` | `ZERO_FLASH_ARBITRAGE.computed.json` 生成器 |
+| `audit/build_sepolia_profile.js` | Sepolia profile |
+| `audit/build_userop_templates.js` | UserOp テンプレート |
+| `audit/build_wallet_registry.js` | ウォレット台帳 |
+| `audit/check_ep.js` | EntryPoint チェック |
+| `audit/apply_drex.js` / `2` / `3` / `4` | drex パッチ適用 |
+| `audit/drex_3point.patch` | 3 点パッチ |
+| `audit/patch_ep_candidates.js` | EP 候補パッチ |
+| `audit/patch_pool_verify.js` | プール検証パッチ |
+| `audit/patch_rpc_verify.js` | RPC 検証パッチ |
+| `audit/npm.js` | npm 補助 |
+| `audit/SyStEm.reference.js` | SyStEm 参照実装 |
+| `audit/SyStEm.zero_core.js` | JSON-native canonical（有限浮動小数 OK） |
+| `audit/.SyStEm.json` | 復元されたコア state（event_history 38 件） |
+| `audit/*.js.b64` / `*.md.b64` | ソースの base64 スナップショット |
+| `audit/*.bak.*` | 旧版 |
+
+### 4.7 `MATERIALS/`（2026-11-25 の配布ミラー）
+
+`MATERIALS/INDEX.md` が案内。中身は概ねルートのコピー：
+
+- `MATERIALS/INDEX.md`, `EXECUTION_PAYLOAD.json`, `MANIFEST.sha256`
+- `MATERIALS/contracts/FlashArbReceiver.sol`
+- `MATERIALS/dossier/`（`ZERO_HELD_*`, `ZERO_WALLET_*`, `FLASH_ARBITRAGE.json`, `ZERO_EXECUTION_GATE.json` 等）
+- `MATERIALS/tmp/`（calldata, ABI, bytecode, deploy data, compile/deploy スクリプト）
+- `MATERIALS/audit/`（`SyStEm.zero_core.js`, 各 build スクリプト, b64）
+- `MATERIALS/AUGUSTINUS/`（公開鍵のみ。**秘密鍵は含まない**）
+- `MATERIALS/scripts/browserless-example.js`
+- `MATERIALS/package.json` / `package-lock.json`
+- `MATERIALS/.env.example` / `.mcp.json`
+
+> `MATERIALS/` は**古いスナップショット**。最新の `scripts/auto_shoot.js` 変更は含まない。配布はルートの `ZERO_CODE_CHAT_BUNDLE_20261130.zip` を使うこと。
+
+### 4.8 `sim/`
+
+| パス | 役割 |
+|---|---|
+| `sim/index.html` | シミュレーション UI |
+| `sim/server.js` | ローカル sim サーバー |
+
+### 4.9 `.tmp/`（gitignore、配布バンドルから除外）
+
+**ログ・署名済み raw tx・一時スクリプト。配るな。**
+
+- 状態: `auto_shoot_status.json`（最後の結果、現在は 11-30 の SWIM）, `auto_shoot_daemon.pid`（17279、停止中）, `ghost_gap_history.json`（最大 128 ブロック）, `gas_stats.json`, `gas_status.json`, `v3pair_scan.json`, `replay_report.json`
+- ログ: `auto_shoot.log`, `auto_shoot_daemon.log`, `auto_shoot_mempool.log`, `sim_server.log`
+- 実弾材料: `fire_eth.json` / `fire_eth.txt` / `fire_eth_1000.txt` / `fire_eth_v3pair.txt`, `fire_poly.json` / `fire_poly.txt`, `flasharb_calldata_*.txt`, `flasharb_params_only_*.txt`, `deploy_data.txt`, `constructor_args.txt`, `flasharb_abi.json`, `flasharb_bytecode.txt`
+- 署名・保留: `hold/` は**存在しない**（現在保留なし）。`wallet_tokens.js` は鍵を参照し得るので読むな
+- スクリプト: `canonical_check.js`, `gen_payload.js`, `preflight.js`, `prove_check.js`, `gascheck.js` / `2`, `ghost_live.js`, `ghost_matrix.js`, `live_gap_scan.js`, `measure_spread.js`, `nonce_hunt.js` / `2`, `own_capital_scan.js`, `quote_poly_legs.js`, `reentry_check.js`, `scan_v3pairs.js`, `size_scan.js`, `trace_big.js`, `trace_children.js`, `sim_poly_routeA*.js`, `core_ticket.js`, `aave_cap.js` / `2`, `shim.js`, `compile.js`, `deploy_contract.js`
+- 画像: `nexus-arb.png`, `nexus-live.png`, `nexus-play.png`
+
+> `fire_eth.json` のキーは `chainId, from, to, value, data, data_length, gas, nonce, type, maxFeePerGas, maxPriorityFeePerGas, gasPriceFallback, blockTag, snapshot, dry_run, if_sent_now, generated_utc` のみ。**生署名 `raw` も秘密鍵も含まない**（署名前の tx 材料）。
+
+---
+
+## 5. `scripts/auto_shoot.js` 全仕様
+
+### 5.1 モード（排他。同時指定は exit 2）
+
+| モード | 動作 | 署名 | 送信 |
+|---|---|---|---|
+| 既定（LIVE） | ループ。ゲート通過時に `--fire` の transport で発火 | ✅ | ✅ |
+| `--dry` | 判定のみ | ❌ | ❌ |
+| `--prove` | 現在の最良候補を 1 回だけ実署名・実ブロードキャスト | ✅ | ✅（≈0.0001 ETH） |
+| `--hold` | ゲート通過時に署名だけして `.tmp/hold/` に保存、送信しない | ✅ | ❌ |
+| `--send [file]` | 保留 raw tx を送信（既定 `latest.json`） | ❌ | ✅ |
+| `--bundle` | 最良候補を Flashbots bundle で送信（revert は取り込まれずガス 0） | ✅ | relay |
+| `--selftest` | エラーコードを故意に発生させ、台帳を lint。署名・送信なし | ❌ | ❌ |
+
+### 5.2 フラグ（既定値）
+
+| フラグ | 既定 | 意味 |
+|---|---|---|
+| `--interval <s>` | 4 | ティック間隔 |
+| `--cap-gwei <n>` | 2 | base fee の上限 / hold の maxFee 上限 |
+| `--min-net <pct>` | **0.46** | net after gas の利益フロア |
+| `--size <a,b>` | `1,10` | WETH size。承認済みは 1 と 10 のみ |
+| `--fire <bundle\|mempool>` | `bundle` | 発火 transport |
+| `--tip-pct <pct>` | 25 | 利益のうち builder tip に回す割合 |
+| `--tip-max-gwei <n>` | 5 | tip の上限 |
+| `--gap-pct <pct>` | **0.064** | ghost gap floor（**現在は情報表示のみ**） |
+| `--persist-blocks <n>` | **2**（min 2） | ghost の連続ブロック数（**情報表示のみ**） |
+| `--once` | false | 1 パスで終了 |
+| `--quiet` | false | SHOT/ERROR/FATAL だけ stdout |
+| `-h`, `--help` | — | usage、exit 0 |
+
+### 5.3 起動時バリデーション
+
+- 不明フラグ・重複フラグ・値なし・位置引数・`--dry=` などの真偽フラグへの値 → usage + **exit 2**。チェーンに触らない。
+- `--gap-pct abc` / `--persist-blocks 1` / `--interval -3` / `--size 1,x` → `invalid value: ...` + exit 2。**NaN のままゲートが静かに閉じることはない**。
+- モード同時指定（`--dry --prove` 等）→ exit 2。以前は `--dry --prove` で `--prove` が勝ち実ブロードキャストしていた。
+- 未承認 size（`--size 2`）→ exit 2。
+
+### 5.4 APPROVALS（人間が編集する唯一の面）
+
+- contract: `0xB3CC0F29…`, approved: true
+- wallet: `0xDf18F4ee…`, approved: true
+- sizes: 1, 10 のみ approved
+- routes（12 本、すべて approved）:
+  - `v3-100-500`, `v3-500-100`, `v3-500-3000`, `v3-3000-500`
+  - `sushi-v2_to_v3-500`, `v3-100_to_sushi-v2`, `sushi-v2_to_v3-3000`, `v3-3000_to_sushi-v2`
+  - `balancer-v2-5050_to_v3-500`, `v3-500_to_balancer-v2-5050`
+  - `curve_to_v3-500`, `v3-500_to_curve`
+- excluded（理由付き）:
+  - `polygon-v1`: v1 6-param params に min-out ガードなし
+  - `eth-v2-mixed`: V2 leg が v3 receiver で sim 未検証
+  - `eth-size-100-plus`: 100〜3000 WETH の slippage が −2.5%〜−43%
+
+### 5.5 候補評価
+
+- 12 ルート × size 1/10 を並列に QuoterV2 で見積もり。
+- `net_pct = (weth_back / owed − 1) × 100`、`owed = amount × 10005 / 10000`（Aave premium 0.05%）。
+- `minUsdcOut = usdcOut × 995 / 1000`（0.5% slippage 保護）。
+- `minWethBack = owed`（返済額ぴったり。これを割ると contract が revert）。
+- `ranked()` は `net_pct` 降順。quote 失敗（net 非有限）は落とす。
+- `executable` は両脚が実行可能（v3/sushi のみ。balancer/curve は detect-only）。
+
+### 5.6 ghost window（**情報表示のみ**）
+
+- `spotMap()`: 3 つの V3 pool の `slot0()` から USDC/WETH spot を取得。
+- `gapMatrix()`: `|spotA − spotB| / min × 100` を全ペアで計算。キーは fee の昇順 `"100-500"` 等。
+- `ghostMatrixKey(c)`: **両脚の fee > 0（V3-V3）のときだけ**行列キーを返す。非 V3 は `null`。
+- `ghostPersist()`: 現在ブロックから `PERSIST_BLOCKS` 個遡り、同じキーで `gap >= GAP_PCT` が連続するか。履歴は `.tmp/ghost_gap_history.json`（最大 128 ブロック）。
+- **このチャットの変更で、`gap`/`persist` は `gate` から外れた。** `status.ghost` には出るが、`blocked` には入らない。
+
+### 5.7 候補選定（このチャットの変更）
+
+```js
+const measurable = spotsOk
+  ? execLive
+      .filter((p) => {
+        const k = ghostMatrixKey(p);
+        return k !== null && gaps[k] !== undefined;
+      })
+      .sort((a, b) => {
+        const ka = ghostMatrixKey(a), kb = ghostMatrixKey(b);
+        const aOpen = gaps[ka] >= GAP_PCT ? 0 : 1;
+        const bOpen = gaps[kb] >= GAP_PCT ? 0 : 1;
+        return aOpen - bOpen; // stable: net order preserved within tier
+      })
+  : [];
+const best = (measurable[0] || execLive[0] || live[0]) || null;
+```
+
+- 意図: ghost 行列で**測定可能な V3-V3** を優先し、さらに **gap が floor 以上のペア**を優先する。非 V3 ルートが選ばれて `gapNow` が常に null になる問題を防ぐ。
+- ゲートの floor / persist 定義は変えていない。
+
+### 5.8 ゲート（現行、`gate` オブジェクト）
+
+| キー | 条件 | 落ちた時の code |
+|---|---|---|
+| `contract_approved` | APPROVALS.contract.approved === true | `GATE_NOT_APPROVED` |
+| `route_approved` | best が存在 | `GATE_NO_CANDIDATE` |
+| `key_matches_wallet` | `df_wallet` の address が承認 wallet と一致 | `GATE_KEY_MISMATCH` |
+| `gas_under_cap` | `m.gasGwei <= CAP_GWEI` | `GATE_GAS_ABOVE_CAP` |
+| `gas_affordable` | `balance >= gasUnits × feeCeiling` | `GATE_GAS_UNPAYABLE` |
+| `profit_above_floor` | `netAfterGas >= MIN_NET` | `GATE_PROFIT_BELOW_FLOOR` |
+| `simulation_ok` | 未実行なら `null`（blocker にしない）。実行して revert したら false | `GATE_SIM_REVERTED` |
+| `candidate_executable` | best.executable | `GATE_NO_CANDIDATE` |
+| `rearm_ok` | `m.block > rearmAfterBlock` | `GATE_REARM_COOLDOWN` |
+
+- **ghost は入っていない。** `gate.ghost_gap_ok` / `gate.ghost_persist_ok` は削除済み。
+- `simulation_ok` は「利益ゲートが開いた時だけ」実行される。だから普段は `null`。
+- `rearm_ok` の `GATE_REARM_COOLDOWN` は **ERROR_CODES に未登録**（§10）。
+
+### 5.9 bundle / tip
+
+- `relayCall()` は body の `keccak256` を **hex 文字列として** `signMessage` する（生 32 バイト署名は 403 `invalid flashbots signature`）。
+- フロー: `eth_callBundle` で事前 sim → revert なら `BUNDLE_WOULD_REVERT` → `eth_sendBundle` を +1/+2/+3 ブロックへ → 14×2.5s の receipt ポーリング。
+- 取り込まれなければタイムアウト、ガス消費 0。10 回連続失敗で FATAL。
+- tip = `profit × --tip-pct` ÷ gasUsed。`--tip-max-gwei` と残高 1/2 でクランプ。
+- `maxFeePerGas = base × 2 + tip`。フロアは tip 込みの実効 gas で判定。
+- gasLimit = `eth_estimateGas` + 45% ヘッドルーム（fallback 1W 250,200 / 10W 420,000 に 45%）。
+
+### 5.10 hold / send
+
+- `--hold`: ゲート通過時に署名のみ。raw tx を `.tmp/hold/hold_<block>_n<nonce>.json`（mode 600）+ `latest.json` に保存。ブロードキャストしない。
+- `--send [file]`: 送信前に chain 1 / to=contract / from=wallet / nonce 一致 / maxFee ≥ base fee を検査。欠けたら REFUSED + 理由。
+- `maxFee` は `--cap-gwei` を上限に使う（値段ではなく天井）。
+- 現在 `.tmp/hold/` は存在しない（保留なし）。
+
+### 5.11 エラーコード台帳
+
+`ERROR_CODES` に 27 コード。`--selftest` は 9 コードを故意に発生させ、登録・cause・fix・未使用を lint する。台帳にないコードを `fail()` に渡すと `UNREGISTERED_ERROR_CODE` で止まる。
+
+主なコード:
+`KEY_MISSING`, `KEY_UNPARSABLE`, `SIGNER_DOES_NOT_MATCH_APPROVED_WALLET`, `NO_QUOTED_CANDIDATE`, `NO_HELD_TX`, `HELD_TX_UNPARSABLE`, `HELD_TX_OUT_OF_SCOPE`, `HELD_TX_NONCE_ALREADY_USED`, `HELD_TX_NONCE_AHEAD_OF_ACCOUNT`, `HELD_TX_MAX_FEE_BELOW_BASE_FEE`, `HELD_TX_SELF_CHECK_FAILED`, `SEND_REJECTED`, `BROADCAST_REJECTED`, `SPOT_INVALID`, `BUNDLE_RELAY_UNREACHABLE`, `BUNDLE_RELAY_REJECTED`, `BUNDLE_WOULD_REVERT`, `GATE_NOT_APPROVED`, `GATE_NO_CANDIDATE`, `GATE_KEY_MISMATCH`, `GATE_GAS_ABOVE_CAP`, `GATE_GAS_UNPAYABLE`, `GATE_PROFIT_BELOW_FLOOR`, `GATE_GAP_BELOW_FLOOR`, `GATE_GAP_NOT_PERSISTENT`, `GATE_SIM_REVERTED`, `UNREGISTERED_ERROR_CODE`.
+
+> `GATE_GAP_BELOW_FLOOR` / `GATE_GAP_NOT_PERSISTENT` は ghost ゲート撤去後は**発火しない死コード**。
+
+---
+
+## 6. ゲートの意味（なぜ今撃たないか）
+
+- 利益フロア **0.46%** は、Aave premium 0.05% + LP fee（V3-V3 0.10% / V3-V2 0.35%）+ gas + バッファを含む政策値。
+- 実測の gap は 0.02〜0.29% 程度。**0.30% プールを使うルートは fee 0.31〜0.35%** で、gap を食い切る。
+- 0.30% を使わない 0.05%→0.01% は fee 0.06% だが、gap が 0.01〜0.05% しかない。
+- したがって **「gap ≥ 0.064% が 2 ブロック」はほぼ常に満たされる**が、**利益ゲートは一度も開かない**。
+- 2026-11-26 の 30 ブロック採点: 生 gap 0.087〜0.288%、1W net −0.48〜−0.111%、net ≥0.46% は **0/30**。
+- 最も近かったチケット（block 26494871）: gap 0.0561%、1W net −0.0333%、fee 0.0600%、gas 0.00205%（$0.0347）、cost floor 0.0621%、**0.006pp 不足**。ボトルネックは gas ではなく **fee 0.06%**。
+- 結論: **1 WETH では「fee ≒ 実 gap」の均衡**。size を上げると slippage でさらに負ける（§9.3）。
+
+---
+
+## 7. φ カノニカル計算（検算済み）
+
+### 7.1 定義（`audit/build_golden_ratio.js`）
+
+```js
+const PHI = 1.6180339887;
+const G    = x => x === 0 ? 0 : x > 0 ?  x * PHI : -Math.abs(x) * PHI;
+const Ginv = x => x === 0 ? 0 : x > 0 ?  x / PHI : -Math.abs(x) / PHI;
+```
+
+- `G(x) = sign(x) × |x| × φ`
+- `Ginv(x) = sign(x) × |x| / φ`
+- 符号は反転しない。0 は 0 のまま。負は負のまま（損失を φ 倍）。
+- 丸めは 6 桁（`Number(x.toFixed(6))`）。
+
+### 7.2 主要な検算
+
+| 計算 | 結果 |
+|---|---|
+| `0.35 × φ` | 0.566311896045 → **0.566312** |
+| `0.85 × φ`（fee 0.35 + slip 0.50） | 1.375328890395 → **1.375329** |
+| `0.9 × φ` | 1.45623058983 → **1.456231** |
+| `0.4 × φ` | 0.64721359548 → **0.647214** |
+| `1.15 × φ` | 1.860739087005 → **1.860739** |
+| `12 × φ` | 19.4164078644 → **19.416408** |
+| `2000 × φ` | 3236.0679774 → **3236.067977** |
+| `50 × φ` | 80.901699435 → **80.901699** |
+| `0.566312 / φ` | 0.34999999997 → **0.35** |
+| `−0.140609 × φ` | −0.227510… → **−0.22751**（負のまま） |
+
+### 7.3 φ 変換 25 値（`ZERO_GOLDEN_RATIO.json` の実値）
+
+| name | 入力 | G(x) | Ginv(x) | unit |
+|---|---:|---:|---:|---|
+| observed_spread_pct | 0.195485 | 0.316301 | 0.120816 | % |
+| gate_exact_phi_pct | 0.566312 | 0.916312 | 0.35 | % |
+| fee_floor_v3v2_pct | 0.35 | 0.566312 | 0.216312 | % |
+| slippage_bps_pct | 0.5 | 0.809017 | 0.309017 | % |
+| breakeven_v3v2_no_slip_pct | 0.4 | 0.647214 | 0.247214 | % |
+| breakeven_v3v2_with_slip_pct | 0.9 | 1.456231 | 0.556231 | % |
+| breakeven_v3v3_with_slip_pct | 0.65 | 1.051722 | 0.401722 | % |
+| breakeven_v2v2_with_slip_pct | 1.15 | 1.860739 | 0.710739 | % |
+| net_profit_91weth_at_observed_spread | −0.140609 | −0.22751 | −0.086901 | WETH |
+| net_profit_91weth_at_gate | 0.196844 | 0.3185 | 0.121656 | WETH |
+| net_profit_1weth_at_observed_spread | −0.001545 | −0.0025 | −0.000955 | WETH |
+| net_profit_100weth_at_observed_spread | −0.154515 | −0.250011 | −0.095496 | WETH |
+| gas_cost_weth_at_91 | 0.000052669 | 0.000085 | 0.000033 | WETH |
+| gas_cost_pol_30gwei | 0.024 | 0.038833 | 0.014833 | POL |
+| gas_cost_pol_100gwei | 0.08 | 0.129443 | 0.049443 | POL |
+| loan_ratio_pct | 0.15 | 0.242705 | 0.092705 | % |
+| polygon_profit_wpol_usdt_at_0.55_no_slip | 300 | 485.410197 | 185.410197 | WPOL |
+| polygon_profit_wpol_usdt_at_0.55_with_slip | −450 | −728.115295 | −278.115295 | WPOL |
+| polygon_profit_wpol_usdt0_at_0.55 | −75 | −121.352549 | −46.352549 | WPOL |
+| weth_usd | 1720.95 | 2784.555593 | 1063.605593 | USD |
+| gas_gwei | 0.117 | 0.18931 | 0.07231 | gwei |
+| block_time_s | 12 | 19.416408 | 7.416408 | s |
+| scan_interval_ms | 2000 | 3236.067977 | 1236.067978 | ms |
+| deadline_seconds | 60 | 97.082039 | 37.082039 | s |
+| max_slippage_bps | 50 | 80.901699 | 30.901699 | bps |
+
+### 7.4 判定
+
+- `ZERO_GOLDEN_RATIO.json` の verdict は **ABORT**。
+- 理由: observed spread **0.195485% < gate 0.566312%**。負を負のまま φ 倍しても符号は反転しない。**φ は損失を利益に変えない。**
+- 算術は正しい。ただし φ 倍ゲートは**経済的必然ではない**。`0.55 / 0.35 = 1.571429`（φ より 2.88% 低い）、`0.55 / 0.34 = 1.617647`（φ より 0.024% 低い）。**どのコスト床を基準にするかで「φ ぴったり」の主張は変わる。**
+- `ZERO_FLASH_ARBITRAGE.computed.json` の `margin_above_cost_pct` は **36.364%**、`ZERO_DEPLOY.json` の `constants.margin_pct` は **38.197%**。基準が違う（前者は 0.55 基準、後者は 0.35×φ 基準）。**同じ「margin」という名前で値が違う。**
+
+---
+
+## 8. データ監査（重要・ここが一番の欠陥）
+
+### 8.1 `net_profit_*` 4 値が誤り（premium + gas 落ち）
+
+正しい式:
+
+```
+net = gross − premium − fee − gas
+gross   = size × spread / 100
+premium = size × 5 / 10000        (Aave 0.05%)
+fee     = size × 35 / 10000       (V3 0.05% + V2 0.30%)
+gas     = 0.000052669 WETH        (91W snapshot, 0.117 gwei)
+```
+
+| ケース | 保存値 | 正しい net | 差分の原因 |
+|---|---:|---:|---|
+| 91W @ observed 0.195485% | **−0.140609** | **−0.186161** | gross − fee のみ。premium 0.0455 + gas 0.000052669 が落ちている |
+| 91W @ gate 0.566312% | **+0.196844** | **+0.151291** | 同上 |
+| 1W @ observed 0.195485% | **−0.001545** | **−0.002098** | premium 0.0005 + gas が落ちている |
+| 100W @ observed 0.195485% | **−0.154515** | **−0.204568** | premium 0.05 + gas が落ちている |
+
+検算（`.tmp/canonical_check.js` の実出力）:
+
+```
+GOLD observed      = {"spread":0.195485,"gross":0.177891,"fee":0.3185,"prem":0.0455,"net":-0.186161,"gross_minus_fee":-0.140609}
+GOLD at gate       = {"spread":0.566312,"gross":0.515344,"fee":0.3185,"prem":0.0455,"net":0.151291,"gross_minus_fee":0.196844}
+GOLD 1W observed   = {"net":-0.002098,"gross_minus_fee":-0.001545}
+GOLD 100W observed = {"net":-0.204568,"gross_minus_fee":-0.154515}
+```
+
+- **`ZERO_FLASH_ARBITRAGE.computed.json` の size 表は正しい**（91W net_no_slippage_weth = −0.186161、1W = −0.002098、100W = −0.204568）。
+- 誤っているのは **`ZERO_GOLDEN_RATIO.json` の `transformed_values` に入れる 4 つの入力値**。`audit/build_golden_ratio.js` の `inputs` 配列が `gross − fee` の値を拾っている。
+- 修正するなら `inputs` の 4 値を上表の「正しい net」に差し替え、`node audit/build_golden_ratio.js` を再実行。ただし **canonical / file hash は変わる**。
+
+### 8.2 `ZERO_DEPLOY.json` の canonical が再現しない
+
+- 保存値: `self.canonical_sha256 = a40d4cf4ff76d5564ba0121f667226b4a97b361611ee70113557928765635ee8`
+- 再計算（`.tmp/canonical_check.js`）:
+
+| 方法 | 値 | 一致 |
+|---|---|---|
+| `self` を除いて as-is で stringify | `ff99d50c5060cd6896d1dc22f485e8786ff9d247e5c06262f42d95d2bcd02009` | ❌ |
+| `self` を除いて sortDeep して stringify | `90f7c0ea93a81facec8346801be337de52db4ee884575bfa79d1423a93d2b862` | ❌ |
+| `self` を含めて sortDeep して stringify | `952423d9368988a6de5ee27fffbe729b81d768c402a6218f23ad61ad9ab9b2a9` | ❌ |
+| 現物ファイルの SHA-256 | `e94a2f780386bac9ce7bc094455ac665eddfe5e79156f9295a36a230e3c2f507` | — |
+
+- `ZERO_DEPLOY.sha256` の file hash は **`e94a2f78…` で現物と一致**。つまりサイドカー自体は壊れていない。**canonical だけが stale。**
+- `self.generation` は `"node audit/build_deploy.js patched by ZERO_METAMORPHOSIS_EXECUTION.v1"`。**生成後に patch された**ことが明記されている。patch で body が変わったのに canonical を再計算していない。
+- `audit/build_deploy.js` の canonical は `H(JSON.stringify(sortDeep(out),null,2))`（`self` 付与前）。`ZERO_DEPLOY.sha256` の canonical はこの値。
+- 再現させるには、**現在の body から `self` を除いて sortDeep → stringify → sha256** を計算し、`self.canonical_sha256` をその値に更新して再出力する。ただし「どの時点の body を canonical とするか」を決める必要がある。
+
+### 8.3 canonical 定義が 3 種類ある
+
+| 実装 | 方式 | 浮動小数 | 用途 |
+|---|---|---|---|
+| `audit/build_deploy.js` | `JSON.stringify(sortDeep(v), null, 2)` の SHA-256 | ✅ | `ZERO_DEPLOY.json` |
+| `AUGUSTINUS/CORE/AUGUSTINUS.js` `canonical()` | コンパクト JSON、キー昇順、**安全整数のみ** | ❌ `UNSAFE_NUMBER` | Ed25519 署名 |
+| `audit/SyStEm.zero_core.js` `jsonNativeCanonical()` | JSON-native、有限浮動小数 OK | ✅ | SyStEm core |
+
+- **`ZERO_GOLDEN_RATIO.json` は浮動小数を含むため、AUGUSTINUS の `canonical()` では署名できない。**
+- 統一するなら:
+  1. すべての数値を文字列化して AUGUSTINUS の安全整数ルールを守る、または
+  2. JSON-native canonical（SyStEm 方式）を唯一の定義にして、AUGUSTINUS の `UNSAFE_NUMBER` を外す（浮動小数を許可する）、または
+  3. build_deploy 方式を唯一の定義にして、署名側もそれに合わせる。
+- どれを選んでも **既存ハッシュは全部変わる**。移行時に旧ハッシュを併記すること。
+
+### 8.4 その他の不整合
+
+| # | 内容 |
+|---|---|
+| 1 | `GATE_REARM_COOLDOWN` が `BLOCKED` で使われるが `ERROR_CODES` に未登録（`grep` で 1 箇所のみ）。`blocked` 配列に未登録コードが出得る |
+| 2 | `GATE_GAP_BELOW_FLOOR` / `GATE_GAP_NOT_PERSISTENT` は ghost 撤去後**発火しない死コード** |
+| 3 | ファイル冒頭の docstring と `USAGE` は「ghost が発火条件」と書いたまま。実装は情報表示のみ。**ドキュメントが実装に追いついていない** |
+| 4 | `ZERO_GOLDEN_RATIO.json` の ABYSS は `wallet_public_address` / `entrypoint_version` を UNRESOLVED としているが、`ZERO_WALLET_REGISTRY.json` と `ZERO_EXECUTION_GATE.json` では解決済み。**stale** |
+| 5 | `ZERO_WALLET_REGISTRY.json` の ETH 残高 0.000002115591723 / nonce 96 は 2026-11-23 時点。現在は 0.000390 / nonce 120。**stale** |
+| 6 | `ZERO_HELD_FLASHARB_MAINNET.md` の nonce 107 / 残高 0.000928 は 2026-11-25 時点。**stale** |
+| 7 | `ZERO_WALLET_MATERIALS.md` の Polygon calldata は 2026-11-25 時点。手動送信は停止中。**使うな** |
+| 8 | `ZERO_DEPLOY.json` の `unresolved_count = 10`。うち wallet 住所・entrypoint は他ファイルで解決済み。**二重管理** |
+| 9 | Polygon は receiver `0x021f…` と profile contract `0xf531…` の 2 つが登場。どちらが実行先か整理が必要 |
+| 10 | `ZERO_FLASH_ARBITRAGE.computed.json` の margin 36.364% と `ZERO_DEPLOY.json` の 38.197% が不一致（§7.4） |
+| 11 | **nonce 115〜119 の 5 件が外部で消費**。このチャットの記録にない（§2） |
+| 12 | 60 ブロックより古いリプレイは publicnode が `Archive requests require a personal token` で拒否 |
+| 13 | `ZERO_DEPLOY.json` の `self.generation` が「patched by ZERO_METAMORPHOSIS_EXECUTION.v1」で、生成器の出力と一致しない |
+
+---
+
+## 9. 実測・実験履歴（時系列）
+
+### 9.1 6 段階プリフライト（2026-11-25 / block 26494701）
+
+| 段階 | ETH | Polygon |
+|---|---|---|
+| 1 チェーン/コントラクト | ✅ chain 1 / code 3,669 B / owner 一致 | ✅ chain 137 / code 3,525 B / owner 一致 |
+| 2 ウォレット/ガス | ✅ 0.000871 ETH / nonce 108 | ✅ 1.5395 POL / nonce 22 |
+| 3 実測往復 1W | ❌ 0.99849 WETH（返済 1.0005） | ❌ 0.99272 WETH |
+| 4 ゲート | ❌ 乖離 0.223% < 0.566% | ❌ 0.181% < 0.96% |
+| 5 ペイロード | ✅ 714 chars / `0x89935bf3` | ✅ 586 chars |
+| 6 eth_call | ❌ 自前ガードで停止 | ❌ `insufficient repayment` |
+
+- ETH 段階 3 の内訳: V2 spot 1683.16 / V3 spot 1686.92（V3 が +0.223%）、1W → USDC 1686.01 → WETH 0.99849、net **−0.201%**。
+- Polygon は V3 プールが薄く、1W で ≈0.43% の slippage。net **−0.778%**。
+- 損益分岐: ETH 乖離 ≈0.42%（ゲート 0.566%）/ Polygon ≈0.96%（0.46% フロア込み ≈1.42%）。
+
+### 9.2 V3 同士 / 0.01% tier スキャン（block 26494754）
+
+spot: 0.01% 1688.02 / 0.05% 1687.38 / 0.30% 1684.93。
+
+| size | 最良組み合わせ | net | 必要 gap |
+|---|---|---|---|
+| 1 | 0.01% 売り → 0.05% 買い | −0.102% | 0.11% |
+| 10 | 0.05% → 0.30% | −0.313% | 0.40% |
+| 100 | 0.05% → 0.30% | −0.835% | 0.40% |
+| 1,000 | 0.30% → 0.05% | −3.916% | 0.40% |
+
+黒字の組み合わせ: **ゼロ**。0.01% プールは 1,000 WETH で −52%。
+
+### 9.3 サイズと損益（ETH, 2026-11-25 実測）
+
+| size | 戻り WETH | net |
+|---:|---:|---:|
+| 1 | 0.998752 | −0.175% |
+| 10 | 9.965933 | −0.390% |
+| 50 | 49.355472 | −1.338% |
+| 100 | 97.550483 | −2.498% |
+| 500 | 446.460125 | −10.753% |
+| 1,000 | 808.372177 | −19.203% |
+| 3,000 | 1,687.836158 | −43.767% |
+
+- 大きくするほど負けが比例して増える（slippage）。
+- Aave V3 ETH の WETH 貸出可能量: **303,270 WETH**（aIETH `0x4d5F47FA…14E8`）が上限。
+
+### 9.4 自分の資金（フラッシュローンなし）比較（2026-11-26）
+
+| size | flash 0.05% net | 自己資金 net | gas / 元本 |
+|---:|---:|---:|---:|
+| 0.0006 | −0.123% | −0.073% | **3.684%** |
+| 1 | −0.148% | −0.098% | 0.002% |
+| 10 | −0.375% | −0.325% | 0.000% |
+| 100 | −2.635% | −2.586% | 0.000% |
+| 1,000 | −21.143% | −21.103% | 0.000% |
+| 3,000 | −42.608% | −42.579% | 0.000% |
+| 10,000 | −80.931% | −80.922% | 0.000% |
+
+- 自己資金にすると **全 size で +0.05pp 改善するだけ**（premium 分）。マイナスは消えない。
+- プール残高: 0.01% = 2,015.76 WETH / 0.05% = 33,223.34 / 0.30% = 16,834.02。10,000 WETH は売り側 0.01% に入らず −80.9%。
+- 構造上の床: 往復 LP fee **0.06%**（0.05 + 0.01）、実 gap 0.02〜0.06%。**元本を自分のものにしても fee の床は消えない。**
+
+### 9.5 ghost window × ガス（既存カーネル計算）
+
+| size | gas% p50 / p99 / max | 必要 gap p50 / p99 / max |
+|---:|---|---|
+| 1 | 0.0035 / 0.0375 / 0.0536 | 0.0635 / 0.0975 / 0.1136 |
+| 10 | 0.0004 / 0.0038 / 0.0055 | 0.0604 / 0.0638 / 0.0655 |
+| 100 | 0.0001 / 0.0006 / 0.0008 | 0.0601 / 0.0606 / 0.0608 |
+| 1,000 | 0.0000 / 0.0003 / 0.0004 | 0.0600 / 0.0603 / 0.0604 |
+
+- 一致点 = **gap ≥ 0.064% かつ 2 ブロック持続**。
+- 1 ブロックだけなら tip 勝負（ガスが勝負を決める）。
+
+### 9.6 ガス統計（直近 7,168 blocks ≈ 24h, base fee）
+
+| min | p25 | p50 | p75 | p90 | p99 | max |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.039 | 0.079 | **0.134** | 0.261 | 0.517 | 1.424 | 2.037 gwei |
+
+| ルート | gas | p50 | p99 | max |
+|---|---:|---:|---:|---:|
+| 1W V3 0.01→0.05 | 263,107 | $0.060 | $0.632 | $0.905 |
+| 1W V2/V3 | 355,683 | $0.081 | $0.855 | $1.223 |
+| 1,000W V3 | 2,044,835 | $0.463 | $4.913 | $7.030 |
+
+- ガスは 52 倍振れるが金額はセント台。0.10pp の gap（1W で $1.7）の 3〜5%。
+- ゲート式: `必要 gap = 0.11% (fees) + gas% + 0.02%` → p50 0.11% / p99 0.15% / max 0.18%（1W）。
+
+### 9.7 チケット（block 26494871, 2026-11-25）
+
+| 項目 | 値 |
+|---|---|
+| gap（0.01% vs 0.05%） | **0.0561%** |
+| 1W 往復 net | −0.0333% |
+| fee | 0.0600% |
+| gas（263,107 @ 0.078 gwei） | 0.00205% / $0.0347 |
+| cost floor | **0.0621%** |
+| 判定 | `NO_EDGE_BELOW_COST_FLOOR`（**0.006pp 不足**） |
+| window | OPEN 1,571ms / CLOSE 24,000ms / 着弾 slot +1 / shot false |
+
+**これまでで最も近い。** 足りないのは 0.006pp（約 $0.10）で、ガス（$0.035）より **fee 0.06% が支配的**。
+
+### 9.8 ライブ採点 30 ブロック（2026-11-26 20:00 UTC, block 26501580–26501619）
+
+| 指標 | 実測 |
+|---|---|
+| 生 gap | 0.087% 〜 **0.288%**（30/30 で 0.064% 超え） |
+| 実行 net 1W | −0.48% 〜 **−0.111%** |
+| 実行 net 10W | −0.47% 〜 −0.19% |
+| net ≥ 0.46% | **0 / 30** |
+
+- 最良ルートは常に `0.01%→0.30%` または `0.05%→0.30%`。0.30% プールが常時 0.14〜0.20% 安いが、fee 0.31〜0.35% が gap を食い切る。
+- **GHOST ゲートはほぼ常時開いているのに、利益ゲートは一度も開かない。** ボトルネックは gap の有無ではなく「gap があるルートの fee が高い」こと。
+
+### 9.9 実弾・prove 記録
+
+| 日時 | tx | nonce | block | 結果 | gas used | fee ETH |
+|---|---|---|---:|---|---:|---:|
+| 2026-11-25 12:51 | `0x97a78315…e8a4db` | 107 | — | `insufficient repayment` | 355,683 | 0.0000576 |
+| 2026-11-25 | `0xe00c7582fd183fc8629ef51ee421b73d2b3f9f8c6d297eb381e280e1d2b4fe69` | 108→109 | 26494924 | `0x0` revert / `insufficient repayment` | 361,624 | 0.0000293849 |
+| 2026-11-26 | `0xa3f003c069b6341d75863bd3a55c3973ac94dda0b9038d8046dbe7e7fffc93b3` | 110→111 | 26495660 | prove revert | 396,650 | 0.000032476 |
+| 2026-11-26 | `0xb0bef22703673453a813b953b6ef4367470fd65ad11197027c21eff51d7e9b3a` | 111→112 | 26500824 | prove revert | 372,614 | 0.000100431 |
+| 2026-11-26 19:27 | `0xdd1f8b3652233b0f532c978d6c512784527d1d1656e31d31035f31e90ccaf12d` | 112→113 | 26501458 | prove revert（reentrancy 確認つき） | 360,777 | 0.000030148 |
+| **不明** | **不明 ×5** | **115→120** | 2652xxxx–2653xxxx | **このチャットの記録外** | — | **≈0.000176 合計** |
+
+- 残高推移: 0.0009283（11/25 初）→ 0.0008707 → 0.0008413 → 0.000772 → 0.0006718 → 0.0006417 → 0.0005662（11/29）→ **0.0003904（11/30）**。
+- 11/30 の dry では `gas_affordable: true` だが、残高は约 $0.66。prove 1 発で数百ドルではなく数セント〜0.0001 ETH。
+
+### 9.10 bundle 経路の実測
+
+- `--selftest`: `SELFTEST OK` exit 0、codes registered=27 raised=9（2026-11-30 再確認）。
+- relay 断で 9× RETRY → 10 回目 FATAL（exit 1）。
+- relay 正常 `--once` で `SHOT_BUNDLE` + 3× `BUNDLE_SENT` + watchBundle タイムアウト（取り込み 0）。
+- **bundle の landed 成功は、利益機会が発生しない限り verified できない。現在の市場では一度も発生していない（最大 gap 0.0563%）。**
+
+### 9.11 リエントランシー所見（2026-11-26）
+
+- revert の原因はリエントランシーではない。同じ候補の読み取り専用 `eth_call`（block 26501447）は **`Too little received`**（V3 router の `amountOutMinimum` 割れ）。売りレッグ 0.99442 WETH < 返済要求 1.0005 WETH。
+- `FlashArbReceiver` にガードは無いが、守る状態変数も無い。入口 `flashArb` は owner のみ、コールバックは `msg.sender == aavePool` かつ `initiator == address(this)`。第三者が Aave で receiver を指定しても initiator が攻撃者になるので通らない。
+- **`nonReentrant` を足すと壊れる**: `executeOperation` は `flashLoanSimple` の内部から再入して呼ばれる設計なので、`flashArb` と両方に付けると必ず revert する。
+- 多段フラッシュローン（再入で compound）を足しても、足りない 0.6pp（fee 0.06% + スプレッド）は埋まらない。
+
+### 9.12 Polygon 側
+
+- `ZERO_WALLET_MATERIALS.md`: WPOL/USDC（V3 0.075310 / V2 0.075485、gap 0.2324%）、WETH/USDC（602337… / 600978…、gap 0.2261%）。どちらも 0.46% 未満。
+- gas limit 600,000 は不足。実測 **810,937 gas 以上**が必要。
+- 手動送信は停止中。保留トレードは `/tmp/pending_trade.json`、発射は `/tmp/gw_broadcast.js`（このワークスペースには無い）。
+- Polygon の receiver は `0x021f621cd5b0D325fdCA52F258a0f764B50D8035`。
+
+### 9.13 Rain Lõhmus / CIRG 記事（対象外）
+
+- smartnews 記事は CIRG（暗号学者 21 人）と AI による RSA 解読の噂。
+- 公開された「破られた」証拠なし、声明未公開、Ethereum/ECDSA への言及なし。
+- ユーザーの ECDSA/Ed25519 環境とは不一致。**ユーザー自身が「Rain さん関係ない」と明言。引き継ぎ対象外。**
+
+---
+
+## 10. このチャットで行った変更（未コミット）
+
+> `git log` は `98eab82 Import cloud project files` と `dacdd43 Initial cloud project` の 2 つだけ。作業ファイルは全部 `??`。したがって「差分」は git ではなく内容で説明する。
+
+### 10.1 `scripts/auto_shoot.js`
+
+1. **`ghostMatrixKey(c)` を追加**（現 line 457）:
+   ```js
+   const ghostMatrixKey = (c) =>
+     (c && Number(c.fee_buy) > 0 && Number(c.fee_sell) > 0
+       ? poolKey(c.fee_buy, c.fee_sell)
+       : null);
+   ```
+   両脚 V3 のときだけ ghost 行列キーを返す。非 V3 は `null`。
+2. **候補選定を `measurable` に限定**（現 line 1123 付近）:
+   - `execLive` から `ghostMatrixKey !== null` かつ `gaps[key] !== undefined` のものだけ。
+   - `gap >= GAP_PCT` のティアを先に、その中は net 降順の安定ソート。
+   - `best = measurable[0] || execLive[0] || live[0]`。
+3. **ghost ゲートを撤去**:
+   - `gate` から `ghost_gap_ok` / `ghost_persist_ok` を削除。
+   - `BLOCKED` から `GATE_GAP_BELOW_FLOOR` / `GATE_GAP_NOT_PERSISTENT` のエントリを削除。
+   - `status.ghost` は情報表示として残す。
+4. **`module.exports` に `ghostMatrixKey` を追加**（line 1460 付近）。
+
+### 10.2 `AGENTS.md`
+
+- 「GHOST（gap/persist）は情報表示のみで発火条件ではない」に更新。
+- 実弾確認・秘密鍵・`npm ci` のルールは維持。
+
+### 10.3 新規ファイル
+
+| ファイル | 内容 |
+|---|---|
+| `.tmp/canonical_check.js` | 23 行。`ZERO_DEPLOY.json` の canonical 4 通り再計算 + φ/net 検算 |
+| `BUNDLE_HANDOVER.txt` | バンドルのハッシュ・サイズ・受け渡し手順 |
+| `ZERO_CODE_CHAT_BUNDLE_20261130.zip` | 174 ファイルの配布バンドル |
+| `ZERO_CODE_CHAT_BUNDLE_20261130.zip.sha256` | 上記の SHA-256 |
+| `ZERO_HANDOVER_FULL_20261130.md.txt` | この文書 |
+
+### 10.4 検証（2026-11-30 再実行）
+
+| チェック | 結果 |
+|---|---|
+| `node --check scripts/auto_shoot.js` | **SYNTAX_OK** |
+| `node scripts/auto_shoot.js --selftest` | **SELFTEST OK**（exit 0、registered=27 raised=9） |
+| `node scripts/auto_shoot.js --dry --once` | **exit 0**、`blocked` は `GATE_PROFIT_BELOW_FLOOR` のみ。ghost 系は blocker ではない |
+| `node .tmp/canonical_check.js` | canonical 3 通りすべて DIFF、file sha は sidecar と一致 |
+| `npm ci` | 実行済み（exit 0、lockfile 不変） |
+
+### 10.5 変更の現物ハッシュ
+
+| ファイル | SHA-256 |
+|---|---|
+| `scripts/auto_shoot.js` | `5682a2a5efff20e0ebc512ffefc0988827a17a83d6ec3ac4be553eec0321d6e7` |
+| `ZERO_GOLDEN_RATIO.json` | `c6d0e2815ed52750272a794afa4a2965b01ef2931b6b5364a11deae8f497bae6` |
+| `ZERO_DEPLOY.json` | `e94a2f780386bac9ce7bc094455ac665eddfe5e79156f9295a36a230e3c2f507` |
+| `ZERO_FLASH_ARBITRAGE.computed.json` | `487d69be548957f82779bb951fe8df85bf2f158e349b76f1dbc6e7299f3301e3` |
+| `ZERO_CODE_CHAT_BUNDLE_20261130.zip` | `b209e683c7723f0c0f6aebf732f00bb38aa9decabf939887f1a7e126c48c8690` |
+
+---
+
+## 11. 再現・運用手順
+
+### 11.1 復旧
+
+```bash
+cd /workspace/chats/b2d8631d4d9d9f742cdfd77e
+npm ci                      # lockfile は変更しない
+node --check scripts/auto_shoot.js
+node scripts/auto_shoot.js --selftest
+```
+
+### 11.2 判定だけ
+
+```bash
+node --env-file-if-exists=.env.local scripts/auto_shoot.js --dry --once
+# または
+node scripts/auto_shoot.js --dry --once
+```
+
+`--dry` は署名しない。`status` は `.tmp/auto_shoot_status.json` に上書きされる。
+
+### 11.3 常駐（bundle）
+
+```bash
+setsid nohup node --env-file-if-exists=.env.local scripts/auto_shoot.js \
+  --quiet --fire bundle >> .tmp/auto_shoot_bundle.log 2>&1 < /dev/null &
+echo $! > .tmp/auto_shoot_daemon.pid
+```
+
+- PID と `.tmp/auto_shoot_status.json` を確認。
+- 現在の PID 17279 は停止中。再開時は新しい PID を記録。
+- `--quiet` でも SHOT / ERROR / FATAL は stdout（= ログ）に出る。
+
+### 11.4 保留（署名だけ）
+
+```bash
+node --env-file-if-exists=.env.local scripts/auto_shoot.js --hold --once
+# ゲート通過時だけ .tmp/hold/ に署名済み raw tx を書く（mode 600）
+node --env-file-if-exists=.env.local scripts/auto_shoot.js --send
+```
+
+### 11.5 実弾（**事前確認必須**）
+
+```bash
+# パイプライン実証（REVERT 前提、≈0.0001 ETH 消費）
+node --env-file-if-exists=.env.local scripts/auto_shoot.js --prove
+```
+
+`--prove` は 1 回だけ署名・ブロードキャストする。ユーザーの明示確認なしに実行しない。
+
+### 11.6 ペイロード再生成
+
+```bash
+node .tmp/gen_payload.js eth    # → .tmp/fire_eth.txt
+node .tmp/gen_payload.js poly   # → .tmp/fire_poly.txt
+```
+
+- `verdict: GO`（exit 0）のときだけ撃つ。NO-GO は exit 2。
+- `--force` で判定に関係なく tx バンドルを `.tmp/fire_<chain>.json` に書く。
+- `minWethBack` は返済額ぴったり（1.0005 WETH）。利益が出ない限り絶対に通らない。
+
+### 11.7 canonical 検算
+
+```bash
+node .tmp/canonical_check.js
+sha256sum -c ZERO_DEPLOY.sha256
+```
+
+---
+
+## 12. 配布物・ハッシュ・別チャット受け渡し
+
+### 12.1 このチャットの配布バンドル
+
+| 項目 | 値 |
+|---|---|
+| ファイル | `ZERO_CODE_CHAT_BUNDLE_20261130.zip` |
+| SHA-256 | `b209e683c7723f0c0f6aebf732f00bb38aa9decabf939887f1a7e126c48c8690` |
+| サイズ | 755,667 bytes |
+| 収録 | 174 ファイル |
+| 内訳 | js 48 / json 45 / md 15 / b64 10 / txt 6 / sol 3 ほか |
+| 除外 | `.env.local`、`*.private.pem`、`*.key`、`node_modules/`、`.git/`、`.tmp/` |
+
+> **この文書はバンドルに含めていない。** 同梱すると zip の SHA-256 が変わり、別チャットに記録済みの `b209e683…` と一致しなくなるため。文書は別ファイルとして渡す。
+
+秘密スキャン結果: `sk-` / `Bearer` / 64-hex 秘密鍵 / `.env.local` / private pem は **0 件**。`.mcp.json` は 148 B の MCP 設定のみ（秘密パターンなし）。
+
+### 12.2 受け渡し手順（別チャットへ）
+
+1. このチャット右パネルの `ZERO_CODE_CHAT_BUNDLE_20261130.zip` をダウンロード。
+2. 別チャットに添付/アップロード。
+3. 別チャットの `hashes.txt` を次の 1 行に置き換え:
+   ```
+   b209e683c7723f0c0f6aebf732f00bb38aa9decabf939887f1a7e126c48c8690  ZERO_CODE_CHAT_BUNDLE_20261130.zip
+   ```
+4. 照合:
+   ```bash
+   sha256sum -c hashes.txt
+   # => ZERO_CODE_CHAT_BUNDLE_20261130.zip: OK
+   ```
+
+- サイドカー `ZERO_CODE_CHAT_BUNDLE_20261130.zip.sha256` も同梱。
+- 別チャット側で「322 ファイル走査して 0 件」だったのは正常。バンドルはこのチャットのワークスペースにしか存在しない。
+- チャットごとに Linux ユーザーが分離されているため、別チャットのフォルダを直接読むと Permission denied になる。**ファイルが消えたわけではない。**
+
+### 12.3 別チャット側の既存不整合（参考）
+
+- `python3 ci/freeze_manifest.py --check` が `drift=1`（`zero_core/ZERO_EXACT_MATCH_GATE.py` が `ci/bundle.sha256` に未登録）で失敗する、という報告が別チャットからあった。
+- これは**このバンドルとは無関係**。再凍結は「そのファイルを凍結対象に含めるのが正しい」場合だけ、`ci/README.md` の手順で意図的に行い、`ci/bundle.sha256` の差分をコミットする。チェックを通すためだけの再凍結はしない。
+- このチャットからは別ワークスペースの `ci/` を実行できない。
+
+---
+
+## 13. 次のアクション（優先順）
+
+### 13.1 データ修正（安全・署名不要）
+
+1. `audit/build_golden_ratio.js` の `inputs` 4 値を正しい net に差し替え:
+   - `net_profit_91weth_at_observed_spread`: −0.186161
+   - `net_profit_91weth_at_gate`: +0.151291
+   - `net_profit_1weth_at_observed_spread`: −0.002098
+   - `net_profit_100weth_at_observed_spread`: −0.204568
+2. `node audit/build_golden_ratio.js` を再実行。新しい file hash を記録。
+3. `ZERO_DEPLOY.json` の canonical を「現在の body から self を除いて sortDeep → stringify → sha256」で再計算し、`self.canonical_sha256` を更新して再出力。**どの body を正とするかを先に決める。**
+4. canonical 定義を 1 つに固定する。候補:
+   - build_deploy 方式（sorted keys, indent 2）
+   - AUGUSTINUS 方式（compact, safe integers only）
+   - SyStEm 方式（JSON-native, finite floats OK）
+5. AUGUSTINUS で φ JSON を署名したいなら、浮動小数を文字列化するか `UNSAFE_NUMBER` を外す。**どちらでも既存ハッシュは変わる。**
+
+### 13.2 コード修正（小さい）
+
+1. `GATE_REARM_COOLDOWN` を `ERROR_CODES` に登録する（`cause` / `fix` 付き）。
+2. 死コード `GATE_GAP_BELOW_FLOOR` / `GATE_GAP_NOT_PERSISTENT` を残すか削除するか決める（残すなら「informational only」と注記）。
+3. ファイル冒頭の docstring と `USAGE` を「ghost は情報表示のみ」に更新する。実装と説明が食い違っている。
+4. `ZERO_GOLDEN_RATIO.json` の ABYSS を最新化する（wallet / entrypoint は解決済み）。
+5. `ZERO_WALLET_REGISTRY.json` の残高・nonce を再取得して更新する（現在 0.000390 / nonce 120）。
+
+### 13.3 運用・調査
+
+1. **nonce 115〜119 の 5 件を Etherscan で確認する。** このチャットの記録にない。別チャット/ユーザーの prove か。残高 0.000390 ETH の使い道を決める。
+2. 常駐デーモンを再開するなら §11.3。ただし **利益ゲートは開かない**ので、SHOT は出ない。
+3. 市場監視を続ける。必要なのは「gap ≥ 0.064% が 2 ブロック」ではなく、**「fee を超える gap が 1 ブロックでも出る」**こと。
+4. 戦略の見直し候補:
+   - 0.30% プールを使わない 0.05%→0.01%（fee 0.06%）で、gap 0.06% 超えを待つ。
+   - Polygon の WPOL/USDC（fee 0.35%、必要 gap 0.40%）は今の gap 0.23% では足りない。
+   - 自己資金化は +0.05pp だけで、構造は変わらない。
+   - 多段・別ペア・別チェーンは未検証。**利益フロアを下げての強制発火はしない。**
+
+### 13.4 触ってはいけないもの
+
+- `.env.local`、`AUGUSTINUS/CORE/identity.private.pem`、`.tmp/wallet_tokens.js`、`.tmp/hold/`（存在すれば）。
+- `package-lock.json`（lockfile 変更禁止）。
+- 利益フロア 0.46%、ghost floor 0.064%、persist 2（ユーザーの明示指示なしに下げない）。
+
+---
+
+## 14. 用語集
+
+| 用語 | 意味 |
+|---|---|
+| WETH / USDC | Wrapped Ether / USD Coin |
+| V2 / V3 | Uniswap V2（0.30% fee）/ V3（fee tier 0.01 / 0.05 / 0.30%） |
+| fee tier | V3 プールの手数料（100 = 0.01%, 500 = 0.05%, 3000 = 0.30%） |
+| premium | Aave V3 フラッシュローンの手数料 0.05% |
+| owed | 返済額 = amount × 1.0005 |
+| gross | size × spread |
+| net after gas | gross − premium − fee − gas |
+| profit floor | 発火に必要な net after gas（0.46%） |
+| ghost window | V3 spot の一時的な乖離。`|spotA − spotB| / min × 100` |
+| gap | 上記の乖離率（%） |
+| persist | gap が floor 以上で連続したブロック数（既定 2） |
+| ghostMatrixKey | 両脚 V3 のときだけ返る行列キー（`"100-500"` 等） |
+| measurable | ghost 行列で gap を測定できる候補（V3-V3 かつキー存在） |
+| prove | 実署名 + 実ブロードキャストのパイプライン実証。REVERT 前提、ガス消費 |
+| bundle | Flashbots relay 経由の送信。revert は取り込まれずガス 0 |
+| hold / send | 署名だけして保留 / 保留を送信 |
+| selftest | エラーコードを故意に発生させて台帳を検証。署名・送信なし |
+| ABYSS isolation | オンチェーンで存在が確認できない値を UNRESOLVED として隔離する原則。計算はオンチェーン事実を作らない |
+| canonical | オブジェクトを決定的に文字列化したものの SHA-256。実装が 3 種類ある |
+| φ (phi) | 黄金比 1.6180339887 |
+| G / Ginv | `sign(x)|x|φ` / `sign(x)|x|/φ` |
+
+---
+
+## 15. セキュリティ・免責
+
+- この文書には秘密鍵・`.env.local` の値・`identity.private.pem` の内容を**含まない**。
+- 実弾の判断は人間が行う。`--prove` は約 0.0001 ETH を消費する。`--send` / `--fire mempool` は即座にオンチェーンに出る。
+- 現在の残高は **0.000390 ETH**。ガスを払えるのは数発。無駄撃ちしない。
+- `ZERO_DEPLOY.json` の canonical は**署名・検証の根拠に使わない**。現時点で再現しない。
+- `ZERO_GOLDEN_RATIO.json` の `net_profit_*` 4 値は**使わない**。§8.1 の正しい値を使う。
+- 別チャットのファイルは、このチャットから直接読めない。受け渡しは §12 の zip + SHA-256 で行う。
+- この文書は 2026-11-30 21:48 UTC の実測に基づく。市場・nonce・残高は変わる。**使う前に必ず `--dry --once` で取り直す。**
+
+---
+
+## 16. 付録: 主要ファイルのハッシュ一覧
+
+| ファイル | SHA-256 |
+|---|---|
+| `ZERO_DEPLOY.json` | `e94a2f780386bac9ce7bc094455ac665eddfe5e79156f9295a36a230e3c2f507` |
+| `ZERO_GOLDEN_RATIO.json` | `c6d0e2815ed52750272a794afa4a2965b01ef2931b6b5364a11deae8f497bae6` |
+| `ZERO_FLASH_ARBITRAGE.computed.json` | `487d69be548957f82779bb951fe8df85bf2f158e349b76f1dbc6e7299f3301e3` |
+| `scripts/auto_shoot.js` | `5682a2a5efff20e0ebc512ffefc0988827a17a83d6ec3ac4be553eec0321d6e7` |
+| `ZERO_CODE_CHAT_BUNDLE_20261130.zip` | `b209e683c7723f0c0f6aebf732f00bb38aa9decabf939887f1a7e126c48c8690` |
+
+### `ZERO_DEPLOY.json` の入力ハッシュ（`inputs` フィールド）
+
+| 入力 | SHA-256 |
+|---|---|
+| `FLASH_ARBITRAGE.json` | `28fda87fdd064543d15bdc5ae207f3aeade9cb264a0189989da0a2e77e7a61db` |
+| `ZERO_ARBITRAGE_SEPOLIA_PAYMASTER.json` | `427727e920acbffc8bce7fd8c6c70e7840a765879f0ca329ea689eea0c5e33af` |
+| `ZERO_FLASH_ARBITRAGE.computed.json` | `487d69be548957f82779bb951fe8df85bf2f158e349b76f1dbc6e7299f3301e3` |
+| `ZERO_WALLET_INPUTS.json` | `ae5d4cbf5738736916bcc0eab154f6094a4112c565b43c5000e95969f1244040` |
+| `ZERO_WALLET_REGISTRY.json` | `dc841d7539b7f6f188287e2c17d09e499f4b1422d21403a3091702e5137f665e` |
+
+---
+
+**以上。この文書と `ZERO_CODE_CHAT_BUNDLE_20261130.zip`（SHA-256 `b209e683…c8690`）で、全ファイルと全知見が引き継げる。**

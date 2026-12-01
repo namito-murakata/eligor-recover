@@ -1,0 +1,14 @@
+ZERO_CODE_CHAT_BUNDLE_20261130.zip
+sha256  b209e683c7723f0c0f6aebf732f00bb38aa9decabf939887f1a7e126c48c8690
+bytes   755667
+files   174
+source  chat b2d8631d4d9d9f742cdfd77e (code chat workspace)
+
+verify (in the receiving workspace):
+  sha256sum -c ZERO_CODE_CHAT_BUNDLE_20261130.zip.sha256
+  # or: echo "b209e683c7723f0c0f6aebf732f00bb38aa9decabf939887f1a7e126c48c8690  ZERO_CODE_CHAT_BUNDLE_20261130.zip" | sha256sum -c -
+
+handover:
+  1. download ZERO_CODE_CHAT_BUNDLE_20261130.zip from this chat's right panel
+  2. attach/upload it into the other chat
+  3. there, replace PENDING:another-chat-workspace in hashes.txt with the filename
